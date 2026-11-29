@@ -2,6 +2,11 @@
 
 @source "./**/*.{ts,vue}";
 
+/* Keep component titles on the body font. */
+@theme inline {
+  --font-heading: inherit;
+}
+
 html {
   scrollbar-gutter: stable;
 }

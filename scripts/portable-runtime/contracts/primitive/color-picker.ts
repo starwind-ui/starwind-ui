@@ -37,6 +37,24 @@ export const colorPickerRuntimeFacade = {
   ],
 } as const;
 
+/** Plain-string options for the English text that Runtime announces. Each defaults to English. */
+export const colorPickerLabelOptionProps = [
+  "emptyLabel",
+  "areaRoleDescriptionLabel",
+  "hueLabel",
+  "saturationLabel",
+  "brightnessLabel",
+  "lightnessLabel",
+  "redLabel",
+  "greenLabel",
+  "blueLabel",
+  "alphaLabel",
+] as const;
+
+const colorPickerLabelAttributes = colorPickerLabelOptionProps.map(
+  (name) => `data-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}` as const,
+);
+
 export const colorPickerRuntimeAdapterContract = {
   component: "color-picker",
   category: "form-value-control",
@@ -61,6 +79,7 @@ export const colorPickerRuntimeAdapterContract = {
       "getAriaValueText",
       "getAreaRoleDescription",
       "getColorDescription",
+      ...colorPickerLabelOptionProps,
       "onValueChange",
       "onValueCommitted",
       "onFormatChange",
@@ -81,6 +100,9 @@ export const colorPickerRuntimeAdapterContract = {
       getAriaValueText: "setter-backed",
       getAreaRoleDescription: "setter-backed",
       getColorDescription: "setter-backed",
+      ...Object.fromEntries(
+        colorPickerLabelOptionProps.map((name) => [name, "setter-backed" as const]),
+      ),
       onValueChange: "constructor-only",
       onValueCommitted: "constructor-only",
       onFormatChange: "constructor-only",
@@ -108,6 +130,7 @@ export const colorPickerRuntimeAdapterContract = {
         { name: "data-form", source: "prop" },
         { name: "data-required", source: "prop" },
         { name: "data-locale", source: "prop" },
+        ...colorPickerLabelAttributes.map((name) => ({ name, source: "prop" as const })),
         { name: "dir", source: "prop" },
       ],
     },
@@ -136,6 +159,7 @@ export const colorPickerRuntimeAdapterContract = {
       { name: "aria-roledescription", source: "runtime" },
       { name: "aria-valuetext", source: "runtime" },
       { name: "aria-description", source: "runtime" },
+      { name: "aria-label", source: "runtime" },
     ]),
     part("channelSlider", "div", "data-sw-color-picker-channel-slider", [
       { name: "data-channel", source: "prop" },
@@ -152,6 +176,7 @@ export const colorPickerRuntimeAdapterContract = {
       { name: "data-step", source: "prop" },
       { name: "aria-valuetext", source: "runtime" },
       { name: "aria-description", source: "runtime" },
+      { name: "aria-label", source: "runtime" },
     ]),
     part("channelInput", "input", "data-sw-color-picker-channel-field", [
       { name: "data-channel", source: "prop" },
@@ -217,6 +242,11 @@ export const colorPickerRuntimeAdapterContract = {
       kind: "option",
       type: "ColorPickerOptions['getColorDescription']",
     },
+    ...colorPickerLabelOptionProps.map((name) => ({
+      name,
+      kind: "option" as const,
+      type: "string",
+    })),
     { name: "onValueChange", kind: "callback", type: "ColorPickerValueChangeDetails" },
     { name: "onValueCommitted", kind: "callback", type: "ColorPickerValueCommitDetails" },
     { name: "onFormatChange", kind: "callback", type: "ColorPickerFormatChangeDetails" },
@@ -334,6 +364,7 @@ export const colorPickerRuntimeAdapterContract = {
         "getColorDescription",
         "locale",
         "required",
+        ...colorPickerLabelOptionProps,
       ],
     },
   ],
@@ -384,6 +415,7 @@ export const colorPickerRuntimeAdapterContract = {
         "data-form",
         "data-required",
         "data-locale",
+        ...colorPickerLabelAttributes,
         "dir",
       ],
       reason:
@@ -399,6 +431,7 @@ export const colorPickerRuntimeAdapterContract = {
         "aria-roledescription",
         "aria-valuetext",
         "aria-description",
+        "aria-label",
       ],
       reason:
         "Both area axes expose native range semantics and accessible value context before enhancement.",
@@ -411,6 +444,7 @@ export const colorPickerRuntimeAdapterContract = {
         "data-step",
         "aria-valuetext",
         "aria-description",
+        "aria-label",
       ],
       reason: "Each visual channel slider has a keyboard-operable native range control.",
     },
@@ -463,6 +497,7 @@ export const colorPickerRuntimeAdapterContract = {
       "getAriaValueText",
       "getAreaRoleDescription",
       "getColorDescription",
+      ...colorPickerLabelOptionProps,
     ],
     compositionDependencies: [
       dependency("root"),

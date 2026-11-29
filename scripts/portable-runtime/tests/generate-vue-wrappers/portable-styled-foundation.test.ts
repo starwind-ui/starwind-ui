@@ -96,6 +96,8 @@ describe("Vue portable foundational Styled generation", () => {
     );
 
     const spinnerSource = await read("spinner", "Spinner.vue");
+    // A consumer aria-label replaces the default, so the public type keeps it.
+    expect(spinnerSource).toContain('Omit<HTMLAttributes, "class" | "mode" | "role">');
     expect(
       [...spinnerSource.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map((match) => match[1]),
     ).toEqual(["M0 0h24v24H0z", "M12 3a9 9 0 1 0 9 9"]);

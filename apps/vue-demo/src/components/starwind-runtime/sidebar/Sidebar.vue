@@ -13,22 +13,40 @@ import {
 
 defineOptions({ inheritAttrs: false });
 
-export type SidebarProps = Omit<HTMLAttributes, "class" | "collapsible" | "side" | "variant"> & {
+export type SidebarProps = Omit<
+  HTMLAttributes,
+  | "class"
+  | "closeLabel"
+  | "collapsible"
+  | "mobileDescriptionLabel"
+  | "mobileLabel"
+  | "side"
+  | "variant"
+> & {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  mobileLabel?: string;
+  mobileDescriptionLabel?: string;
+  closeLabel?: string;
   class?: ClassValue;
 };
 type SidebarDeclaredProps = {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  mobileLabel?: string;
+  mobileDescriptionLabel?: string;
+  closeLabel?: string;
   class?: ClassValue;
 } & /* @vue-ignore */ SidebarProps;
 const {
   side = "left",
   variant = "sidebar",
   collapsible = "offcanvas",
+  mobileLabel = "Sidebar",
+  mobileDescriptionLabel = "Mobile navigation sidebar",
+  closeLabel = "Close sheet",
   class: className,
 } = defineProps<SidebarDeclaredProps>();
 defineSlots<{
@@ -81,6 +99,7 @@ const mobileStyle = computed(() => ({ "--sidebar-width": "18rem" }));
     <Sheet class="md:hidden" data-sidebar="mobile" data-slot="sidebar-mobile">
       <SheetContent
         :side="side"
+        :close-label="closeLabel"
         :class="sidebarMobileContent()"
         :style="mobileStyle"
         :data-sw-sidebar-side="side"
@@ -88,8 +107,12 @@ const mobileStyle = computed(() => ({ "--sidebar-width": "18rem" }));
         data-slot="sidebar-mobile-content"
       >
         <SheetHeader class="sr-only">
-          <SheetTitle> Sidebar </SheetTitle>
-          <SheetDescription> Mobile navigation sidebar </SheetDescription>
+          <SheetTitle>
+            {{ mobileLabel }}
+          </SheetTitle>
+          <SheetDescription>
+            {{ mobileDescriptionLabel }}
+          </SheetDescription>
         </SheetHeader>
         <div class="flex h-full w-full flex-col">
           <slot />

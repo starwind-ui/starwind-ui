@@ -4,7 +4,7 @@
   import { cx } from "tailwind-variants";
   import { toastAction, toastClose, toastContent, toastDescription, toastItem, toastTitle, toastViewport } from "./variants.js";
 
-  export type ToastCloseProps = ComponentProps<typeof ToastClose> & { showIcon?: boolean };
+  export type ToastCloseProps = ComponentProps<typeof ToastClose> & { showIcon?: boolean; };
 </script>
 
 <script lang="ts">

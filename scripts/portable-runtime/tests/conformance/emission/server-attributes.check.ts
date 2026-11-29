@@ -25,6 +25,8 @@ const markers: Record<string, string> = {
   "navigation-menu": "data-sw-nav-menu",
   select: "data-sw-select",
   combobox: "data-sw-combobox",
+  progress: "data-sw-progress",
+  tabs: "data-sw-tabs",
 };
 
 const navigationMenu: Tree = {
@@ -50,7 +52,100 @@ const combobox = (props: Record<string, unknown> = {}): Tree => ({
   children: [{ part: "input" }, { part: "trigger" }, { part: "clear" }],
 });
 
+const tabs: Tree = {
+  part: "root",
+  props: { defaultValue: "a" },
+  children: [
+    {
+      part: "list",
+      children: [{ part: "tab", props: { value: "a" } }, { part: "indicator" }],
+    },
+    { part: "panel", props: { value: "a" } },
+  ],
+};
+
+const ALL_TARGETS = ["astro", "react", "vue", "svelte"] as const;
+
+const progressRange = (value: Record<string, string | null>) => ({
+  "aria-valuemin": value.min ?? null,
+  "aria-valuemax": value.max ?? null,
+  "aria-valuenow": value.now ?? null,
+});
+
+// Each target prints the values that the Progress Runtime writes when it starts.
+const progressCases: Case[] = [
+  {
+    name: "Progress Root prints its value range",
+    props: { value: 40 },
+    expected: { ...progressRange({ min: "0", max: "100", now: "40" }), "aria-valuetext": null },
+  },
+  {
+    name: "Progress Root swaps reversed bounds and clamps a high value",
+    props: { max: 0, min: 100, value: 150 },
+    expected: progressRange({ min: "0", max: "100", now: "100" }),
+  },
+  {
+    name: "Progress Root clamps a low value",
+    props: { max: 20, min: 10, value: -5 },
+    expected: progressRange({ min: "10", max: "20", now: "10" }),
+  },
+  {
+    name: "Progress Root leaves aria-valuenow out while indeterminate",
+    props: { value: null },
+    expected: progressRange({ min: "0", max: "100", now: null }),
+  },
+  {
+    name: "Progress Root leaves aria-valuenow out for a value that is not finite",
+    props: { value: Number.NaN },
+    expected: progressRange({ min: "0", max: "100", now: null }),
+  },
+  {
+    name: "Progress Root uses the default bounds for bounds that are not finite",
+    props: { max: Number.POSITIVE_INFINITY, min: Number.NaN, value: 30 },
+    expected: progressRange({ min: "0", max: "100", now: "30" }),
+  },
+  {
+    name: "Progress Root prints equal bounds",
+    props: { max: 50, min: 50, value: 10 },
+    expected: progressRange({ min: "50", max: "50", now: "50" }),
+  },
+].map(({ name, props, expected }) => ({
+  name,
+  family: "progress",
+  targets: ALL_TARGETS,
+  tree: { part: "root", props },
+  part: "root",
+  expected,
+}));
+
 const cases: Case[] = [
+  ...progressCases,
+  {
+    // Astro passes attribute strings through, and Runtime reads them as numbers.
+    name: "Astro Progress Root reads number strings",
+    family: "progress",
+    targets: ["astro"],
+    tree: { part: "root", props: { max: "80", min: "20", value: "90" } },
+    part: "root",
+    expected: progressRange({ min: "20", max: "80", now: "80" }),
+  },
+  ...(
+    [
+      ["list", "tablist"],
+      ["tab", "tab"],
+      ["panel", "tabpanel"],
+      ["indicator", "presentation"],
+    ] as const
+  ).map(
+    ([part, role]): Case => ({
+      name: `Tabs ${part} prints role ${role}`,
+      family: "tabs",
+      targets: ALL_TARGETS,
+      tree: tabs,
+      part,
+      expected: { role },
+    }),
+  ),
   {
     name: "Navigation Menu Root prints its uncontrolled default value",
     family: "navigation-menu",

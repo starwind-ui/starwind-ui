@@ -4,7 +4,7 @@
   import { cx } from "tailwind-variants";
   import { spinner } from "./variants.js";
 
-  export type SpinnerProps = Omit<SvelteHTMLElements["svg"], "role" | "aria-label" | "mode" | "children"> & { [key: symbol]: unknown; ref?: SVGSVGElement;  };
+  export type SpinnerProps = Omit<SvelteHTMLElements["svg"], "role" | "mode" | "children"> & { [key: symbol]: unknown; ref?: SVGSVGElement;  };
 </script>
 
 <script lang="ts">
@@ -16,7 +16,7 @@
 
   let nativeProps = $derived.by(() => {
     const props = { ...rest };
-    for (const key of ["role","aria-label","mode","children"]) delete (props as Record<string, unknown>)[key];
+    for (const key of ["role","mode","children"]) delete (props as Record<string, unknown>)[key];
     return props;
   });
 </script>

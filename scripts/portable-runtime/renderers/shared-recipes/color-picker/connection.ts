@@ -1,3 +1,4 @@
+import { colorPickerLabelOptionProps } from "../../../contracts/primitive/color-picker.js";
 import type { AdapterColorPickerFacts } from "../../primitive-output-model/color-picker.js";
 import { requireColorPickerModelOwnership } from "../../primitive-output-model/color-picker.js";
 
@@ -15,6 +16,12 @@ export function colorPickerLiveOptions(f: AdapterColorPickerFacts): string[] {
   return f.runtime.optionProps.filter(
     (name) => f.optionLifecycles[name] === "setter-backed" && !["value", "format"].includes(name),
   );
+}
+
+/** Plain-string label options. Adapters pass null to clear one, like `locale`. */
+export function colorPickerLabelOptions(f: AdapterColorPickerFacts): string[] {
+  const labels: readonly string[] = colorPickerLabelOptionProps;
+  return f.runtime.optionProps.filter((name) => labels.includes(name));
 }
 
 export function printColorPickerConnection(
@@ -46,7 +53,7 @@ export function printColorPickerConnection(
   const valueCommands = value.ownership?.laterDefined === "silent-command",
     formatCommands = format.ownership?.laterDefined === "silent-command";
   const live = colorPickerLiveOptions(f);
-  const nullable = new Set(["name", "form", "locale", "dir"]);
+  const nullable = new Set(["name", "form", "locale", "dir", ...colorPickerLabelOptions(f)]);
   const option = (name: string) =>
     `next.${name}${nullable.has(name) ? " ?? null" : f.props[name]?.type === "boolean" ? ` ?? ${f.props[name].defaultValue ?? "false"}` : ""}`;
   const options = f.setters

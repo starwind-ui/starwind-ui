@@ -10,7 +10,13 @@ import {
   meetsIntegrationPolicyFloor,
   resolveAstroMajor,
   type SupportedAstroMajor,
+  withCatalogParentLookup,
 } from "./astro-integration-version.js";
+import {
+  deferCatalogNotices,
+  excludeCatalogDependencies,
+  isCatalogDependencySpec,
+} from "./dependency-resolver.js";
 import { readJsonFile } from "./fs.js";
 import { REACT_18_DEFAULTS, REACT_19_DEFAULTS } from "./install-defaults.js";
 import { installDependencies, type PackageManager } from "./package-manager.js";
@@ -69,10 +75,12 @@ export async function preflightAstroReactIntegration(
   const configReadiness = await inspectAstroReactConfigFile();
   if (configReadiness.status === "manual-action-required") return configReadiness;
 
+  // A catalog package can sit in the workspace root, as the catalog Astro lookup allows.
+  const readPackageVersion = withCatalogParentLookup(readInstalledVersion, dependencies);
   const packages = resolveAstroReactPackages(dependencies, astroMajor, {
-    integration: await readInstalledVersion("@astrojs/react"),
-    react: await readInstalledVersion("react"),
-    reactDom: await readInstalledVersion("react-dom"),
+    integration: await readPackageVersion("@astrojs/react"),
+    react: await readPackageVersion("react"),
+    reactDom: await readPackageVersion("react-dom"),
   });
   if ("status" in packages) return packages;
 
@@ -113,11 +121,16 @@ export async function ensureAstroReactIntegration(
     return { status: "declined" };
   }
 
-  if (preflight.packages.production.length > 0) {
-    await installDependencies(preflight.packages.production, options.packageManager);
+  // Catalog entries stay as they are. The caller prints their notices.
+  const production = await excludeCatalogDependencies(preflight.packages.production);
+  const development = await excludeCatalogDependencies(preflight.packages.development);
+  deferCatalogNotices([...production.catalogNotices, ...development.catalogNotices]);
+
+  if (production.dependencies.length > 0) {
+    await installDependencies(production.dependencies, options.packageManager);
   }
-  if (preflight.packages.development.length > 0) {
-    await installDependencies(preflight.packages.development, options.packageManager, true);
+  if (development.dependencies.length > 0) {
+    await installDependencies(development.dependencies, options.packageManager, true);
   }
 
   if (!(await setupAstroReactConfig())) {
@@ -264,7 +277,8 @@ function meetsReactMajorPolicy(
 ): boolean {
   if (installedVersion) {
     if (installedVersion.major !== selectedMajor) return false;
-    if (!declaredRange) return true;
+    // A catalog entry has no range to compare, so the installed version decides.
+    if (!declaredRange || isCatalogDependencySpec(declaredRange)) return true;
     try {
       return semver.satisfies(installedVersion, declaredRange);
     } catch {

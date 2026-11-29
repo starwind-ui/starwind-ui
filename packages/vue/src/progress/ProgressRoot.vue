@@ -3,6 +3,26 @@
 import { createProgress, type ProgressValue } from "@starwind-ui/runtime/progress";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
+function getProgressAriaBound(bound: number, fallback: number): number {
+  return Number.isFinite(bound) ? bound : fallback;
+}
+function getProgressAriaValueMin(min: number, max: number): number {
+  return Math.min(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueMax(min: number, max: number): number {
+  return Math.max(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueNow(
+  value: ProgressValue | undefined,
+  min: number,
+  max: number,
+): number | undefined {
+  if (value == null || !Number.isFinite(value)) return undefined;
+  return Math.min(
+    Math.max(value, getProgressAriaValueMin(min, max)),
+    getProgressAriaValueMax(min, max),
+  );
+}
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
@@ -77,6 +97,9 @@ watch(
     :data-max="props['max']"
     :data-indeterminate="props['value'] == null ? '' : undefined"
     :role="'progressbar'"
+    :aria-valuemin="getProgressAriaValueMin(props['min'], props['max'])"
+    :aria-valuemax="getProgressAriaValueMax(props['min'], props['max'])"
+    :aria-valuenow="getProgressAriaValueNow(props['value'], props['min'], props['max'])"
     :aria-valuetext="props['ariaValuetext']"
     ref="rootRef"
   >

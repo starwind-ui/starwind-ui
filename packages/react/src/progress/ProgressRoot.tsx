@@ -9,6 +9,27 @@ import { createProgress, type ProgressValue } from "@starwind-ui/runtime/progres
 import * as React from "react";
 import { setRef } from "../internal/compose-refs";
 import { useIsomorphicLayoutEffect } from "../internal/use-isomorphic-layout-effect";
+
+function getProgressAriaBound(bound: number, fallback: number): number {
+  return Number.isFinite(bound) ? bound : fallback;
+}
+function getProgressAriaValueMin(min: number, max: number): number {
+  return Math.min(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueMax(min: number, max: number): number {
+  return Math.max(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueNow(
+  value: ProgressValue | undefined,
+  min: number,
+  max: number,
+): number | undefined {
+  if (value == null || !Number.isFinite(value)) return undefined;
+  return Math.min(
+    Math.max(value, getProgressAriaValueMin(min, max)),
+    getProgressAriaValueMax(min, max),
+  );
+}
 export type ProgressRootProps = Omit<
   React.ComponentPropsWithoutRef<"div">,
   "value" | "min" | "max" | "format" | "locale" | "getAriaValueText" | "aria-valuetext"
@@ -83,6 +104,9 @@ const ProgressRoot = React.forwardRef<HTMLDivElement, ProgressRootProps>(functio
       data-max={max}
       data-indeterminate={value == null ? "" : undefined}
       role={"progressbar"}
+      aria-valuemin={getProgressAriaValueMin(min, max)}
+      aria-valuemax={getProgressAriaValueMax(min, max)}
+      aria-valuenow={getProgressAriaValueNow(value, min, max)}
       aria-valuetext={ariaValueText}
       ref={composedRef}
     >

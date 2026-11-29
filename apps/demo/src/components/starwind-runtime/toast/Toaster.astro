@@ -31,10 +31,12 @@ type Props = HTMLAttributes<"div"> & {
   gap?: string;
   peek?: string;
   duration?: number;
+  closeLabel?: string;
 };
 
 const {
   class: className,
+  closeLabel = "Close notification",
   duration = 5000,
   gap = "0.5rem",
   limit = 3,
@@ -77,7 +79,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -105,7 +107,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -133,7 +135,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -161,7 +163,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -189,7 +191,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -217,7 +219,7 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>

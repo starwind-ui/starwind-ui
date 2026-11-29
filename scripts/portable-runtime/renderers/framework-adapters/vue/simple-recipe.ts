@@ -16,11 +16,11 @@ export const simpleRecipeOperations: CommandOperations = {
     ${condition ? `watch(() => ${condition}, connect, { flush: 'post' });` : ""}
     ${commands.map((c) => `watch([${c.reads.map((r) => `() => ${r}`).join(", ")}], () => { ${c.body} }, { flush: 'post' });`).join("\n")}`;
   },
-  frame({ recipe, imports, fields, attrs, code }) {
+  frame({ recipe, imports, fields, attrs, code, helpers }) {
     return `<script setup lang="ts">
 import { ${imports} } from '@starwind-ui/runtime/${recipe.runtime}';
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
-defineOptions({ inheritAttrs: false });
+${helpers ? `${helpers}\n` : ""}defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{ ${fields} }>(), { ${recipe.props
       .filter((p) => p.default !== undefined)
       .map((p) => `${JSON.stringify(p.attribute ?? p.name)}: ${p.default}`)

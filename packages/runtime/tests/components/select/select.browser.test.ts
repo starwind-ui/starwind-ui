@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { page } from "vitest/browser";
 
 import { createPopover } from "../../../src/components/popover/popover";
 import { createSelect, refreshSelectPortalSurface } from "../../../src/components/select/select";
@@ -2510,6 +2511,77 @@ describe("createSelect", () => {
     expect(Number.parseFloat(getPopup().style.top)).toBeLessThan(220);
     expect(Number.parseFloat(getPopup().style.maxHeight)).toBeGreaterThan(100);
   });
+
+  // Rows: authored align, trigger edge, popup width, resolved align.
+  it.each([
+    ["end", "left", 240, "start"],
+    ["start", "right", 240, "end"],
+    // Neither alignment fits a 370px popup, so it slides inside the viewport padding.
+    ["start", "right", 370, "end"],
+  ] as const)(
+    "keeps a capped %s-aligned list near the %s phone edge on screen (%ipx wide, resolves %s)",
+    async (align, edge, width, expectedAlign) => {
+      // Other tests in this file mock window.innerHeight, so read the size from the document.
+      const original = {
+        height: document.documentElement.clientHeight,
+        width: document.documentElement.clientWidth,
+      };
+      await page.viewport(390, 844);
+      // Android often reports a fractional visual viewport height.
+      const heightSpy = vi.spyOn(window.visualViewport!, "height", "get").mockReturnValue(843.7);
+      const style = document.createElement("style");
+      style.textContent = `
+        [data-sw-select-trigger] {
+          position: fixed;
+          ${edge}: 16px;
+          top: 400px;
+          width: 80px;
+          height: 32px;
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+        [data-sw-select-popup] { width: ${width}px; display: flex; flex-direction: column; overflow: hidden; }
+        [data-sw-select-list] { overflow-y: auto; }
+        [data-sw-select-item] { height: 32px; flex-shrink: 0; }
+      `;
+      document.head.append(style);
+      let select: ReturnType<typeof createSelect> | undefined;
+      try {
+        const root = renderSelect({ alignItemWithTrigger: false });
+        getPositioner().setAttribute("data-align", align);
+        // A 640px list fits neither the 388px above nor the 399.7px below the trigger.
+        getList().insertAdjacentHTML(
+          "beforeend",
+          Array.from(
+            { length: 15 },
+            (_, index) => `<div data-sw-select-item data-value="extra-${index}">Extra</div>`,
+          ).join(""),
+        );
+        select = createSelect(root);
+
+        getTrigger().click();
+        await waitForFloatingPosition();
+
+        const rect = getPopup().getBoundingClientRect();
+        const anchor = getTrigger().getBoundingClientRect();
+        expect(rect.height).toBeGreaterThan(300);
+        expect(rect.left).toBeGreaterThanOrEqual(8);
+        expect(rect.right).toBeLessThanOrEqual(window.innerWidth - 8);
+        expect(rect.left).toBeLessThan(anchor.right);
+        expect(rect.right).toBeGreaterThan(anchor.left);
+        expect(rect.top).toBeGreaterThanOrEqual(anchor.bottom);
+        expect(getPopup().getAttribute("data-side")).toBe("bottom");
+        expect(getPopup().getAttribute("data-align")).toBe(expectedAlign);
+      } finally {
+        select?.destroy();
+        style.remove();
+        heightSpy.mockRestore();
+        await page.viewport(original.width, original.height);
+      }
+    },
+  );
 
   it("flips styled non-item-aligned placement using the fixed popup's real height", async () => {
     const root = renderSelect({ alignItemWithTrigger: false, defaultValue: "dark" });

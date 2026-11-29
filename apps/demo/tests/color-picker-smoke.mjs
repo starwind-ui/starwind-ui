@@ -417,9 +417,10 @@ try {
   await canonical.getByText("Canonical docs example", { exact: true }).waitFor();
   const canonicalTrigger = canonical.getByRole("button", { name: "Open brand color picker" });
   await canonicalTrigger.click();
-  const canonicalPopup = page.locator(
-    '[data-slot="color-picker-content"][aria-label="Brand color editor"]',
-  );
+  // The popup takes its name from the trigger.
+  const canonicalPopup = page
+    .getByRole("dialog", { name: "Open brand color picker", exact: true })
+    .and(page.locator('[data-slot="color-picker-content"]'));
   await canonicalPopup.waitFor();
   const canonicalClear = canonicalPopup.locator('[data-slot="color-picker-clear"]');
   assert.equal(await canonicalClear.count(), 1);
@@ -538,7 +539,7 @@ try {
   await advancedTrigger.click();
   const advancedPopup = page.getByTestId("canonical-color-picker-content");
   await advancedPopup.waitFor();
-  const eligibleClear = advancedPopup.getByRole("button", { name: "Clear color" });
+  const eligibleClear = advancedPopup.getByRole("button", { name: "Clear", exact: true });
   assert.equal(await eligibleClear.isVisible(), true);
   assert.equal(await eligibleClear.isEnabled(), true);
   assert.equal(

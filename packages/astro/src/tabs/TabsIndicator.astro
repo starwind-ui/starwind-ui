@@ -10,6 +10,6 @@ type Props = HTMLAttributes<"span">;
 const { ...rest } = Astro.props;
 ---
 
-<span {...rest} data-sw-tabs-indicator>
+<span {...rest} data-sw-tabs-indicator role="presentation">
   <slot />
 </span>

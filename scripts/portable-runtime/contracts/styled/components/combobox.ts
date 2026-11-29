@@ -348,6 +348,7 @@ export const comboboxStyledContract: StyledAdapterContract = {
         fields: [
           { name: "children", optional: true, type: "React.ReactNode", frameworks: ["react"] },
           { name: "showClear", optional: true, type: "boolean" },
+          { name: "clearLabel", optional: true, type: "string" },
           { name: "showTrigger", optional: true, type: "boolean" },
         ],
       },
@@ -357,6 +358,7 @@ export const comboboxStyledContract: StyledAdapterContract = {
           { name: "disabled", defaultValue: "false" },
           { name: "size", defaultValue: '"md"' },
           { name: "showClear", defaultValue: "false" },
+          { name: "clearLabel", defaultValue: '"Clear selection"' },
           { name: "showTrigger", defaultValue: "true" },
         ],
         rest: "rest",
@@ -472,10 +474,7 @@ export const comboboxStyledContract: StyledAdapterContract = {
                       attrs: [
                         { name: "asChild", value: { type: "literal", value: true } },
                         { name: "disabled", value: { type: "variable", name: "disabled" } },
-                        {
-                          name: "aria-label",
-                          value: { type: "literal", value: "Clear selection" },
-                        },
+                        { name: "aria-label", value: { type: "variable", name: "clearLabel" } },
                         {
                           name: "data-slot",
                           value: { type: "literal", value: "combobox-clear" },
@@ -646,8 +645,8 @@ export const comboboxStyledContract: StyledAdapterContract = {
                 },
                 { name: "asChild", value: { type: "variable", name: "asChild" } },
                 { name: "disabled", value: { type: "variable", name: "disabled" } },
-                { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "aria-label", value: { type: "literal", value: "Clear selection" } },
+                { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "data-slot", value: { type: "literal", value: "combobox-clear" } },
               ],
               // An asChild child owns its content, as on ComboboxTrigger.
@@ -662,8 +661,8 @@ export const comboboxStyledContract: StyledAdapterContract = {
               attrs: [
                 { name: "asChild", value: { type: "literal", value: true } },
                 { name: "disabled", value: { type: "variable", name: "disabled" } },
-                { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "aria-label", value: { type: "literal", value: "Clear selection" } },
+                { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "data-slot", value: { type: "literal", value: "combobox-clear" } },
               ],
               children: [

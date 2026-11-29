@@ -9,16 +9,18 @@ defineOptions({ inheritAttrs: false });
 
 export type ComboboxInputProps = Omit<
   InputHTMLAttributes,
-  "class" | "disabled" | "showClear" | "showTrigger" | "size"
+  "class" | "clearLabel" | "disabled" | "showClear" | "showTrigger" | "size"
 > &
   VariantProps<typeof comboboxInputGroup> & {
     showClear?: boolean;
+    clearLabel?: string;
     showTrigger?: boolean;
     class?: ClassValue;
     disabled?: boolean;
   };
 type ComboboxInputDeclaredProps = {
   showClear?: boolean;
+  clearLabel?: string;
   showTrigger?: boolean;
   class?: ClassValue;
   disabled?: boolean;
@@ -29,6 +31,7 @@ const {
   disabled = false,
   size = "md",
   showClear = false,
+  clearLabel = "Clear selection",
   showTrigger = true,
 } = defineProps<ComboboxInputDeclaredProps>();
 defineSlots<{
@@ -45,7 +48,7 @@ const attrs = useAttrs();
   >
     <ComboboxPrimitive.ComboboxInput
       :class="comboboxInput()"
-      v-bind="{ ...attrs, disabled: disabled }"
+      v-bind="{ disabled: disabled, ...attrs }"
       data-slot="combobox-input"
     />
     <InputGroupAddon align="inline-end">
@@ -82,7 +85,7 @@ const attrs = useAttrs();
       <template v-if="showClear">
         <ComboboxPrimitive.ComboboxClear
           :as-child="true"
-          v-bind="{ disabled: disabled, 'aria-label': 'Clear selection' }"
+          v-bind="{ disabled: disabled, 'aria-label': clearLabel }"
           data-slot="combobox-clear"
         >
           <InputGroupButton

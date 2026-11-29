@@ -29,6 +29,10 @@ export type ColorPickerDefaultEditorProps = {
         disabled?: boolean;
       }
   )[];
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
 };
 type ColorPickerDefaultEditorDeclaredProps = {
   size?: "sm" | "md" | "lg";
@@ -45,6 +49,10 @@ type ColorPickerDefaultEditorDeclaredProps = {
         disabled?: boolean;
       }
   )[];
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
 } & /* @vue-ignore */ ColorPickerDefaultEditorProps;
 const {
   size = "md",
@@ -54,6 +62,10 @@ const {
   formatControl = "select",
   formats = ["hex", "rgb", "hsl", "hsb"],
   swatches = [],
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
 } = defineProps<ColorPickerDefaultEditorDeclaredProps>();
 defineSlots<{}>();
 const isSwatchDescriptor = computed(
@@ -83,7 +95,7 @@ const hasSwatchesAttribute = computed(() =>
       <ColorPickerChannelSlider channel="alpha" />
     </div>
     <template v-if="showEyeDropper">
-      <ColorPickerEyeDropper aria-label="Pick a color from the screen">
+      <ColorPickerEyeDropper :aria-label="eyeDropperLabel">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -109,6 +121,7 @@ const hasSwatchesAttribute = computed(() =>
       :formats="formats"
       :portal-container="portalContainer"
       :disable-portal="disablePortal"
+      :format-label="formatLabel"
       class="min-w-0 flex-1"
     />
   </div>
@@ -120,7 +133,7 @@ const hasSwatchesAttribute = computed(() =>
       data-slot="color-picker-separator"
     />
     <template v-if="normalizedSwatches.length > 0">
-      <ColorPickerSwatchGroup aria-label="Suggested colors">
+      <ColorPickerSwatchGroup :aria-label="swatchesLabel">
         <template v-for="swatch in normalizedSwatches">
           <ColorPickerSwatch
             :value="swatch.value"
@@ -130,6 +143,8 @@ const hasSwatchesAttribute = computed(() =>
         </template>
       </ColorPickerSwatchGroup>
     </template>
-    <ColorPickerClear aria-label="Clear color"> Clear </ColorPickerClear>
+    <ColorPickerClear>
+      {{ clearLabel }}
+    </ColorPickerClear>
   </div>
 </template>

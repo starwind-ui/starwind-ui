@@ -15,6 +15,9 @@ export type SidebarProps = React.ComponentPropsWithoutRef<"div"> & {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  mobileLabel?: string;
+  mobileDescriptionLabel?: string;
+  closeLabel?: string;
   ref?: React.Ref<HTMLDivElement>;
 };
 
@@ -23,6 +26,9 @@ function Sidebar(props: SidebarProps) {
     side = "left",
     variant = "sidebar",
     collapsible = "offcanvas",
+    mobileLabel = "Sidebar",
+    mobileDescriptionLabel = "Mobile navigation sidebar",
+    closeLabel = "Close sheet",
     ref,
     className,
     children,
@@ -83,6 +89,7 @@ function Sidebar(props: SidebarProps) {
       <Sheet className="md:hidden" data-sidebar="mobile" data-slot="sidebar-mobile">
         <SheetContent
           side={side}
+          closeLabel={closeLabel}
           className={sidebarMobileContent()}
           style={mobileStyle}
           data-sw-sidebar-side={side}
@@ -90,9 +97,9 @@ function Sidebar(props: SidebarProps) {
           data-slot="sidebar-mobile-content"
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
+            <SheetTitle>{mobileLabel}</SheetTitle>
 
-            <SheetDescription>Mobile navigation sidebar</SheetDescription>
+            <SheetDescription>{mobileDescriptionLabel}</SheetDescription>
           </SheetHeader>
 
           <div className="flex h-full w-full flex-col">{children}</div>

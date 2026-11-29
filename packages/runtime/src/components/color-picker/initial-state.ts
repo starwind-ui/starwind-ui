@@ -46,6 +46,56 @@ export type ColorPickerInitialChannel =
   | "blue"
   | "alpha";
 export type ColorPickerInitialAxis = "x" | "y";
+
+/** Text options for the English strings that Runtime announces. Each one is optional. */
+export type ColorPickerLabelOptions = {
+  /**
+   * Value text and color description for an empty value in server-rendered markup. After the
+   * controller starts, the inputs describe the retained editing color. Defaults to "Empty".
+   */
+  emptyLabel?: string;
+  /** Role description of the 2D area inputs. Defaults to "2D Slider". */
+  areaRoleDescriptionLabel?: string;
+  /** Name of the hue channel. Defaults to "Hue". */
+  hueLabel?: string;
+  /** Name of the saturation channel. Defaults to "Saturation". */
+  saturationLabel?: string;
+  /** Name of the brightness channel. Defaults to "Brightness". */
+  brightnessLabel?: string;
+  /** Name of the lightness channel. Defaults to "Lightness". */
+  lightnessLabel?: string;
+  /** Name of the red channel. Defaults to "Red". */
+  redLabel?: string;
+  /** Name of the green channel. Defaults to "Green". */
+  greenLabel?: string;
+  /** Name of the blue channel. Defaults to "Blue". */
+  blueLabel?: string;
+  /** Name of the alpha channel. Defaults to "Alpha". */
+  alphaLabel?: string;
+};
+export type ColorPickerLabelOption = keyof ColorPickerLabelOptions;
+
+/** Each label option, the Root data attribute that carries it to the client, and its default. */
+export const COLOR_PICKER_LABEL_OPTIONS = [
+  { option: "emptyLabel", attribute: "data-empty-label", defaultValue: "Empty" },
+  {
+    option: "areaRoleDescriptionLabel",
+    attribute: "data-area-role-description-label",
+    defaultValue: "2D Slider",
+  },
+  { option: "hueLabel", attribute: "data-hue-label", defaultValue: "Hue" },
+  { option: "saturationLabel", attribute: "data-saturation-label", defaultValue: "Saturation" },
+  { option: "brightnessLabel", attribute: "data-brightness-label", defaultValue: "Brightness" },
+  { option: "lightnessLabel", attribute: "data-lightness-label", defaultValue: "Lightness" },
+  { option: "redLabel", attribute: "data-red-label", defaultValue: "Red" },
+  { option: "greenLabel", attribute: "data-green-label", defaultValue: "Green" },
+  { option: "blueLabel", attribute: "data-blue-label", defaultValue: "Blue" },
+  { option: "alphaLabel", attribute: "data-alpha-label", defaultValue: "Alpha" },
+] as const satisfies readonly {
+  option: ColorPickerLabelOption;
+  attribute: `data-${string}`;
+  defaultValue: string;
+}[];
 export type ColorPickerInitialOrientation = "horizontal" | "vertical";
 
 export type ColorPickerInitialStateOptions = {
@@ -68,7 +118,7 @@ export type ColorPickerInitialStateOptions = {
   ) => string;
   getAreaRoleDescription?: (locale?: string) => string;
   getColorDescription?: (color: ColorPickerColor | null) => string;
-};
+} & ColorPickerLabelOptions;
 
 export type ColorPickerInitialState = Readonly<{
   value: ColorPickerColor | null;
@@ -89,6 +139,8 @@ export type ColorPickerInitialState = Readonly<{
   dir?: ColorPickerInitialDirection;
   getAriaValueText?: ColorPickerInitialStateOptions["getAriaValueText"];
   getAreaRoleDescription?: ColorPickerInitialStateOptions["getAreaRoleDescription"];
+  /** Label options that the caller set. Unset labels use their English default. */
+  labels: Readonly<ColorPickerLabelOptions>;
 }>;
 
 type EmptyPartRequest = { part: Exclude<ColorPickerInitialPartName, ContextPartName> };
@@ -172,6 +224,7 @@ export function createColorPickerInitialState(
   const value = normalizeInitialValue(requested, { allowEmpty, alpha });
   const valueAsString = serializeColorPickerValue(value, format, alpha);
   const locale = options.locale;
+  const labels = pickColorPickerLabels(options);
   const getColorDescription = options.getColorDescription;
   const required = options.required ?? false;
   const disabled = options.disabled ?? false;
@@ -181,7 +234,8 @@ export function createColorPickerInitialState(
     defaultValueAsString: valueAsString,
     cssColor: value?.toString(value.alpha < 1 ? "hexa" : "hex") ?? "transparent",
     colorDescription:
-      getColorDescription?.(value) ?? describeColorPickerValue(value, format, alpha, locale),
+      getColorDescription?.(value) ??
+      describeColorPickerValue(value, format, alpha, locale, labels),
     format,
     alpha,
     allowEmpty,
@@ -199,6 +253,7 @@ export function createColorPickerInitialState(
     ...(options.getAreaRoleDescription === undefined
       ? {}
       : { getAreaRoleDescription: options.getAreaRoleDescription }),
+    labels,
   };
   return Object.freeze(state);
 }
@@ -225,6 +280,7 @@ export function projectColorPickerInitialPart(
           "data-form": state.form,
           "data-required": state.required,
           "data-locale": state.locale,
+          ...colorPickerLabelAttributes(state.labels),
           dir: state.dir,
         },
         ownedAttributes: [
@@ -239,6 +295,9 @@ export function projectColorPickerInitialPart(
           "data-form",
           "data-required",
           "data-locale",
+          ...COLOR_PICKER_LABEL_OPTIONS.filter(
+            ({ option }) => state.labels[option] !== undefined,
+          ).map(({ attribute }) => attribute),
           "dir",
         ],
         styles: {
@@ -306,12 +365,13 @@ export function projectColorPickerInitialPart(
       const otherStep = request.axis === "y" ? context.xStep : context.yStep;
       const valueText = state.value
         ? (state.getAriaValueText?.(channel, channelProjection.displayed, state.value) ??
-          `${formatColorPickerChannel(channel, channelProjection.displayed, state.locale)}, ${formatColorPickerChannel(
+          `${formatColorPickerChannel(channel, channelProjection.displayed, state.locale, state.labels)}, ${formatColorPickerChannel(
             otherChannel,
             projectColorPickerChannel(state.value, otherChannel, otherStep).displayed,
             state.locale,
+            state.labels,
           )}`)
-        : "Empty";
+        : labelText(state.labels, "emptyLabel");
       return projection("areaInput", {
         attributes: {
           type: "range",
@@ -327,10 +387,10 @@ export function projectColorPickerInitialPart(
           "aria-roledescription":
             request.ariaRoleDescription ??
             state.getAreaRoleDescription?.(state.locale) ??
-            "2D Slider",
+            labelText(state.labels, "areaRoleDescriptionLabel"),
           "aria-valuetext": valueText,
           "aria-description": state.colorDescription,
-          "aria-label": request.ariaLabel ?? label(channel),
+          "aria-label": request.ariaLabel ?? channelLabel(channel, state.labels),
           "aria-labelledby": request.ariaLabelledBy,
         },
         properties: {
@@ -349,6 +409,7 @@ export function projectColorPickerInitialPart(
           ...(request.ariaRoleDescription === undefined ? ["aria-roledescription"] : []),
           "aria-valuetext",
           "aria-description",
+          ...(request.ariaLabel === undefined ? ["aria-label"] : []),
         ],
         ownedProperties: ["value", "disabled", "readOnly"],
       });
@@ -389,8 +450,13 @@ export function projectColorPickerInitialPart(
       );
       const valueText = state.value
         ? (state.getAriaValueText?.(request.channel, channelProjection.displayed, state.value) ??
-          formatColorPickerChannel(request.channel, channelProjection.displayed, state.locale))
-        : "Empty";
+          formatColorPickerChannel(
+            request.channel,
+            channelProjection.displayed,
+            state.locale,
+            state.labels,
+          ))
+        : labelText(state.labels, "emptyLabel");
       return projection("channelSliderInput", {
         attributes: {
           type: "range",
@@ -404,7 +470,7 @@ export function projectColorPickerInitialPart(
           "aria-orientation": request.orientation ?? "horizontal",
           "aria-valuetext": valueText,
           "aria-description": state.colorDescription,
-          "aria-label": request.ariaLabel ?? label(request.channel),
+          "aria-label": request.ariaLabel ?? channelLabel(request.channel, state.labels),
         },
         properties: {
           value: String(channelProjection.displayed),
@@ -421,6 +487,7 @@ export function projectColorPickerInitialPart(
           "aria-orientation",
           "aria-valuetext",
           "aria-description",
+          ...(request.ariaLabel === undefined ? ["aria-label"] : []),
         ],
         ownedProperties: ["value", "disabled", "readOnly"],
       });
@@ -619,8 +686,9 @@ export function formatColorPickerChannel(
   channel: ColorPickerInitialChannel,
   value: number,
   locale?: string,
+  labels: ColorPickerLabelOptions = {},
 ): string {
-  const name = label(channel);
+  const name = channelLabel(channel, labels);
   if (["saturation", "brightness", "lightness", "alpha"].includes(channel)) {
     return `${name} ${new Intl.NumberFormat(locale, {
       maximumFractionDigits: 2,
@@ -645,8 +713,9 @@ function describeColorPickerValue(
   format: ColorPickerFormat,
   alpha: boolean,
   locale?: string,
+  labels: ColorPickerLabelOptions = {},
 ): string {
-  if (!value) return "Empty";
+  if (!value) return labelText(labels, "emptyLabel");
   const channels =
     format === "hsl"
       ? (["hue", "saturation", "lightness", "alpha"] as const)
@@ -654,7 +723,9 @@ function describeColorPickerValue(
         ? (["hue", "saturation", "brightness", "alpha"] as const)
         : (["red", "green", "blue", "alpha"] as const);
   return `${serializeColorPickerValue(value, format, alpha)}; ${channels
-    .map((channel) => formatColorPickerChannel(channel, channelValue(value, channel), locale))
+    .map((channel) =>
+      formatColorPickerChannel(channel, channelValue(value, channel), locale, labels),
+    )
     .join(", ")}`;
 }
 
@@ -765,8 +836,39 @@ function equalColor(a: ColorPickerColor | null, b: ColorPickerColor | null) {
   return a === b || (!!a && !!b && a.equals(b));
 }
 
-function label(channel: ColorPickerInitialChannel) {
-  return channel[0]!.toUpperCase() + channel.slice(1);
+function channelLabel(channel: ColorPickerInitialChannel, labels: ColorPickerLabelOptions) {
+  const option = `${channel}Label` as const;
+  // A channel name from untyped input has no label option. It keeps the capitalized name.
+  if (!COLOR_PICKER_LABEL_OPTIONS.some((entry) => entry.option === option)) {
+    return channel.charAt(0).toUpperCase() + channel.slice(1);
+  }
+  return labelText(labels, option);
+}
+
+function labelText(labels: ColorPickerLabelOptions, option: ColorPickerLabelOption) {
+  return (
+    labels[option] ??
+    COLOR_PICKER_LABEL_OPTIONS.find((entry) => entry.option === option)!.defaultValue
+  );
+}
+
+function pickColorPickerLabels(
+  options: ColorPickerLabelOptions,
+): Readonly<ColorPickerLabelOptions> {
+  const labels: ColorPickerLabelOptions = {};
+  for (const { option } of COLOR_PICKER_LABEL_OPTIONS) {
+    const value = options[option];
+    if (value !== undefined) labels[option] = value;
+  }
+  return Object.freeze(labels);
+}
+
+function colorPickerLabelAttributes(labels: ColorPickerLabelOptions) {
+  return Object.fromEntries(
+    COLOR_PICKER_LABEL_OPTIONS.flatMap(({ option, attribute }) =>
+      labels[option] === undefined ? [] : [[attribute, labels[option]]],
+    ),
+  );
 }
 
 function cssNumber(value: number) {

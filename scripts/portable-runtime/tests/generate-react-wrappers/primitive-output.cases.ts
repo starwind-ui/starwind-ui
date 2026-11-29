@@ -614,6 +614,15 @@ export function defineReactPrimitiveOutputTests(getTempRoot: GetTempRoot): void 
     );
     expect(compactCode(progressRoot)).toContain(compactCode("locale?: Intl.LocalesArgument"));
     expect(compactCode(progressRoot)).toContain(compactCode("data-sw-progress"));
+    expect(compactCode(progressRoot)).toContain(
+      compactCode("aria-valuemin={getProgressAriaValueMin(min, max)}"),
+    );
+    expect(compactCode(progressRoot)).toContain(
+      compactCode("aria-valuemax={getProgressAriaValueMax(min, max)}"),
+    );
+    expect(compactCode(progressRoot)).toContain(
+      compactCode("aria-valuenow={getProgressAriaValueNow(value, min, max)}"),
+    );
     expect(compactCode(menuRoot)).toContain(
       compactCode("onCloseComplete?: (details: MenuCloseCompleteDetails) => void;"),
     );

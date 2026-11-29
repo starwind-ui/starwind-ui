@@ -291,7 +291,8 @@ describe("createMenu", () => {
     trigger.click();
     await waitForFloatingPosition();
 
-    expect(popup.style.left).toBe(`${triggerLeft + 20 - 160}px`);
+    // The end edge of the trigger is 4px from the viewport, so the popup slides back to the 8px padding.
+    expect(popup.style.left).toBe(`${window.innerWidth - 8 - 160}px`);
     expect(popup.getAttribute("data-side")).toBe("bottom");
     expect(popup.getAttribute("data-align")).toBe("end");
 

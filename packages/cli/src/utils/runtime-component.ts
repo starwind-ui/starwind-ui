@@ -18,7 +18,10 @@ import {
   updateConfig,
 } from "./config.js";
 import { PATHS } from "./constants.js";
-import { filterUninstalledDependencies } from "./dependency-resolver.js";
+import {
+  filterUninstalledDependencies,
+  partitionCatalogBlockedItems,
+} from "./dependency-resolver.js";
 import {
   type CliFrameworkTarget,
   type FrameworkTargetPolicy,
@@ -316,12 +319,22 @@ export async function installRuntimeComponents<TFramework extends CliFrameworkTa
     );
     const installableComponents: PlannedComponent<TFramework>[] = [];
     const installOutcomes = new Map<string, { installable: boolean; reason?: string }>();
+    // A component that needs a newer version than its catalog holds is not written.
+    const catalogPartition = await partitionCatalogBlockedItems(plannedComponents, {
+      getName: (planned) => planned.component.name,
+      getRequirements: (planned) => planned.registryTarget.packageRequirements,
+    });
+    const catalogReasons = new Map(
+      catalogPartition.blocked.map(({ item, reason }) => [item, reason] as const),
+    );
 
     for (const planned of plannedComponents) {
       const conflictPaths = planned.files
         .filter((file) => file.state === "conflict")
         .map((file) => file.path);
-      let reason = conflictPaths.length > 0 ? formatInstallFileConflicts(conflictPaths) : undefined;
+      let reason =
+        catalogReasons.get(planned) ??
+        (conflictPaths.length > 0 ? formatInstallFileConflicts(conflictPaths) : undefined);
 
       if (!reason) {
         const blockedDependency = planned.registryTarget.componentDependencies.find(
@@ -352,8 +365,13 @@ export async function installRuntimeComponents<TFramework extends CliFrameworkTa
     }
 
     plannedComponents = installableComponents;
+    // The CLI never installs a catalog package, so its ranges cannot conflict.
     packageRequirements = dedupePackageRequirements(
-      plannedComponents.flatMap(({ registryTarget }) => registryTarget.packageRequirements),
+      plannedComponents.flatMap(({ registryTarget }) =>
+        registryTarget.packageRequirements.filter(
+          (requirement) => !catalogPartition.catalogPackages.has(requirement.name),
+        ),
+      ),
     );
   } catch (error) {
     return {
@@ -1001,10 +1019,34 @@ async function finalizeRuntimeUpdatePackagePlan<TFramework extends CliFrameworkT
 ): Promise<void> {
   if (plan.updates.length === 0) return;
 
+  // An update that the catalog version fails keeps its files and version. This runs first,
+  // because the CLI never installs a catalog package, so its ranges cannot conflict.
+  const catalogPartition = await partitionCatalogBlockedItems(plan.updates, {
+    getName: (item) => item.component.name,
+    getRequirements: (item) => item.packageRequirements,
+  });
+  const { catalogPackages } = catalogPartition;
+  const duplicateNames = getDuplicateUpdateNames(plan.updates);
+
+  for (const { item, reason } of catalogPartition.blocked) {
+    plan.skipped.push({
+      delivery: item.delivery,
+      error: reason,
+      ...(duplicateNames.has(item.component.name) ? { framework: item.framework } : {}),
+      name: item.component.name,
+      newVersion: item.newVersion,
+      oldVersion: item.oldVersion,
+      status: "skipped",
+    });
+  }
+  plan.updates = catalogPartition.retained;
+
+  const installableRequirements = (item: RuntimeUpdatePlanItem<TFramework>) =>
+    item.packageRequirements.filter((requirement) => !catalogPackages.has(requirement.name));
   const rangesByPackage = new Map<string, Set<string>>();
 
   for (const item of plan.updates) {
-    for (const requirement of item.packageRequirements) {
+    for (const requirement of installableRequirements(item)) {
       const ranges = rangesByPackage.get(requirement.name) ?? new Set<string>();
       ranges.add(requirement.range);
       rangesByPackage.set(requirement.name, ranges);
@@ -1020,7 +1062,7 @@ async function finalizeRuntimeUpdatePackagePlan<TFramework extends CliFrameworkT
     const retainedUpdates: RuntimeUpdatePlanItem<TFramework>[] = [];
 
     for (const item of plan.updates) {
-      const conflicts = item.packageRequirements.filter((requirement) =>
+      const conflicts = installableRequirements(item).filter((requirement) =>
         conflictingPackages.has(requirement.name),
       );
 
@@ -1050,7 +1092,7 @@ async function finalizeRuntimeUpdatePackagePlan<TFramework extends CliFrameworkT
   }
 
   plan.packageRequirements = dedupePackageRequirements(
-    plan.updates.flatMap((item) => item.packageRequirements),
+    plan.updates.flatMap(installableRequirements),
   );
   plan.packagesToInstall = await filterUninstalledDependencies(
     plan.packageRequirements.map(formatPackageRequirement),

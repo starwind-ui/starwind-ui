@@ -45,10 +45,5 @@
     <path
       d={"M15 6l-6 6l6 6"}
     />
-  </svg>
-  <span
-    class={"sr-only"}
-  >
-    Previous slide
-  </span>{/if}
+  </svg>{/if}
 </CarouselPrevious>

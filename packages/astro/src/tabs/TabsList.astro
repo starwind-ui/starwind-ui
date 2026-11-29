@@ -18,6 +18,7 @@ const { activateOnFocus = false, loopFocus = true, ...rest } = Astro.props;
   data-sw-tabs-list
   data-activate-on-focus={activateOnFocus ? "" : undefined}
   data-loop-focus={!loopFocus ? "false" : undefined}
+  role="tablist"
 >
   <slot />
 </div>

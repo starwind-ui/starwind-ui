@@ -277,7 +277,7 @@ ${
   styled
     ? `
 const builtIn = popup("native").querySelector('[data-slot="sheet-close"][data-sw-button]');
-assert(builtIn.tagName === "BUTTON" && builtIn.querySelector("svg") && builtIn.textContent.includes("Close sheet"), "stock close icon owner");
+assert(builtIn.tagName === "BUTTON" && builtIn.querySelector("svg") && builtIn.getAttribute("aria-label") === "Close sheet", "stock close icon owner");
 builtIn.click(); await finish(); assert(!state("native").native, "stock close button works");
 trigger("native"); await finish(); cases.native.replace("popup"); await finish();
 const replacement = popup("native").querySelector('[data-slot="sheet-close"][data-sw-button]');

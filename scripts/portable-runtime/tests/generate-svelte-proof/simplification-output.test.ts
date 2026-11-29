@@ -32,6 +32,9 @@ it.each(["collapsible", "progress", "popover"])(
         expect(value + indicator).not.toContain("register(owner");
         expect(indicator).toContain("element.style.transform = transform");
         expect(root).toContain("setFormatOptions(");
+        expect(root).toContain("aria-valuemin={getProgressAriaValueMin(min, max)}");
+        expect(root).toContain("aria-valuemax={getProgressAriaValueMax(min, max)}");
+        expect(root).toContain("aria-valuenow={getProgressAriaValueNow(value, min, max)}");
         expect(label).not.toContain("context?.register(owner, element)");
         expect(label).toContain("{@attach attachRef}");
       } else {

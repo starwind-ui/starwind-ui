@@ -1,0 +1,10 @@
+{
+  "impact": "behavior",
+  "components": {
+    "color-picker": "patch",
+    "combobox": "patch",
+    "context-menu": "patch",
+    "dropdown": "patch",
+    "select": "patch"
+  }
+}

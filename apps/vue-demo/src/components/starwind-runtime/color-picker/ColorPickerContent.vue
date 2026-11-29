@@ -21,6 +21,10 @@ export type ColorPickerContentProps = InstanceType<typeof PopoverContent>["$prop
           disabled?: boolean;
         }
     )[];
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
     class?: ClassValue;
   };
 type ColorPickerContentDeclaredProps = {
@@ -35,6 +39,10 @@ type ColorPickerContentDeclaredProps = {
         disabled?: boolean;
       }
   )[];
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
   class?: ClassValue;
   size?: ColorPickerContentProps["size"];
   side?: ColorPickerContentProps["side"];
@@ -55,6 +63,10 @@ const {
   exitMotion = "fade",
   portalContainer,
   disablePortal = false,
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
 } = defineProps<ColorPickerContentDeclaredProps>();
 defineSlots<{
   default?: () => unknown;
@@ -85,6 +97,10 @@ const attrs = useAttrs();
         :format-control="formatControl"
         :formats="formats"
         :swatches="swatches"
+        :eye-dropper-label="eyeDropperLabel"
+        :swatches-label="swatchesLabel"
+        :clear-label="clearLabel"
+        :format-label="formatLabel"
       />
     </slot>
   </PopoverContent>

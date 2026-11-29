@@ -10,6 +10,10 @@ import {
   setupAstroVueConfig,
   updateAstroVueConfigContent,
 } from "../../src/utils/astro-vue-integration.js";
+import {
+  resetCatalogDependencyWarnings,
+  warnCatalogDependencies,
+} from "../../src/utils/dependency-resolver.js";
 import * as packageManager from "../../src/utils/package-manager.js";
 import * as projectPath from "../../src/utils/project-path.js";
 
@@ -165,6 +169,74 @@ export default defineConfig({
       status: "manual-action-required",
       guidance: expect.stringContaining(guidance),
     });
+  });
+
+  it("keeps a catalog integration entry and reports it instead of installing", async () => {
+    resetCatalogDependencyWarnings();
+    vi.mocked(fs.readJson).mockImplementation((async (filePath: string) => {
+      if (filePath === "package.json") {
+        return { dependencies: { "@astrojs/vue": "catalog:astro", astro: "^7" } };
+      }
+      if (filePath === "node_modules/@astrojs/vue/package.json") return { version: "5.1.4" };
+      throw new Error(`missing ${filePath}`);
+    }) as never);
+
+    await expect(
+      ensureAstroVueIntegration({
+        packageManager: "pnpm",
+        projectPackage: { dependencies: { astro: "^7" } },
+        skipPrompts: true,
+      }),
+    ).resolves.toEqual({ status: "configured" });
+
+    expect(mockInstall).not.toHaveBeenCalled();
+    expect(mockWriteFile).toHaveBeenCalledWith(
+      "astro.config.ts",
+      expect.stringContaining("integrations: [vue()]"),
+      "utf8",
+    );
+    warnCatalogDependencies([], "pnpm");
+    expect(p.log.warn).toHaveBeenCalledWith(
+      '@astrojs/vue 5.1.4 from the pnpm catalog "astro" is too old. Set it to a version that matches ^7.1.2 in that catalog, then run pnpm install.',
+    );
+    vi.mocked(fs.readJson).mockReset();
+  });
+
+  it("checks a catalog integration prerelease against the full range", async () => {
+    resetCatalogDependencyWarnings();
+    vi.mocked(fs.readJson).mockImplementation((async (filePath: string) => {
+      if (filePath === "package.json") {
+        return { dependencies: { "@astrojs/vue": "catalog:", astro: "^6.0.0" } };
+      }
+      if (filePath === "node_modules/@astrojs/vue/package.json") return { version: "6.1.0-beta.1" };
+      throw new Error(`missing ${filePath}`);
+    }) as never);
+    const projectPackage = { dependencies: { "@astrojs/vue": "catalog:", astro: "^6.0.0" } };
+    const readInstalledVersion = async (packageName: string) =>
+      packageName === "@astrojs/vue"
+        ? "6.1.0-beta.1"
+        : packageName === "astro"
+          ? "6.1.0"
+          : undefined;
+
+    await expect(
+      preflightAstroVueIntegration(projectPackage, readInstalledVersion),
+    ).resolves.toEqual({ status: "configurable", packages: ["@astrojs/vue@^6.0.1"] });
+    await expect(
+      ensureAstroVueIntegration({
+        packageManager: "pnpm",
+        projectPackage,
+        readInstalledVersion,
+        skipPrompts: true,
+      }),
+    ).resolves.toEqual({ status: "configured" });
+
+    expect(mockInstall).not.toHaveBeenCalled();
+    warnCatalogDependencies([], "pnpm");
+    expect(p.log.warn).toHaveBeenCalledWith(
+      "@astrojs/vue 6.1.0-beta.1 from your pnpm catalog does not match ^6.0.1. Set it to a version that matches ^6.0.1 in your catalog, then run pnpm install.",
+    );
+    vi.mocked(fs.readJson).mockReset();
   });
 
   it("installs the official integration and updates config once", async () => {

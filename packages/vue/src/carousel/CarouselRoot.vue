@@ -103,10 +103,10 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="element"
+    aria-roledescription="carousel"
     v-bind="$attrs"
     data-sw-carousel
     role="region"
-    aria-roledescription="carousel"
     data-auto-init="false"
     :data-axis="props.orientation === 'vertical' ? 'y' : 'x'"
     :data-opts="JSON.stringify(props.opts)"

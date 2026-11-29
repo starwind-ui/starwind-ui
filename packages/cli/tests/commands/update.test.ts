@@ -3,6 +3,10 @@ import * as clackPrompts from "@clack/prompts";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { update } from "../../src/commands/update.js";
 import * as config from "../../src/utils/config.js";
+import {
+  recordCatalogSkippedComponent,
+  resetCatalogDependencyWarnings,
+} from "../../src/utils/dependency-resolver.js";
 import { PRIVATE_VUE_FRAMEWORK_TARGET_POLICY } from "../../src/utils/framework-target-policy.js";
 import * as fs from "../../src/utils/fs.js";
 import * as registry from "../../src/utils/registry.js";
@@ -284,6 +288,52 @@ describe("update command", () => {
     expect(summary).toContain("button (1.0.0) [behavior]");
     expect(summary).toContain("card (1.0.0)");
     expect(summary).not.toContain("card (1.0.0) [");
+  });
+
+  it("repeats the catalog notice after the summary and lists the skipped components", async () => {
+    resetCatalogDependencyWarnings();
+    const reason = "@starwind-ui/react 1.5.0 from your catalog is older than ^1.6.0";
+    mockUpdateRuntimeComponents.mockImplementation(async () => {
+      recordCatalogSkippedComponent(
+        {
+          catalog: null,
+          installedVersion: "1.5.0",
+          name: "@starwind-ui/react",
+          range: "^1.6.0",
+          state: "outdated",
+        },
+        "button",
+      );
+      return {
+        failed: [],
+        skipped: [
+          {
+            delivery: "source",
+            error: reason,
+            name: "button",
+            newVersion: "2.0.0",
+            oldVersion: "1.0.0",
+            status: "skipped",
+          },
+        ],
+        updated: [],
+      };
+    });
+
+    await update(["button"], { packageManager: "pnpm", yes: true });
+
+    expect(mockLog.info).toHaveBeenCalledWith(
+      expect.stringContaining(`button (1.0.0) [source] - ${reason}`),
+    );
+    const skipNotice =
+      "Starwind skipped button because @starwind-ui/react 1.5.0 from your pnpm catalog is too old. Set it to a version that matches ^1.6.0 in your catalog, run pnpm install, then run this command again.";
+    expect(mockLog.warn).toHaveBeenCalledWith(skipNotice);
+    const summaryOrder = mockLog.message.mock.invocationCallOrder.at(-1)!;
+    const noticeOrder =
+      mockLog.warn.mock.invocationCallOrder[
+        mockLog.warn.mock.calls.findIndex(([message]) => message === skipNotice)
+      ]!;
+    expect(noticeOrder).toBeGreaterThan(summaryOrder);
   });
 
   describe("direct Runtime package", () => {

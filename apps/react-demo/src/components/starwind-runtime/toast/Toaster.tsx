@@ -33,11 +33,13 @@ export type ToasterProps = React.ComponentPropsWithoutRef<"div"> & {
   gap?: string;
   peek?: string;
   duration?: number;
+  closeLabel?: string;
 };
 
 function Toaster(props: ToasterProps) {
   const {
     className,
+    closeLabel = "Close notification",
     duration = 5000,
     gap = "0.5rem",
     limit = 3,
@@ -91,7 +93,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
@@ -127,7 +133,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
@@ -163,7 +173,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
@@ -199,7 +213,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
@@ -235,7 +253,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
@@ -271,7 +293,11 @@ function Toaster(props: ToasterProps) {
                 </ToastPrimitive.Action>
               </ToastPrimitive.Content>
 
-              <ToastPrimitive.Close className={toastClose()} data-slot="toast-close">
+              <ToastPrimitive.Close
+                className={toastClose()}
+                aria-label={closeLabel}
+                data-slot="toast-close"
+              >
                 <X className="size-4" />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>

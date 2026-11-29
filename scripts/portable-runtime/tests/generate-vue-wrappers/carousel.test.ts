@@ -58,6 +58,9 @@ describe("generated Vue Carousel Primitive", () => {
     expect(compactCode(root)).toContain(compactCode('data-auto-init="false"'));
     expect(item).toContain('role="group"');
     expect(item).toContain('aria-roledescription="slide"');
+    // A consumer aria-roledescription must win, so each default comes before the attrs binding.
+    expect(item.indexOf('aria-roledescription="slide"')).toBeLessThan(item.indexOf("v-bind="));
+    expect(root.indexOf('aria-roledescription="carousel"')).toBeLessThan(root.indexOf("v-bind="));
     expect(previous).toContain('type="button"');
     expect(index).toContain("CarouselInstance");
     expect(index).toContain("createCarousel");

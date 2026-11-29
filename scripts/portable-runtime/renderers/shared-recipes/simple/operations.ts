@@ -28,6 +28,8 @@ export interface CommandOperations {
     destructure: string;
     attrs: string;
     code: string;
+    /** Module-level helper source; empty when the recipe has none. */
+    helpers: string;
   }): string;
 }
 export const operations: Record<Target, CommandOperations> = { react, vue, svelte };

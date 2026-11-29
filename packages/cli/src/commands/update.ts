@@ -3,6 +3,10 @@ import { sortComponentNames, sortComponentPresentation } from "@/utils/component
 import { getConfigState, type StarwindConfigFor, type StarwindFramework } from "@/utils/config.js";
 import { PATHS } from "@/utils/constants.js";
 import {
+  reportCatalogSkippedComponents,
+  setCatalogNoticePackageManager,
+} from "@/utils/dependency-resolver.js";
+import {
   type CliFrameworkTarget,
   type FrameworkTargetPolicy,
   isConfigTarget,
@@ -78,6 +82,7 @@ export async function update(
 ): Promise<void> {
   try {
     p.intro(highlighter.title(" Welcome to the Starwind CLI "));
+    setCatalogNoticePackageManager(options?.packageManager);
     const targetPolicy = (dependencies?.targetPolicy ??
       PUBLIC_FRAMEWORK_TARGET_POLICY) as FrameworkTargetPolicy<CliFrameworkTarget>;
     if (
@@ -285,7 +290,7 @@ export async function update(
         )
           .map(
             (r) =>
-              `  ${formatUpdateResultName(r)} (${r.oldVersion})${r.delivery ? ` [${r.delivery}]` : ""}`,
+              `  ${formatUpdateResultName(r)} (${r.oldVersion})${r.delivery ? ` [${r.delivery}]` : ""}${r.error ? ` - ${r.error}` : ""}`,
           )
           .join("\n")}`,
       );
@@ -303,6 +308,8 @@ export async function update(
           .join("\n")}`,
       );
     }
+
+    reportCatalogSkippedComponents();
 
     await sleep(1000);
 

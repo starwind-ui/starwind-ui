@@ -10,10 +10,10 @@ defineExpose({ element });
 <template>
   <div
     ref="element"
+    aria-roledescription="slide"
     v-bind="$attrs"
     data-sw-carousel-item
     role="group"
-    aria-roledescription="slide"
   >
     <slot />
   </div>

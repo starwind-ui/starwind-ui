@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -58,6 +58,12 @@ vi.mock("../../src/utils/sleep.js", () => ({
 
 import * as clackPrompts from "@clack/prompts";
 
+import {
+  collectCatalogNotices,
+  reportCatalogSkippedComponents,
+  resetCatalogDependencyWarnings,
+  warnCatalogDependencies,
+} from "../../src/utils/dependency-resolver.js";
 import * as packageManager from "../../src/utils/package-manager.js";
 import * as registry from "../../src/utils/registry.js";
 
@@ -499,6 +505,88 @@ describe.sequential("migrate command", () => {
       },
     });
     await expect(readFile("components.json", "utf-8")).resolves.toBe(componentsJson);
+  });
+
+  it("stops before any change when the catalog adapter is too old, then migrates on retry", async () => {
+    resetCatalogDependencyWarnings();
+    const exitSpy = vi.spyOn(process, "exit").mockImplementation(() => {
+      throw new Error("process.exit called");
+    });
+    const adapterManifest = join(tempDir, "node_modules", "@starwind-ui", "astro", "package.json");
+    const legacyConfig = await readFile("starwind.config.json", "utf-8");
+    await writeFile(
+      "package.json",
+      JSON.stringify({ dependencies: { "@starwind-ui/astro": "catalog:" } }),
+      "utf-8",
+    );
+    await mkdir(dirname(adapterManifest), { recursive: true });
+    await writeFile(adapterManifest, JSON.stringify({ version: "0.9.0" }), "utf-8");
+
+    try {
+      await expect(migrate({ packageManager: "pnpm", yes: true })).rejects.toThrow(
+        "process.exit called",
+      );
+    } finally {
+      exitSpy.mockRestore();
+    }
+
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    await expect(readFile("starwind.config.json", "utf-8")).resolves.toBe(legacyConfig);
+    await expect(
+      readFile(join(tempDir, "src", "components", "starwind", "button", "Button.astro"), "utf-8"),
+    ).resolves.toContain("old");
+    await expect(access(join(tempDir, "src", "components", "starwind-legacy"))).rejects.toThrow();
+    expect(mockLog.warn).toHaveBeenCalledWith(
+      "Starwind skipped button, dropdown because @starwind-ui/astro 0.9.0 from your pnpm catalog is too old. Set it to a version that matches ^1.0.0 in your catalog, run pnpm install, then run this command again.",
+    );
+
+    // The user updates the catalog and installs, then runs migrate again.
+    await writeFile(adapterManifest, JSON.stringify({ version: "1.2.0" }), "utf-8");
+    vi.clearAllMocks();
+    mockConfirm.mockResolvedValue(true);
+
+    await migrate({ packageManager: "pnpm", yes: true });
+
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    expect(JSON.parse(await readFile("package.json", "utf-8")).dependencies).toEqual({
+      "@starwind-ui/astro": "catalog:",
+    });
+    const config = JSON.parse(await readFile("starwind.config.json", "utf-8"));
+    expect(config.version).toBe(2);
+    expect(config.components).toEqual(
+      expect.arrayContaining([
+        { name: "button", version: "2.0.0", framework: "astro", registry: "default" },
+        { name: "dropdown", version: "2.0.0", framework: "astro", registry: "default" },
+      ]),
+    );
+  });
+
+  it("leaves collected notices for the outer add when a nested migrate succeeds", async () => {
+    resetCatalogDependencyWarnings();
+    const proNotice = {
+      catalog: null,
+      installedVersion: "1.4.0",
+      name: "@starwind-ui/astro",
+      range: "^1.5.0",
+      state: "outdated" as const,
+    };
+    collectCatalogNotices();
+    warnCatalogDependencies([proNotice], "pnpm");
+
+    await migrate({ packageManager: "pnpm", withinInit: true, yes: true });
+
+    const catalogWarnings = () =>
+      mockLog.warn.mock.calls
+        .map(([message]) => String(message))
+        .filter((m) => m.includes("catalog"));
+    expect(catalogWarnings()).toEqual([]);
+
+    reportCatalogSkippedComponents("pnpm");
+    warnCatalogDependencies([proNotice], "pnpm");
+
+    expect(catalogWarnings()).toEqual([
+      "@starwind-ui/astro 1.4.0 from your pnpm catalog is too old. Set it to a version that matches ^1.5.0 in your catalog, then run pnpm install.",
+    ]);
   });
 
   it("leaves refused overwrites in place and records them as legacy-astro", async () => {

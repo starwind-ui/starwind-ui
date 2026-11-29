@@ -36,6 +36,16 @@ interface Props extends Omit<HTMLAttributes<"div">, "defaultValue" | "dir"> {
   getAriaValueText?: ColorPickerOptions["getAriaValueText"];
   getAreaRoleDescription?: ColorPickerOptions["getAreaRoleDescription"];
   getColorDescription?: ColorPickerOptions["getColorDescription"];
+  emptyLabel?: string;
+  areaRoleDescriptionLabel?: string;
+  hueLabel?: string;
+  saturationLabel?: string;
+  brightnessLabel?: string;
+  lightnessLabel?: string;
+  redLabel?: string;
+  greenLabel?: string;
+  blueLabel?: string;
+  alphaLabel?: string;
   children?: (initial: ColorPickerRenderProjection) => unknown;
 }
 
@@ -55,6 +65,16 @@ const {
   getAriaValueText,
   getAreaRoleDescription,
   getColorDescription,
+  emptyLabel,
+  areaRoleDescriptionLabel,
+  hueLabel,
+  saturationLabel,
+  brightnessLabel,
+  lightnessLabel,
+  redLabel,
+  greenLabel,
+  blueLabel,
+  alphaLabel,
   style,
   ...rest
 } = Astro.props;
@@ -74,6 +94,16 @@ const initialState = createColorPickerInitialState({
   getAriaValueText,
   getAreaRoleDescription,
   getColorDescription,
+  emptyLabel,
+  areaRoleDescriptionLabel,
+  hueLabel,
+  saturationLabel,
+  brightnessLabel,
+  lightnessLabel,
+  redLabel,
+  greenLabel,
+  blueLabel,
+  alphaLabel,
 });
 const rootInitial = projectColorPickerInitialPart(initialState, { part: "root" });
 const initial = createColorPickerRenderProjection(initialState);

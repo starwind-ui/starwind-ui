@@ -6,7 +6,7 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { setRoot, mergeProjection, type RootContext } from "./context.js";
   type Props = Omit<HTMLAttributes<HTMLDivElement>, keyof ColorPickerOptions | "children"> & ColorPickerOptions & { children?: Snippet; ref?: (element: HTMLDivElement | null) => void };
-  let { children, value = $bindable(), value: commandValue, format = $bindable(), format: commandFormat, defaultValue, alpha = true, allowEmpty = false, disabled = false, readOnly = false, name, form, required = false, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, onValueChange, onValueCommitted, onFormatChange, ref, ...rest }: Props = $props();
+  let { children, value = $bindable(), value: commandValue, format = $bindable(), format: commandFormat, defaultValue, alpha = true, allowEmpty = false, disabled = false, readOnly = false, name, form, required = false, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, emptyLabel, areaRoleDescriptionLabel, hueLabel, saturationLabel, brightnessLabel, lightnessLabel, redLabel, greenLabel, blueLabel, alphaLabel, onValueChange, onValueCommitted, onFormatChange, ref, ...rest }: Props = $props();
   const initialValue = untrack(() => value), initialFormat = untrack(() => format);
   const resetValue = untrack(() => defaultValue !== undefined ? defaultValue : initialValue !== undefined ? initialValue : "#000000");
   const resetFormat = initialFormat ?? "hex";
@@ -15,7 +15,7 @@
   let acceptedFormat = $state<ColorPickerFormat>(initial.format);
   let requestRefresh = () => {};
   const context: RootContext = {
-    get initialState() { return createColorPickerInitialState({ value: acceptedValue, format: acceptedFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription }); },
+    get initialState() { return createColorPickerInitialState({ value: acceptedValue, format: acceptedFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, emptyLabel, areaRoleDescriptionLabel, hueLabel, saturationLabel, brightnessLabel, lightnessLabel, redLabel, greenLabel, blueLabel, alphaLabel }); },
     register() { requestRefresh(); return () => requestRefresh(); },
     refresh() { requestRefresh(); },
   };
@@ -117,11 +117,11 @@ function connectColorPicker(root: HTMLElement, transport: ColorPickerConnectionT
     }
   }
   function applyOptions(next: ColorPickerOptions): void {
-    if (Object.is(next.alpha, applied.alpha) && Object.is(next.allowEmpty, applied.allowEmpty) && Object.is(next.disabled, applied.disabled) && Object.is(next.readOnly, applied.readOnly) && Object.is(next.name, applied.name) && Object.is(next.form, applied.form) && Object.is(next.required, applied.required) && Object.is(next.locale, applied.locale) && Object.is(next.dir, applied.dir) && Object.is(next.getAriaValueText, applied.getAriaValueText) && Object.is(next.getAreaRoleDescription, applied.getAreaRoleDescription) && Object.is(next.getColorDescription, applied.getColorDescription)) return;
+    if (Object.is(next.alpha, applied.alpha) && Object.is(next.allowEmpty, applied.allowEmpty) && Object.is(next.disabled, applied.disabled) && Object.is(next.readOnly, applied.readOnly) && Object.is(next.name, applied.name) && Object.is(next.form, applied.form) && Object.is(next.required, applied.required) && Object.is(next.locale, applied.locale) && Object.is(next.dir, applied.dir) && Object.is(next.getAriaValueText, applied.getAriaValueText) && Object.is(next.getAreaRoleDescription, applied.getAreaRoleDescription) && Object.is(next.getColorDescription, applied.getColorDescription) && Object.is(next.emptyLabel, applied.emptyLabel) && Object.is(next.areaRoleDescriptionLabel, applied.areaRoleDescriptionLabel) && Object.is(next.hueLabel, applied.hueLabel) && Object.is(next.saturationLabel, applied.saturationLabel) && Object.is(next.brightnessLabel, applied.brightnessLabel) && Object.is(next.lightnessLabel, applied.lightnessLabel) && Object.is(next.redLabel, applied.redLabel) && Object.is(next.greenLabel, applied.greenLabel) && Object.is(next.blueLabel, applied.blueLabel) && Object.is(next.alphaLabel, applied.alphaLabel)) return;
     if (!Object.is(next.disabled, applied.disabled)) owner.setDisabled(next.disabled ?? false);
 if (!Object.is(next.readOnly, applied.readOnly)) owner.setReadOnly(next.readOnly ?? false);
 if (!Object.is(next.name, applied.name)) owner.setName(next.name ?? null);
-owner.setOptions({ alpha: next.alpha ?? true, allowEmpty: next.allowEmpty ?? false, dir: next.dir ?? null, form: next.form ?? null, getAreaRoleDescription: next.getAreaRoleDescription, getAriaValueText: next.getAriaValueText, getColorDescription: next.getColorDescription, locale: next.locale ?? null, required: next.required ?? false });
+owner.setOptions({ alpha: next.alpha ?? true, allowEmpty: next.allowEmpty ?? false, dir: next.dir ?? null, form: next.form ?? null, getAreaRoleDescription: next.getAreaRoleDescription, getAriaValueText: next.getAriaValueText, getColorDescription: next.getColorDescription, locale: next.locale ?? null, required: next.required ?? false, emptyLabel: next.emptyLabel ?? null, areaRoleDescriptionLabel: next.areaRoleDescriptionLabel ?? null, hueLabel: next.hueLabel ?? null, saturationLabel: next.saturationLabel ?? null, brightnessLabel: next.brightnessLabel ?? null, lightnessLabel: next.lightnessLabel ?? null, redLabel: next.redLabel ?? null, greenLabel: next.greenLabel ?? null, blueLabel: next.blueLabel ?? null, alphaLabel: next.alphaLabel ?? null });
     applied = next;
   }
   function update(refresh = true): void {
@@ -170,7 +170,7 @@ observedValue = owner.getValue(); observedFormat = owner.getFormat();
     const projectedDirection = captureProjectedDirection(root, initialProjection.attributes.dir);
     let alive = true, refreshRevision = 0;
     let connection: ReturnType<typeof connectColorPicker> | undefined;
-    const readOptions = (): ColorPickerOptions => ({ value: commandValue, format: commandFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, onValueChange, onValueCommitted, onFormatChange });
+    const readOptions = (): ColorPickerOptions => ({ value: commandValue, format: commandFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, emptyLabel, areaRoleDescriptionLabel, hueLabel, saturationLabel, brightnessLabel, lightnessLabel, redLabel, greenLabel, blueLabel, alphaLabel, onValueChange, onValueCommitted, onFormatChange });
     function scheduleRefresh(): void {
       const revision = ++refreshRevision;
       void tick().then(() => { if (alive && revision === refreshRevision) untrack(() => connection?.update()); });

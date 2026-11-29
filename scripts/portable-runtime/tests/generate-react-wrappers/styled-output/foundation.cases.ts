@@ -283,6 +283,8 @@ export async function assertReactStyledFoundationOutput(outputRoot: string): Pro
   expect(spinner).toContain('import { IconLoader2 as Loader2 } from "@tabler/icons-react";');
   expect(spinner).toContain('role="status"');
   expect(spinner).toContain('aria-label="Loading"');
+  expect(spinner).toContain('"role" | "mode"');
+  expect(spinner.indexOf('aria-label="Loading"')).toBeLessThan(spinner.indexOf("{...rest}"));
   expect(spinner).toContain("spinner({ class: className })");
   expect(spinner).toContain('data-slot="spinner"');
   expect(spinnerVariants).toContain("size-4 animate-spin");
@@ -363,6 +365,12 @@ export async function assertReactStyledFoundationOutput(outputRoot: string): Pro
   expect(sidebar).toContain("data-collapsible-mode={collapsible}");
   expect(sidebar).toContain('data-slot="sidebar-mobile"');
   expect(sidebar).toContain("<SheetContent");
+  expect(sidebar).toContain('mobileLabel = "Sidebar"');
+  expect(sidebar).toContain('mobileDescriptionLabel = "Mobile navigation sidebar"');
+  expect(sidebar).toContain('closeLabel = "Close sheet"');
+  expect(sidebar).toContain("closeLabel={closeLabel}");
+  expect(sidebar).toContain("<SheetTitle>{mobileLabel}</SheetTitle>");
+  expect(sidebar).toContain("<SheetDescription>{mobileDescriptionLabel}</SheetDescription>");
   expect(sidebarTrigger).toContain(
     'import { IconLayoutSidebar as LayoutSidebar } from "@tabler/icons-react";',
   );
@@ -370,6 +378,7 @@ export async function assertReactStyledFoundationOutput(outputRoot: string): Pro
   expect(sidebarTrigger).toContain("<SidebarPrimitive.Trigger");
   expect(sidebarTrigger).toContain("asChild");
   expect(sidebarTrigger).toContain('aria-label="Toggle Sidebar"');
+  expect(sidebarTrigger).not.toContain("sr-only");
   expect(sidebarTrigger).toContain("<LayoutSidebar");
   expect(sidebarRail).toContain('SidebarPrimitive from "../primitives/react/sidebar"');
   expect(sidebarRail).toContain("<SidebarPrimitive.Rail");

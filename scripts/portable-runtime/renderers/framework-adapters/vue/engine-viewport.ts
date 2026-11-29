@@ -105,10 +105,10 @@ onBeforeUnmount(() => { refreshRevision += 1; disconnectCarousel(); });
 <template>
   <${facts.parts.root.defaultElement}
     ref="element"
+    ${facts.attrs.roledescription}="${facts.semantics.rootRoledescription}"
     v-bind="${VUE_TEMPLATE_ONLY_ATTRIBUTE_ACCESS.templateBinding}"
     ${facts.attrs.root}
     ${facts.attrs.role}="${facts.semantics.rootRole}"
-    ${facts.attrs.roledescription}="${facts.semantics.rootRoledescription}"
     ${facts.attrs.autoInit}="${props.autoInit.falseValue}"
     :${facts.attrs.axis}="${carouselAxis(facts, (name) => `props.${name}`).replaceAll('"', "'")}"
     :${facts.attrs.opts}="JSON.stringify(props.${props.opts.name})"
@@ -123,7 +123,9 @@ function printItem(facts: AdapterEngineViewportFacts): string {
   const part = facts.parts.item;
   return printElement(
     part.defaultElement,
-    ` ${facts.attrs.item} ${facts.attrs.itemRole}="${facts.semantics.itemRole}" ${facts.attrs.itemRoledescription}="${facts.semantics.itemRoledescription}"`,
+    ` ${facts.attrs.item} ${facts.attrs.itemRole}="${facts.semantics.itemRole}"`,
+    // A consumer aria-roledescription replaces the default, so it comes before the attributes.
+    ` ${facts.attrs.itemRoledescription}="${facts.semantics.itemRoledescription}"`,
   );
 }
 
@@ -143,7 +145,7 @@ function printSimplePart(
   return printElement(facts.parts[partName].defaultElement, ` ${facts.attrs[partName]}`);
 }
 
-function printElement(tag: string, protectedAttributes: string): string {
+function printElement(tag: string, protectedAttributes: string, defaultAttributes = ""): string {
   return `<script setup lang="ts">
 import { ref } from "vue";
 
@@ -153,7 +155,7 @@ defineExpose({ element });
 </script>
 
 <template>
-  <${tag} ref="element" v-bind="${VUE_TEMPLATE_ONLY_ATTRIBUTE_ACCESS.templateBinding}"${protectedAttributes}><slot /></${tag}>
+  <${tag} ref="element"${defaultAttributes} v-bind="${VUE_TEMPLATE_ONLY_ATTRIBUTE_ACCESS.templateBinding}"${protectedAttributes}><slot /></${tag}>
 </template>
 `;
 }

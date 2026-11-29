@@ -1425,7 +1425,7 @@ class SelectController implements SelectInstance {
           SELECT_AVOID_COLLISIONS_ATTRIBUTE,
           true,
         ),
-        preserveAnchor: true,
+        preserveAnchor: "side",
         side: readFloatingSideAttribute(placementElement.getAttribute(SELECT_SIDE_ATTRIBUTE)),
         sideOffset: readNumberAttribute(placementElement, SELECT_SIDE_OFFSET_ATTRIBUTE, 4),
       }),
@@ -1504,8 +1504,8 @@ class SelectController implements SelectInstance {
 
   private applyAvailableSpaceSize(side?: FloatingSide): void {
     const availableHeight = this.getAvailablePopupHeight(side);
-    const popupMaxHeight = `${Math.round(availableHeight)}px`;
-    const listMaxHeight = `${Math.max(0, Math.round(availableHeight - this.getScrollArrowReservedHeight()))}px`;
+    const popupMaxHeight = `${Math.floor(availableHeight)}px`;
+    const listMaxHeight = `${Math.max(0, Math.floor(availableHeight - this.getScrollArrowReservedHeight()))}px`;
     const scrollContainer = this.getScrollContainer();
 
     this.elements.positioner?.style.setProperty("max-height", popupMaxHeight);

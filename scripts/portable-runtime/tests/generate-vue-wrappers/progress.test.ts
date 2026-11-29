@@ -69,6 +69,17 @@ describe("generated Vue Progress Primitive", () => {
     expect(() => assertVueSfcCompiles(root, "Component.vue")).not.toThrow();
 
     expect(compactCode(root)).toContain(compactCode("data-sw-progress"));
+    expect(compactCode(root)).toContain(
+      compactCode(`:aria-valuemin="getProgressAriaValueMin(props['min'], props['max'])"`),
+    );
+    expect(compactCode(root)).toContain(
+      compactCode(`:aria-valuemax="getProgressAriaValueMax(props['min'], props['max'])"`),
+    );
+    expect(compactCode(root)).toContain(
+      compactCode(
+        `:aria-valuenow="getProgressAriaValueNow(props['value'], props['min'], props['max'])"`,
+      ),
+    );
 
     expect(first.sources["ProgressTrack.vue"]).toContain("data-sw-progress-track");
     expect(first.sources["ProgressIndicator.vue"]).toContain("data-sw-progress-indicator");

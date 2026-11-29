@@ -25,8 +25,8 @@
     class={comboboxClear({ "class": cx(className) })}
     child={child}
     disabled={disabled}
-    {...rest}
     aria-label={"Clear selection"}
+    {...rest}
     data-slot={"combobox-clear"}
   >
     {@render children?.()}
@@ -34,8 +34,8 @@
 {:else}
   <ComboboxClear
     disabled={disabled}
-    {...rest}
     aria-label={"Clear selection"}
+    {...rest}
     data-slot={"combobox-clear"}
   >
     {#snippet child({ props: buttonProps })}

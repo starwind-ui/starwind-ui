@@ -1402,11 +1402,11 @@ describe("generated Vue Styled wrappers", () => {
     expect(firstTree["combobox/variants.ts"]).toContain("fade-out zoom-out-95");
     expect(firstTree["combobox/variants.ts"]).not.toContain("slide-out-to-");
     expect(firstTree["combobox/ComboboxClear.vue"]).toContain(
-      `v-bind="{ ...attrs, disabled: disabled, &quot;aria-label&quot;: &quot;Clear selection&quot; }"`,
+      `v-bind="{ disabled: disabled, &quot;aria-label&quot;: &quot;Clear selection&quot;, ...attrs }"`,
     );
     expect(firstTree["combobox/ComboboxInput.vue"]).toContain(`v-bind="{ disabled: disabled }"`);
     expect(firstTree["combobox/ComboboxInput.vue"]).toContain(
-      'Omit<InputHTMLAttributes, "class" | "disabled" | "showClear" | "showTrigger" | "size">',
+      'Omit<InputHTMLAttributes, "class" | "clearLabel" | "disabled" | "showClear" | "showTrigger" | "size">',
     );
     expect(firstTree["combobox/ComboboxInput.vue"]).toContain(
       "VariantProps<typeof comboboxInputGroup>",
@@ -1456,6 +1456,20 @@ describe("generated Vue Styled wrappers", () => {
     expect(firstTree["sidebar/SidebarProvider.vue"]).toContain("handleMobileOpenChange");
     expect(firstTree["sidebar/SidebarProvider.vue"]).toContain("defineExpose({ element });");
     expect(firstTree["sidebar/Sidebar.vue"]).toContain('from "../sheet"');
+    expect(firstTree["sidebar/Sidebar.vue"]).toContain('closeLabel = "Close sheet"');
+    expect(firstTree["sidebar/Sidebar.vue"]).toContain(':close-label="closeLabel"');
+    expect(firstTree["sidebar/Sidebar.vue"]).toMatch(/<SheetTitle>\s*\{\{ mobileLabel \}\}/);
+    expect(firstTree["sidebar/Sidebar.vue"]).toMatch(
+      /<SheetDescription>\s*\{\{ mobileDescriptionLabel \}\}/,
+    );
+    for (const [relativePath, label] of [
+      ["dialog/DialogContent.vue", "Close dialog"],
+      ["sheet/SheetContent.vue", "Close sheet"],
+    ] as const) {
+      expect(firstTree[relativePath], relativePath).toContain(`closeLabel = "${label}"`);
+      expect(firstTree[relativePath], relativePath).toContain(':aria-label="closeLabel"');
+      expect(firstTree[relativePath], relativePath).not.toContain("sr-only");
+    }
     expect(firstTree["sidebar/styles.css"]).toContain("data-starwind-sidebar-tooltips");
     expect(firstTree["color-picker/ColorPicker.vue"]).toContain(
       '"update:modelValue": [value: import("@starwind-ui/vue/color-picker").ColorPickerValue]',

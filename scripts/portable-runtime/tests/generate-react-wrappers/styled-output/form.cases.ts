@@ -187,6 +187,11 @@ export async function assertReactStyledFormOutput(outputRoot: string): Promise<v
   expect(comboboxClear).toContain("<InputGroupButton");
   expect(comboboxClear).toContain("asChild={true}");
   expect(comboboxClear).toContain("Clear selection");
+  expect(comboboxClear.indexOf('aria-label="Clear selection"')).toBeLessThan(
+    comboboxClear.indexOf("{...rest}"),
+  );
+  expect(comboboxInput).toContain('clearLabel = "Clear selection"');
+  expect(comboboxInput).toContain("aria-label={clearLabel}");
   expect(comboboxValue).toContain("placeholder?: string");
   expect(comboboxValue).toContain("placeholder={placeholder}");
   expect(comboboxContent).toContain("<ComboboxPrimitive.Portal");

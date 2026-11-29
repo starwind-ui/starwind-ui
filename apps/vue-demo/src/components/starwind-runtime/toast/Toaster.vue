@@ -17,7 +17,7 @@ defineOptions({ inheritAttrs: false });
 
 export type ToasterProps = Omit<
   HTMLAttributes,
-  "class" | "duration" | "gap" | "limit" | "peek" | "position"
+  "class" | "closeLabel" | "duration" | "gap" | "limit" | "peek" | "position"
 > & {
   position?:
     | "top-left"
@@ -30,6 +30,7 @@ export type ToasterProps = Omit<
   gap?: string;
   peek?: string;
   duration?: number;
+  closeLabel?: string;
   class?: ClassValue;
 };
 type ToasterDeclaredProps = {
@@ -44,11 +45,13 @@ type ToasterDeclaredProps = {
   gap?: string;
   peek?: string;
   duration?: number;
+  closeLabel?: string;
   class?: ClassValue;
   style?: unknown;
 } & /* @vue-ignore */ ToasterProps;
 const {
   class: className,
+  closeLabel = "Close notification",
   duration = 5000,
   gap = "0.5rem",
   limit = 3,
@@ -122,7 +125,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -180,7 +187,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -238,7 +249,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -299,7 +314,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -358,7 +377,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -416,7 +439,11 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
               Action
             </ToastPrimitive.ToastAction>
           </ToastPrimitive.ToastContent>
-          <ToastPrimitive.ToastClose :class="toastClose()" data-slot="toast-close">
+          <ToastPrimitive.ToastClose
+            :class="toastClose()"
+            v-bind="{ 'aria-label': closeLabel } as Record<string, unknown>"
+            data-slot="toast-close"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"

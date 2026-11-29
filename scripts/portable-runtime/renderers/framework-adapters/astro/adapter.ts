@@ -1518,7 +1518,7 @@ function printAstroControlledValuePresenceList(facts: AdapterControlledValuePres
   const activateOnFocusProp = facts.props.activateOnFocus.name;
   const loopFocusProp = facts.props.loopFocus.name;
 
-  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends HTMLAttributes<"${part.defaultElement}"> {\n  ${activateOnFocusProp}?: ${facts.props.activateOnFocus.type};\n  ${loopFocusProp}?: ${facts.props.loopFocus.type};\n}\n\nconst { ${activateOnFocusProp} = ${facts.props.activateOnFocus.defaultValue}, ${loopFocusProp} = ${facts.props.loopFocus.defaultValue}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.list}\n  ${facts.attrs.activateOnFocus}={${activateOnFocusProp} ? "" : undefined}\n  ${facts.attrs.loopFocus}={!${loopFocusProp} ? "false" : undefined}\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
+  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends HTMLAttributes<"${part.defaultElement}"> {\n  ${activateOnFocusProp}?: ${facts.props.activateOnFocus.type};\n  ${loopFocusProp}?: ${facts.props.loopFocus.type};\n}\n\nconst { ${activateOnFocusProp} = ${facts.props.activateOnFocus.defaultValue}, ${loopFocusProp} = ${facts.props.loopFocus.defaultValue}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.list}\n  ${facts.attrs.activateOnFocus}={${activateOnFocusProp} ? "" : undefined}\n  ${facts.attrs.loopFocus}={!${loopFocusProp} ? "false" : undefined}\n  role="${part.role}"\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
 }
 
 function printAstroControlledValuePresenceTab(facts: AdapterControlledValuePresenceFacts): string {
@@ -1526,7 +1526,7 @@ function printAstroControlledValuePresenceTab(facts: AdapterControlledValuePrese
   const disabledProp = facts.props.disabled.name;
   const valueProp = facts.props.tabValue.name;
 
-  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends Omit<HTMLAttributes<"${part.defaultElement}">, "type" | "${valueProp}"> {\n  ${disabledProp}?: ${facts.props.disabled.type};\n  ${valueProp}: ${facts.props.tabValue.type};\n}\n\nconst { ${disabledProp} = ${facts.props.disabled.defaultValue}, ${valueProp}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.tab}\n  ${facts.attrs.disabled}={${disabledProp} ? "" : undefined}\n  ${facts.attrs.tabValue}={${valueProp}}\n  disabled={${disabledProp}}\n  type="button"\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
+  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends Omit<HTMLAttributes<"${part.defaultElement}">, "type" | "${valueProp}"> {\n  ${disabledProp}?: ${facts.props.disabled.type};\n  ${valueProp}: ${facts.props.tabValue.type};\n}\n\nconst { ${disabledProp} = ${facts.props.disabled.defaultValue}, ${valueProp}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.tab}\n  ${facts.attrs.disabled}={${disabledProp} ? "" : undefined}\n  ${facts.attrs.tabValue}={${valueProp}}\n  disabled={${disabledProp}}\n  role="${part.role}"\n  type="button"\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
 }
 
 function printAstroControlledValuePresencePanel(
@@ -1536,7 +1536,7 @@ function printAstroControlledValuePresencePanel(
   const keepMountedProp = facts.props.keepMounted.name;
   const valueProp = facts.props.panelValue.name;
 
-  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends HTMLAttributes<"${part.defaultElement}"> {\n  ${keepMountedProp}?: ${facts.props.keepMounted.type};\n  ${valueProp}: ${facts.props.panelValue.type};\n}\n\nconst { ${keepMountedProp} = ${facts.props.keepMounted.defaultValue}, ${valueProp}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.panel}\n  ${facts.attrs.keepMounted}={${keepMountedProp} ? "" : undefined}\n  ${facts.attrs.panelValue}={${valueProp}}\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
+  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ninterface Props extends HTMLAttributes<"${part.defaultElement}"> {\n  ${keepMountedProp}?: ${facts.props.keepMounted.type};\n  ${valueProp}: ${facts.props.panelValue.type};\n}\n\nconst { ${keepMountedProp} = ${facts.props.keepMounted.defaultValue}, ${valueProp}, ...rest } = Astro.props;\n---\n\n<${part.defaultElement}\n  ${facts.attrs.panel}\n  ${facts.attrs.keepMounted}={${keepMountedProp} ? "" : undefined}\n  ${facts.attrs.panelValue}={${valueProp}}\n  role="${part.role}"\n  {...rest}\n>\n  <slot />\n</${part.defaultElement}>\n`;
 }
 
 function printAstroControlledValuePresenceIndicator(
@@ -1544,7 +1544,7 @@ function printAstroControlledValuePresenceIndicator(
 ): string {
   const part = facts.parts.indicator;
 
-  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ntype Props = HTMLAttributes<"${part.defaultElement}">;\n\nconst { ...rest } = Astro.props;\n---\n\n<${part.defaultElement} ${facts.attrs.indicator} {...rest}>\n  <slot />\n</${part.defaultElement}>\n`;
+  return `---\nimport type { HTMLAttributes } from "astro/types";\n\ntype Props = HTMLAttributes<"${part.defaultElement}">;\n\nconst { ...rest } = Astro.props;\n---\n\n<${part.defaultElement} ${facts.attrs.indicator} role="${part.role}" {...rest}>\n  <slot />\n</${part.defaultElement}>\n`;
 }
 
 function printAstroControlledValuePresenceIndex(

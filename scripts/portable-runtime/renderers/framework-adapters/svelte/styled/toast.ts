@@ -3,6 +3,7 @@ import type {
   StyledOutputComponentGroup,
 } from "../../../styled-output-model/index.js";
 import { sveltePrimitiveImport } from "./imports.js";
+import { svelteWrapperFieldMembers } from "./public-fields.js";
 import { supportsSvelteScope } from "./scope.js";
 import type { SvelteStyledComponentProjection, SvelteStyledRenderOptions } from "./types.js";
 
@@ -59,12 +60,8 @@ export function specializeSvelteStyledToast(
     );
   }
   const variant = part === "Root" ? "toastItem" : part === "Title" ? "toastTitle" : undefined;
-  const extras =
-    part === "Title"
-      ? " & { icon?: Snippet }"
-      : part === "Close"
-        ? " & { showIcon?: boolean }"
-        : "";
+  const extras = part === "Title" ? " & { icon?: Snippet }" : "";
+  const wrapperFields = svelteWrapperFieldMembers(component, "toast");
   return {
     imports: [
       {
@@ -79,7 +76,7 @@ export function specializeSvelteStyledToast(
         : []),
       { source: "./variants.js", names: group.variants.map((recipe) => recipe.name) },
     ],
-    publicTypes: `export type ${component.exportName}Props = ComponentProps<typeof Toast${part}>${variant ? ` & VariantProps<typeof ${variant}>` : ""}${extras};`,
+    publicTypes: `export type ${component.exportName}Props = ComponentProps<typeof Toast${part}>${variant ? ` & VariantProps<typeof ${variant}>` : ""}${extras}${wrapperFields.length ? ` & { ${wrapperFields.join(" ")} }` : ""};`,
     destructure: [
       ...component.destructure.props.filter((prop) => supportsSvelteScope(prop.targetScopes)),
       { name: "children" },

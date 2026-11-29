@@ -128,6 +128,14 @@ describe("Pro registry installer", () => {
     previousFetch = globalThis.fetch;
     process.chdir(tempDir);
     mockFilterUninstalledDependencies.mockImplementation(async (dependencies) => dependencies);
+    vi.mocked(dependencyResolver.planDependencyInstalls).mockResolvedValue({
+      catalogNotices: [],
+      catalogPackages: [],
+      dependenciesToInstall: [],
+    });
+    vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementation(
+      async (items) => ({ blocked: [], catalogPackages: new Set(), retained: [...items] }),
+    );
     mockInstallDependencies.mockResolvedValue(undefined);
   });
 
@@ -1343,6 +1351,137 @@ describe("Pro registry installer", () => {
     expect(mockFilterUninstalledDependencies).toHaveBeenCalledWith([]);
     expect(mockInstallDependencies).toHaveBeenCalledWith(["motion@^12.0.0"], "pnpm");
     expect(mockInstallDependencies).toHaveBeenCalledTimes(1);
+  });
+
+  it("skips a Pro item whose catalog package is too old without writing files", async () => {
+    const reason = "@starwind-ui/astro 1.5.0 from your catalog is older than ^1.6.0";
+    mockFetchJson(registryItem({ dependencies: ["@starwind-ui/astro@^1.6.0"] }));
+    vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementationOnce(
+      async (items, options) => {
+        expect(options.getRequirements(items[0]!)).toEqual([
+          { name: "@starwind-ui/astro", range: "^1.6.0" },
+        ]);
+        return {
+          blocked: items.map((item) => ({
+            item,
+            notice: {
+              catalog: null,
+              installedVersion: "1.5.0",
+              name: "@starwind-ui/astro",
+              range: "^1.6.0",
+              state: "outdated" as const,
+            },
+            reason,
+          })),
+          catalogPackages: new Set(["@starwind-ui/astro"]),
+          retained: [],
+        };
+      },
+    );
+    vi.mocked(dependencyResolver.toPackageRequirement).mockImplementation((spec) => ({
+      name: spec.slice(0, spec.lastIndexOf("@")),
+      range: spec.slice(spec.lastIndexOf("@") + 1),
+    }));
+
+    const result = await installProRegistryItems(["@starwind-pro/free-card"], {
+      config: runtimeConfig(),
+      env: {},
+      packageManager: "pnpm",
+    });
+
+    expect(result).toEqual({
+      failed: [],
+      installed: [],
+      skipped: [
+        { error: reason, name: "@starwind-pro/free-card", status: "skipped", version: "1.0.0" },
+      ],
+    });
+    await expect(
+      readFile(
+        join(tempDir, "src", "components", "starwind-pro", "free-card", "FreeCard.astro"),
+        "utf-8",
+      ),
+    ).rejects.toThrow();
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+  });
+
+  it("skips a Pro item whose registry dependency a catalog version blocks", async () => {
+    const reason = "@starwind-ui/astro 1.5.0 from your catalog is older than ^1.6.0";
+    const items = new Map<string, unknown>([
+      [
+        "free-card",
+        registryItem({
+          dependencies: ["motion@^12.0.0"],
+          registryDependencies: ["@starwind-pro/shared-runtime"],
+        }),
+      ],
+      [
+        "shared-runtime",
+        registryItem({
+          name: "shared-runtime",
+          dependencies: ["@starwind-ui/astro@^1.6.0"],
+          files: [
+            {
+              path: "lib/shared-runtime.ts",
+              type: "registry:lib",
+              target: "lib/utils/starwind/shared-runtime.ts",
+              content: "export const shared = true;\n",
+            },
+          ],
+        }),
+      ],
+    ]);
+    globalThis.fetch = vi.fn(async (url: string | URL | Request) => ({
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      json: async () => items.get(String(url).split("/").pop()!),
+    })) as unknown as typeof fetch;
+    const notice = {
+      catalog: null,
+      installedVersion: "1.5.0",
+      name: "@starwind-ui/astro",
+      range: "^1.6.0",
+      state: "outdated" as const,
+    };
+    vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementationOnce(
+      async (prepared, options) => ({
+        blocked: prepared
+          .filter((item) => options.getName(item) === "@starwind-pro/shared-runtime")
+          .map((item) => ({ item, notice, reason })),
+        catalogPackages: new Set(["@starwind-ui/astro"]),
+        retained: prepared.filter(
+          (item) => options.getName(item) !== "@starwind-pro/shared-runtime",
+        ),
+      }),
+    );
+
+    const result = await installProRegistryItems(["@starwind-pro/free-card"], {
+      config: runtimeConfig(),
+      env: {},
+      packageManager: "pnpm",
+    });
+
+    expect(result.installed).toEqual([]);
+    expect(result.skipped).toEqual([
+      expect.objectContaining({ error: reason, name: "@starwind-pro/shared-runtime" }),
+      expect.objectContaining({
+        error: `Required component "@starwind-pro/shared-runtime" was skipped: ${reason}`,
+        name: "@starwind-pro/free-card",
+      }),
+    ]);
+    expect(dependencyResolver.recordCatalogSkippedComponent).toHaveBeenCalledWith(
+      notice,
+      "@starwind-pro/free-card",
+    );
+    expect(mockFilterUninstalledDependencies).toHaveBeenCalledWith([]);
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    await expect(
+      readFile(
+        join(tempDir, "src", "components", "starwind-pro", "free-card", "FreeCard.astro"),
+        "utf-8",
+      ),
+    ).rejects.toThrow();
   });
 
   it("installs declared dev dependencies as dev dependencies", async () => {

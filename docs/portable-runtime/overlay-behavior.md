@@ -45,14 +45,15 @@ Anchor-preserving overlays:
   keyboard, and touch openings remain attached while the page scrolls.
 - Navigation Menu content.
 - Tooltip content, including default-open tooltips.
+- Select and Combobox popups.
 
 These overlays may flip or reposition while attached. If no valid attached placement exists, the
 runtime keeps the overlay at the best anchored position instead of shifting it into a detached
 viewport-visible position.
 
-Tooltip and Navigation Menu content may also slide along the trigger edge to stay inside the
-viewport padding. Floating UI `limitShift()` stops the slide before the content leaves its trigger,
-and the content keeps its side. Popover uses the same mode.
+All of these overlays may also slide along the trigger edge to stay inside the viewport padding.
+Floating UI `limitShift()` stops the slide before the content leaves its trigger, and the content
+keeps its side. Popover uses the same mode.
 
 When the popup has an arrow part, Floating UI `arrow()` places it with 6px padding from the popup
 edges. The floating element gets the arrow's left or top offset as `--sw-floating-arrow-x` for a top or

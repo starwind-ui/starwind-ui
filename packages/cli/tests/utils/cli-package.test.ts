@@ -84,7 +84,7 @@ describe("CLI package metadata", () => {
   });
 
   it("enforces both package budgets and required artifact files", () => {
-    expect(MAX_TARBALL_BYTES).toBe(860_160);
+    expect(MAX_TARBALL_BYTES).toBe(868_352);
     expect(MAX_UNPACKED_BYTES).toBe(6_029_312);
 
     const files = [{ path: "dist/index.js" }, { path: "dist/index.d.ts" }];
@@ -94,7 +94,7 @@ describe("CLI package metadata", () => {
         unpackedBytes: MAX_UNPACKED_BYTES,
         files,
       }),
-    ).toEqual(["tarball is 860161 bytes; limit is 860160 bytes"]);
+    ).toEqual(["tarball is 868353 bytes; limit is 868352 bytes"]);
     expect(
       validatePackMetadata({
         tarballBytes: MAX_TARBALL_BYTES,
@@ -121,7 +121,7 @@ describe("CLI package metadata", () => {
         ],
       }),
     ).toEqual([
-      "tarball is 860161 bytes; limit is 860160 bytes",
+      "tarball is 868353 bytes; limit is 868352 bytes",
       "unpacked package is 6029313 bytes; limit is 6029312 bytes",
       "package contains JavaScript source maps: dist/index.js.map",
     ]);

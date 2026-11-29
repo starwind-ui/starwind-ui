@@ -3,6 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as clackPrompts from "@clack/prompts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  resetCatalogDependencyWarnings,
+  setCatalogNoticePackageManager,
+} from "../../src/utils/dependency-resolver.js";
 import * as fs from "../../src/utils/fs.js";
 import * as packageManager from "../../src/utils/package-manager.js";
 import {
@@ -92,6 +96,7 @@ describe("Runtime package updates", () => {
     projectDir = mkdtempSync(join(tmpdir(), "starwind-runtime-package-"));
     vi.spyOn(process, "cwd").mockReturnValue(projectDir);
     mockInstall.mockReset();
+    resetCatalogDependencyWarnings();
     mockIsCancel.mockReturnValue(false);
     mockConfirm.mockResolvedValue(true);
     mockInstall.mockResolvedValue(undefined);
@@ -222,6 +227,24 @@ describe("Runtime package updates", () => {
     it("plans nothing when package.json cannot be read", async () => {
       mockReadJsonFile.mockRejectedValue(new Error("ENOENT"));
 
+      await expect(planRuntimePackageUpdates(reactConfig)).resolves.toEqual([]);
+    });
+  });
+
+  describe("installed version lookup", () => {
+    it("reads only the project folder for a Runtime entry that is not from a catalog", async () => {
+      const requiredMinimum = runtimeRange.replace(/^\^/, "");
+      const [major, minor] = requiredMinimum.split(".");
+      const olderRange = `^${major}.${Number(minor) - 1}.0`;
+      mockReadJsonFile.mockImplementation(async (filePath: string) => {
+        if (filePath === "package.json") return { dependencies: { [RUNTIME]: olderRange } };
+        if (filePath === `../node_modules/${RUNTIME}/package.json`) {
+          return { version: `${major}.${Number(minor) - 1}.0` };
+        }
+        throw new Error("ENOENT");
+      });
+
+      // The range can resolve a new enough version, so a hoisted copy does not start an offer.
       await expect(planRuntimePackageUpdates(reactConfig)).resolves.toEqual([]);
     });
   });
@@ -368,6 +391,78 @@ describe("Runtime package updates", () => {
       expect(mockLog.warn).toHaveBeenCalledWith(
         expect.stringContaining(`pnpm add ${RUNTIME}@${runtimeRange}`),
       );
+    });
+  });
+
+  describe("catalog Runtime entries", () => {
+    it("reports a too old catalog Runtime when no package or component update runs", async () => {
+      mockProject({ dependencies: { [RUNTIME]: "catalog:" } }, { [RUNTIME]: "0.0.1" });
+
+      await expect(
+        offerRuntimePackageUpdates({ config: reactConfig, packageManager: "pnpm" }),
+      ).resolves.toBe("current");
+
+      expect(mockInstall).not.toHaveBeenCalled();
+      expect(mockConfirm).not.toHaveBeenCalled();
+      expect(mockLog.warn).toHaveBeenCalledWith(
+        `${RUNTIME} 0.0.1 from your pnpm catalog is too old. Set it to a version that matches ${runtimeRange} in your catalog, then run pnpm install.`,
+      );
+    });
+
+    it("reports a too old catalog Runtime in the update preview", async () => {
+      mockProject({ dependencies: { [RUNTIME]: "catalog:runtime" } }, { [RUNTIME]: "0.0.1" });
+      const plan = {
+        failed: [],
+        packageRequirements: [],
+        packagesToInstall: [],
+        skipped: [],
+        updates: [],
+      };
+
+      await expect(addRuntimePackageUpdatesToPreview(plan, reactConfig)).resolves.toEqual(plan);
+      expect(mockLog.warn).toHaveBeenCalledWith(
+        expect.stringContaining(`${RUNTIME} 0.0.1 from the `),
+      );
+    });
+
+    it("offers no update when another section lists Runtime from a catalog", async () => {
+      mockReadJsonFile.mockImplementation(async (filePath: string) => {
+        if (filePath === "package.json") {
+          return {
+            dependencies: { [RUNTIME]: "^0.0.1" },
+            devDependencies: { [RUNTIME]: "catalog:" },
+          };
+        }
+        if (filePath === `node_modules/${RUNTIME}/package.json`) return { version: "0.0.1" };
+        throw new Error("ENOENT");
+      });
+
+      await expect(planRuntimePackageUpdates(reactConfig)).resolves.toEqual([]);
+    });
+
+    it("names the explicit -m choice in a package-only preview", async () => {
+      setCatalogNoticePackageManager("bun");
+      mockProject({ dependencies: { [RUNTIME]: "catalog:" } }, { [RUNTIME]: "0.0.1" });
+
+      await addRuntimePackageUpdatesToPreview(
+        { failed: [], packageRequirements: [], packagesToInstall: [], skipped: [], updates: [] },
+        reactConfig,
+      );
+
+      expect(mockLog.warn).toHaveBeenCalledWith(
+        `${RUNTIME} 0.0.1 from your bun catalog is too old. Set it to a version that matches ${runtimeRange} in your catalog, then run bun install.`,
+      );
+    });
+
+    it("stays quiet when the catalog Runtime is new enough", async () => {
+      mockProject(
+        { dependencies: { [RUNTIME]: "catalog:" } },
+        { [RUNTIME]: runtimeRange.replace(/^\^/, "") },
+      );
+
+      await offerRuntimePackageUpdates({ config: reactConfig, packageManager: "pnpm" });
+
+      expect(mockLog.warn).not.toHaveBeenCalled();
     });
   });
 

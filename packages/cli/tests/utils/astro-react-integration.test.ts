@@ -6,6 +6,10 @@ import {
   ensureAstroReactIntegration,
   preflightAstroReactIntegration,
 } from "../../src/utils/astro-react-integration.js";
+import {
+  resetCatalogDependencyWarnings,
+  warnCatalogDependencies,
+} from "../../src/utils/dependency-resolver.js";
 import * as fsUtils from "../../src/utils/fs.js";
 import * as packageManager from "../../src/utils/package-manager.js";
 import * as tsconfig from "../../src/utils/tsconfig.js";
@@ -49,6 +53,75 @@ describe("Astro React integration readiness", () => {
         development: ["@types/react-dom@^18.3.7"],
       },
     });
+  });
+
+  it("reads a hoisted catalog Astro and reports a catalog integration outside its range", async () => {
+    resetCatalogDependencyWarnings();
+    mockReadJsonFile.mockImplementation(async (filePath: string) => {
+      if (filePath === "package.json") {
+        return {
+          dependencies: {
+            "@astrojs/react": "catalog:",
+            astro: "catalog:",
+            react: "^19.2.0",
+            "react-dom": "^19.2.0",
+          },
+          devDependencies: { "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0" },
+        };
+      }
+      if (filePath === "../node_modules/astro/package.json") return { version: "6.1.0" };
+      if (filePath === "node_modules/@astrojs/react/package.json") return { version: "6.0.2" };
+      throw new Error(`missing ${filePath}`);
+    });
+    const readInstalledVersion = vi.fn(async (packageName: string) =>
+      packageName === "@astrojs/react" ? "6.0.2" : undefined,
+    );
+
+    await expect(
+      ensureAstroReactIntegration({
+        packageManager: "pnpm",
+        readInstalledVersion,
+        skipPrompts: true,
+      }),
+    ).resolves.toEqual({ status: "configured" });
+
+    const installed = mockInstallDependencies.mock.calls.flatMap(([packages]) => packages);
+    expect(installed.some((spec) => spec.startsWith("@astrojs/react@"))).toBe(false);
+    warnCatalogDependencies([], "pnpm");
+    expect(p.log.warn).toHaveBeenCalledWith(
+      "@astrojs/react 6.0.2 from your pnpm catalog does not match ^5.0.7. Set it to a version that matches ^5.0.7 in your catalog, then run pnpm install.",
+    );
+    mockReadJsonFile.mockReset();
+  });
+
+  it("reads catalog React and React DOM hoisted to the workspace root", async () => {
+    mockReadJsonFile.mockImplementation(async (filePath: string) => {
+      if (filePath === "package.json") {
+        return {
+          dependencies: {
+            "@astrojs/react": "^5.0.7",
+            astro: "catalog:",
+            react: "catalog:",
+            "react-dom": "catalog:",
+          },
+          devDependencies: { "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0" },
+        };
+      }
+      const hoisted: Record<string, string> = {
+        "../node_modules/astro/package.json": "6.1.0",
+        "../node_modules/react/package.json": "19.2.0",
+        "../node_modules/react-dom/package.json": "19.2.0",
+        "node_modules/@astrojs/react/package.json": "5.0.7",
+      };
+      if (hoisted[filePath]) return { version: hoisted[filePath] };
+      throw new Error(`missing ${filePath}`);
+    });
+
+    await expect(preflightAstroReactIntegration()).resolves.toEqual({
+      status: "configurable",
+      packages: { production: [], development: [] },
+    });
+    mockReadJsonFile.mockReset();
   });
 
   it("selects matching integration majors for supported Astro majors", async () => {

@@ -2,6 +2,11 @@
 @source "./**/*.{svelte,ts}";
 @source "../../../packages/svelte/dist";
 
+/* Keep component titles on the body font. */
+@theme inline {
+  --font-heading: inherit;
+}
+
 html {
   scroll-padding-top: 6rem;
   scrollbar-gutter: stable;

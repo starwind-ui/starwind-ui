@@ -72,10 +72,10 @@
 </script>
 
 <div
+  aria-roledescription="carousel"
   {...rest}
   data-sw-carousel=""
   role="region"
-  aria-roledescription="carousel"
   data-auto-init="false"
   data-axis={orientation === "vertical" ? "y" : "x"}
   data-opts={JSON.stringify(opts)}

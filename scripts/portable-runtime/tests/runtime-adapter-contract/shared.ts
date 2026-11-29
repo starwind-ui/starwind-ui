@@ -27,7 +27,11 @@ const CONTRACT_RUNTIME_ALIGNMENT_FILES = {
   select: "select/select.ts",
   sidebar: "sidebar/sidebar.ts",
   combobox: "combobox/combobox.ts",
-  "color-picker": ["color-picker/color-picker.ts", "color-picker/controller.ts"],
+  "color-picker": [
+    "color-picker/color-picker.ts",
+    "color-picker/controller.ts",
+    "color-picker/initial-state.ts",
+  ],
   toast: "toast/toast.ts",
 } as const;
 

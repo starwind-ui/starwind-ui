@@ -40,7 +40,18 @@ export function fromFacts(kind: keyof typeof recipes, facts: SimpleFacts): Comma
           })()
         : (() => {
             const a = (facts as AdapterRangeStatusFacts).attrs;
-            return [a.root, a.value, a.min, a.max, a.indeterminate, "role", "aria-valuetext"];
+            return [
+              a.root,
+              a.value,
+              a.min,
+              a.max,
+              a.indeterminate,
+              "role",
+              "aria-valuemin",
+              "aria-valuemax",
+              "aria-valuenow",
+              "aria-valuetext",
+            ];
           })();
   const rename = (value: string) =>
     value.replace(/\b[A-Za-z]\w*\b/g, (token) => names.get(token) ?? token);

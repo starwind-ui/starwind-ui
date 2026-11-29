@@ -7,7 +7,7 @@
   import { default as ColorPickerDefaultEditor } from "./ColorPickerDefaultEditor.svelte";
   import "./styles.css";
 
-  export type ColorPickerContentProps = ComponentProps<typeof PopoverContent> & VariantProps<typeof colorPickerContent> & {children?:Snippet; showEyeDropper?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[];};
+  export type ColorPickerContentProps = ComponentProps<typeof PopoverContent> & VariantProps<typeof colorPickerContent> & {children?:Snippet; showEyeDropper?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[]; eyeDropperLabel?: string; swatchesLabel?: string; clearLabel?: string; formatLabel?: string;};
 </script>
 
 <script lang="ts">
@@ -23,6 +23,10 @@
     exitMotion = "fade",
     portalContainer,
     disablePortal = false,
+    eyeDropperLabel = "Pick a color from the screen",
+    swatchesLabel = "Suggested colors",
+    clearLabel = "Clear",
+    formatLabel = "Color format",
     children,
     ...rest
   }: ColorPickerContentProps = $props();
@@ -49,6 +53,10 @@
     formatControl={formatControl}
     formats={formats}
     swatches={swatches}
+    eyeDropperLabel={eyeDropperLabel}
+    swatchesLabel={swatchesLabel}
+    clearLabel={clearLabel}
+    formatLabel={formatLabel}
   >
 
   </ColorPickerDefaultEditor>{/if}

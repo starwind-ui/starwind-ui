@@ -13,12 +13,13 @@
   import { ToastClose } from "@starwind-ui/svelte/toast";
   import "./styles.css";
 
-  export type ToasterProps = ComponentProps<typeof ToastViewport>;
+  export type ToasterProps = ComponentProps<typeof ToastViewport> & { closeLabel?: string; };
 </script>
 
 <script lang="ts">
   let {
     "class": className,
+    closeLabel = "Close notification",
     duration = 5000,
     gap = "0.5rem",
     limit = 3,
@@ -78,6 +79,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg
@@ -165,6 +167,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg
@@ -252,6 +255,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg
@@ -342,6 +346,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg
@@ -432,6 +437,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg
@@ -517,6 +523,7 @@
       </ToastContent>
       <ToastClose
         class={toastClose({  })}
+        aria-label={closeLabel}
         data-slot={"toast-close"}
       >
         <svg

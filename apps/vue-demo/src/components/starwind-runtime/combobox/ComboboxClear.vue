@@ -39,7 +39,7 @@ const attrs = useAttrs();
     <ComboboxPrimitive.ComboboxClear
       :class="comboboxClear({ class: className })"
       :as-child="asChild"
-      v-bind="{ ...attrs, disabled: disabled, 'aria-label': 'Clear selection' }"
+      v-bind="{ disabled: disabled, 'aria-label': 'Clear selection', ...attrs }"
       data-slot="combobox-clear"
     >
       <slot />
@@ -48,7 +48,7 @@ const attrs = useAttrs();
   <template v-else>
     <ComboboxPrimitive.ComboboxClear
       :as-child="true"
-      v-bind="{ ...attrs, disabled: disabled, 'aria-label': 'Clear selection' }"
+      v-bind="{ disabled: disabled, 'aria-label': 'Clear selection', ...attrs }"
       data-slot="combobox-clear"
     >
       <InputGroupButton

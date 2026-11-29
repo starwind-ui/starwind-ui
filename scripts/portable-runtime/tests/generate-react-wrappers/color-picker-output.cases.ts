@@ -1,5 +1,8 @@
 import * as ts from "typescript";
-import { colorPickerRuntimeAdapterContract } from "../../contracts/primitive/color-picker.js";
+import {
+  colorPickerLabelOptionProps,
+  colorPickerRuntimeAdapterContract,
+} from "../../contracts/primitive/color-picker.js";
 import { reactFrameworkAdapterTarget } from "../../renderers/framework-adapters/react/index.js";
 import {
   assertColorPickerFamilyProjected,
@@ -215,6 +218,38 @@ normalizedSwatches.forEach((swatch) => {
     const first = tree;
     await generateStarwindReactWrappers({ outputDir, primitiveOutputDir, repoRoot: tempRoot });
     expect(await readGeneratedTree(path.join(tempRoot, outputDir, "color-picker"))).toEqual(first);
+  });
+
+  it("prints the styled Color Picker label props with today's English defaults", async () => {
+    const tempRoot = getTempRoot();
+    const outputDir = "generated/styled/react";
+    const primitiveOutputDir = "generated/primitives/react";
+    await generateStarwindReactWrappers({ outputDir, primitiveOutputDir, repoRoot: tempRoot });
+    const tree = await readFormattedGeneratedTree(path.join(tempRoot, outputDir, "color-picker"));
+    const root = tree["ColorPicker.tsx"];
+    for (const name of colorPickerLabelOptionProps) {
+      expect(root).toContain(`${name}?: string;`);
+      expect(root.match(new RegExp(`\\b${name}=\\{${name}\\}`, "g"))).toHaveLength(2);
+    }
+    expect(compactCode(root)).toContain(
+      compactCode(
+        'aria-label={openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")}',
+      ),
+    );
+    expect(root).not.toContain("editorLabel");
+    expect(root).not.toContain("Color editor");
+    for (const file of ["ColorPicker.tsx", "ColorPickerContent.tsx"])
+      expect(tree[file]).toContain('clearLabel = "Clear"');
+    const editor = tree["ColorPickerDefaultEditor.tsx"];
+    expect(editor).toContain('eyeDropperLabel = "Pick a color from the screen"');
+    expect(editor).toContain('swatchesLabel = "Suggested colors"');
+    expect(editor).toContain("aria-label={eyeDropperLabel}");
+    expect(editor).toContain("aria-label={swatchesLabel}");
+    expect(editor).toContain("formatLabel={formatLabel}");
+    expect(editor).toContain("<ColorPickerClear>{clearLabel}</ColorPickerClear>");
+    expect(editor).not.toContain("Clear color");
+    expect(tree["ColorPickerInput.tsx"]).toContain('formatLabel = "Color format"');
+    expect(tree["ColorPickerInput.tsx"].match(/aria-label=\{formatLabel\}/g)).toHaveLength(2);
   });
 
   it("projects the generic Color Picker family through the React target boundary", () => {

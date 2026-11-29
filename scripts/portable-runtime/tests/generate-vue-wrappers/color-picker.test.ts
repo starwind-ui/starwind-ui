@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { format, resolveConfig } from "prettier";
 import { afterEach, describe, expect, it } from "vitest";
+import { colorPickerLabelOptionProps } from "../../contracts/primitive/color-picker.js";
 import { createVueComponentHeader } from "../../renderers/framework-adapters/vue/primitive-package.js";
 import { assertVueSfcCompiles } from "../../renderers/framework-adapters/vue/sfc-compiler.js";
 import { primitiveGeneratorRegistry } from "../../renderers/primitive-generator-registry.js";
@@ -114,6 +115,46 @@ describe("generated Vue Color Picker Primitive", () => {
     expect(index).toContain(
       'export type { ColorPickerDefaultEditorProps } from "./ColorPickerDefaultEditor.vue"',
     );
+  });
+
+  it("prints the styled Color Picker label props with today's English defaults", async () => {
+    const repoRoot = await mkdtemp(path.join(os.tmpdir(), "starwind-vue-styled-color-picker-"));
+    temporaryRoots.push(repoRoot);
+    await generateSelectedVueStyledGroups({
+      format: true,
+      groups: ["color-picker"],
+      outputDir: "styled",
+      repoRoot,
+    });
+    const directory = path.join(repoRoot, "styled/color-picker");
+    const read = (name: string) => readFile(path.join(directory, name), "utf8");
+    const root = await read("ColorPicker.vue");
+    for (const name of colorPickerLabelOptionProps) {
+      const kebab = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+      expect(root).toContain(`${name}?: string;`);
+      expect(root.split(`:${kebab}="${name}"`)).toHaveLength(3);
+    }
+    expect(compactCode(root)).toContain(
+      compactCode(
+        "openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : 'Open color picker')",
+      ),
+    );
+    expect(root).not.toContain("editorLabel");
+    expect(root).not.toContain("Color editor");
+    expect(await read("ColorPickerContent.vue")).toContain('clearLabel = "Clear"');
+    const editor = await read("ColorPickerDefaultEditor.vue");
+    expect(editor).toContain('eyeDropperLabel = "Pick a color from the screen"');
+    expect(editor).toContain('swatchesLabel = "Suggested colors"');
+    expect(editor).toContain(':aria-label="eyeDropperLabel"');
+    expect(editor).toContain(':aria-label="swatchesLabel"');
+    expect(editor).toContain(':format-label="formatLabel"');
+    expect(editor).toContain("{{ clearLabel }}");
+    expect(editor).not.toContain("Clear color");
+    const input = await read("ColorPickerInput.vue");
+    expect(input).toContain('formatLabel = "Color format"');
+    expect(input).toContain("{ 'aria-label': formatLabel }");
+    expect(input).toContain(':aria-label="formatLabel"');
+    expect(input).not.toContain("'Color format'");
   });
 
   async function generateColorPicker(): Promise<Map<string, string>> {

@@ -293,6 +293,48 @@ describe("React styled Color Picker root", () => {
     expect(sliderThumb.className).toContain("z-10");
   });
 
+  it("replaces the built-in English labels with the label props", async () => {
+    await mount(
+      <ColorPicker
+        defaultValue="#4f46e5"
+        clearable
+        openLabel="Farbwähler öffnen"
+        clearLabel="Löschen"
+        hueLabel="Farbton"
+      />,
+    );
+
+    const trigger = query<HTMLElement>("[data-sw-popover-trigger]");
+    expect(trigger).toHaveAccessibleName("Farbwähler öffnen");
+    await act(async () => userEvent.click(trigger));
+    await settle();
+
+    const clear = query<HTMLButtonElement>('[data-slot="color-picker-clear"]');
+    expect(clear).toHaveTextContent("Löschen");
+    expect(clear).not.toHaveAttribute("aria-label");
+    expect(clear).toHaveAccessibleName("Löschen");
+    const hue = query<HTMLInputElement>(
+      '[data-slot="color-picker-channel-slider"][data-channel="hue"] input',
+    );
+    expect(hue).toHaveAccessibleName("Farbton");
+  });
+
+  it("keeps today's English labels when no label props are set", async () => {
+    await mount(<ColorPicker defaultValue="#4f46e5" clearable label="Brand" />);
+
+    const trigger = query<HTMLElement>("[data-sw-popover-trigger]");
+    expect(trigger).toHaveAccessibleName("Open brand picker");
+    await act(async () => userEvent.click(trigger));
+    await settle();
+
+    // The open editor takes its name from the trigger.
+    expect(query('[data-slot="color-picker-content"]')).toHaveAccessibleName("Open brand picker");
+    expect(query('[data-slot="color-picker-clear"]')).toHaveAccessibleName("Clear");
+    expect(
+      query('[data-slot="color-picker-format-control"] [data-slot="select-trigger"]'),
+    ).toHaveAccessibleName("Color format");
+  });
+
   it("projects derived editor controls and swatches at the sm, md, and lg scales", async () => {
     await mount(
       <>

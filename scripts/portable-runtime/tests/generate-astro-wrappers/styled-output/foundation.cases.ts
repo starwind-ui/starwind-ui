@@ -274,7 +274,8 @@ export async function assertAstroStyledFoundationOutput(outputRoot: string): Pro
   expect(spinner).toContain('import Loader2 from "@tabler/icons/outline/loader-2.svg"');
   expect(spinner).toContain('role="status"');
   expect(spinner).toContain('aria-label="Loading"');
-  expect(spinner).toContain('"role" | "aria-label" | "mode"');
+  expect(spinner).toContain('"role" | "mode"');
+  expect(spinner.indexOf('aria-label="Loading"')).toBeLessThan(spinner.indexOf("{...rest}"));
   expect(spinner).toContain("spinner({ class: className })");
   expect(spinner).toContain('data-slot="spinner"');
   expect(spinnerVariants).toContain("size-4 animate-spin");
@@ -348,6 +349,12 @@ export async function assertAstroStyledFoundationOutput(outputRoot: string): Pro
   expect(sidebar).not.toContain('data-collapsible=""');
   expect(sidebar).toContain('data-slot="sidebar-mobile"');
   expect(sidebar).toContain("<SheetContent");
+  expect(sidebar).toContain('mobileLabel = "Sidebar"');
+  expect(sidebar).toContain('mobileDescriptionLabel = "Mobile navigation sidebar"');
+  expect(sidebar).toContain('closeLabel = "Close sheet"');
+  expect(sidebar).toContain("closeLabel={closeLabel}");
+  expect(sidebar).toContain("<SheetTitle>{mobileLabel}</SheetTitle>");
+  expect(sidebar).toContain("<SheetDescription>{mobileDescriptionLabel}</SheetDescription>");
   expect(sidebarTrigger).toContain(
     'import LayoutSidebar from "@tabler/icons/outline/layout-sidebar.svg"',
   );
@@ -355,6 +362,7 @@ export async function assertAstroStyledFoundationOutput(outputRoot: string): Pro
   expect(sidebarTrigger).toContain("<SidebarPrimitive.Trigger");
   expect(sidebarTrigger).toContain("asChild");
   expect(sidebarTrigger).toContain('aria-label="Toggle Sidebar"');
+  expect(sidebarTrigger).not.toContain("sr-only");
   expect(sidebarTrigger).toContain("<LayoutSidebar");
   expect(sidebarRail).toContain('SidebarPrimitive from "../primitives/astro/sidebar"');
   expect(sidebarRail).toContain("<SidebarPrimitive.Rail");

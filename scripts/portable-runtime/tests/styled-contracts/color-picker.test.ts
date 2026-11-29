@@ -139,6 +139,7 @@ describe("styled Color Picker contract", () => {
       { name: "formatContentSize", optional: true, type: '"sm" | "md" | "lg"' },
       { name: "portalContainer", optional: true, type: "string" },
       { name: "disablePortal", optional: true, type: "boolean" },
+      { name: "formatLabel", optional: true, type: "string" },
       expect.objectContaining({ name: "initial", frameworks: ["astro"] }),
     ]);
     const render = JSON.stringify(input.render);

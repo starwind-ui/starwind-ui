@@ -1,4 +1,6 @@
 import {
+  ColorPickerChannelSlider,
+  ColorPickerChannelSliderInput,
   ColorPickerFormatControl,
   ColorPickerFormatSelect,
   ColorPickerRoot,
@@ -53,6 +55,36 @@ describe("Vue Color Picker public behavior", () => {
     await settle();
     expect(host.querySelector<HTMLElement>("[data-sw-color-picker]")!.dataset.value).toContain(
       "00ff00",
+    );
+  });
+
+  it("updates a hydrated channel name when the label prop changes", async () => {
+    const hueLabel = ref<string | undefined>("Farbton");
+    const tree = () =>
+      h(ColorPickerRoot, { defaultValue: "#ff0000", hueLabel: hueLabel.value }, () =>
+        h(ColorPickerChannelSlider, { channel: "hue" }, () => h(ColorPickerChannelSliderInput)),
+      );
+    const html = await renderToString(createSSRApp({ render: tree }));
+    const host = document.createElement("div");
+    host.innerHTML = html;
+    document.body.append(host);
+    const app = createSSRApp({ render: tree });
+    app.mount(host);
+    cleanups.push(() => app.unmount());
+    await settle();
+    const input = host.querySelector<HTMLInputElement>("[data-sw-color-picker-channel-input]")!;
+    expect(input.getAttribute("aria-label")).toBe("Farbton");
+
+    hueLabel.value = "Teinte";
+    await settle();
+    expect(input.getAttribute("aria-label")).toBe("Teinte");
+    expect(input.getAttribute("aria-valuetext")).toBe("Teinte 0°");
+
+    hueLabel.value = undefined;
+    await settle();
+    expect(input.getAttribute("aria-label")).toBe("Hue");
+    expect(host.querySelector("[data-sw-color-picker]")!.hasAttribute("data-hue-label")).toBe(
+      false,
     );
   });
 

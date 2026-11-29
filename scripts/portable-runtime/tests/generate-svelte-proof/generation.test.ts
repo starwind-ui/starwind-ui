@@ -344,6 +344,18 @@ describe("Svelte Carousel proof generation", () => {
     ]);
     expect(tree.get("CarouselRoot.svelte")).toContain("createCarousel");
     expect(tree.get("CarouselRoot.svelte")).toContain("instance.reInit");
+    // A consumer aria-roledescription must win, so each default comes before the rest props.
+    for (const [file, value] of [
+      ["CarouselRoot.svelte", "carousel"],
+      ["CarouselItem.svelte", "slide"],
+    ] as const) {
+      const server = compile(tree.get(file)!, { filename: file, generate: "server" }).js.code;
+      const attributes = server.slice(server.indexOf("$.attributes("));
+      expect(attributes.indexOf(`'aria-roledescription': '${value}'`), file).toBeGreaterThan(-1);
+      expect(attributes.indexOf(`'aria-roledescription': '${value}'`), file).toBeLessThan(
+        attributes.indexOf("...rest"),
+      );
+    }
 
     for (const [file, source] of tree) {
       if (!file.endsWith(".svelte")) continue;

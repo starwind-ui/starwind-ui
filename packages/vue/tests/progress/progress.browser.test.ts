@@ -205,7 +205,7 @@ describe("Vue Progress public behavior", () => {
       );
     const html = await renderToString(createSSRApp({ render: tree }));
     expect(html).toContain('data-value="20"');
-    expect(html).not.toContain("aria-valuenow");
+    expect(html).toContain('aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"');
 
     const host = document.createElement("div");
     host.innerHTML = html;

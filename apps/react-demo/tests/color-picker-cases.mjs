@@ -68,9 +68,10 @@ async function assertCanonicalDocsComposition(page) {
   assert.equal(await root.locator('[data-slot="color-picker-value-text"]').count(), 1);
 
   await root.getByRole("button", { name: "Open brand color picker" }).click();
-  const content = page.locator(
-    '[data-slot="color-picker-content"][aria-label="Brand color editor"]',
-  );
+  // The popup takes its name from the trigger.
+  const content = page
+    .getByRole("dialog", { name: "Open brand color picker", exact: true })
+    .and(page.locator('[data-slot="color-picker-content"]'));
   await content.waitFor();
   await content.evaluate(async (element) => {
     const animations = element.getAnimations({ subtree: true });
@@ -637,11 +638,12 @@ async function assertSpecParityFixtures(page) {
 async function assertClearEligibility(page) {
   const fixture = page.getByTestId("color-picker-clear-eligibility-fixture");
   await fixture.getByRole("button", { name: "Open optional color picker" }).click();
-  const content = page.locator(
-    '[data-slot="color-picker-content"][aria-label="Optional color editor"]',
-  );
+  // The popup takes its name from the trigger.
+  const content = page
+    .getByRole("dialog", { name: "Open optional color picker", exact: true })
+    .and(page.locator('[data-slot="color-picker-content"]'));
   await content.waitFor();
-  const clear = content.getByRole("button", { name: "Clear color" });
+  const clear = content.getByRole("button", { name: "Clear", exact: true });
   const separator = content.locator('[data-slot="color-picker-separator"]');
 
   await page

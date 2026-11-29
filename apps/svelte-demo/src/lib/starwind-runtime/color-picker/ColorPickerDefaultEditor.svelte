@@ -11,7 +11,7 @@
   import { default as ColorPickerSwatch } from "./ColorPickerSwatch.svelte";
   import { default as ColorPickerClear } from "./ColorPickerClear.svelte";
 
-  export type ColorPickerDefaultEditorProps = {} & {children?:Snippet; size?: "sm" | "md" | "lg"; showEyeDropper?: boolean; portalContainer?: string; disablePortal?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[];};
+  export type ColorPickerDefaultEditorProps = {} & {children?:Snippet; size?: "sm" | "md" | "lg"; showEyeDropper?: boolean; portalContainer?: string; disablePortal?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[]; eyeDropperLabel?: string; swatchesLabel?: string; clearLabel?: string; formatLabel?: string;};
 </script>
 
 <script lang="ts">
@@ -23,6 +23,10 @@
     formatControl = "select",
     formats = ["hex","rgb","hsl","hsb"],
     swatches = [],
+    eyeDropperLabel = "Pick a color from the screen",
+    swatchesLabel = "Suggested colors",
+    clearLabel = "Clear",
+    formatLabel = "Color format",
     children
   }: ColorPickerDefaultEditorProps = $props();
 
@@ -57,7 +61,7 @@
   </div>
   {#if showEyeDropper}
     <ColorPickerEyeDropper
-      aria-label={"Pick a color from the screen"}
+      aria-label={eyeDropperLabel}
     >
       <svg
         xmlns={"http://www.w3.org/2000/svg"}
@@ -95,6 +99,7 @@
     formats={formats}
     portalContainer={portalContainer}
     disablePortal={disablePortal}
+    formatLabel={formatLabel}
     class={"min-w-0 flex-1"}
   >
 
@@ -115,7 +120,7 @@
   </div>
   {#if normalizedSwatches.length > 0}
     <ColorPickerSwatchGroup
-      aria-label={"Suggested colors"}
+      aria-label={swatchesLabel}
     >
       {#each normalizedSwatches as swatch, swatchIndex (swatchIndex)}
         <ColorPickerSwatch
@@ -128,9 +133,7 @@
       {/each}
     </ColorPickerSwatchGroup>
   {/if}
-  <ColorPickerClear
-    aria-label={"Clear color"}
-  >
-    Clear
+  <ColorPickerClear>
+    {clearLabel}
   </ColorPickerClear>
 </div>

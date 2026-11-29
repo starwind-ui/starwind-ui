@@ -11,7 +11,7 @@
   import { SheetTitle } from "../sheet/index.js";
   import { SheetDescription } from "../sheet/index.js";
 
-  export type SidebarProps = Omit<ComponentProps<typeof SidebarComponent>, "collapsible" | "ref"> & {children?:Snippet; "side"?:"left" | "right"; "variant"?:"sidebar" | "floating" | "inset"; "collapsible"?:"offcanvas" | "icon" | "none";  ref?:HTMLDivElement;};
+  export type SidebarProps = Omit<ComponentProps<typeof SidebarComponent>, "collapsible" | "ref"> & {children?:Snippet; "side"?:"left" | "right"; "variant"?:"sidebar" | "floating" | "inset"; "collapsible"?:"offcanvas" | "icon" | "none"; "mobileLabel"?:string; "mobileDescriptionLabel"?:string; "closeLabel"?:string;  ref?:HTMLDivElement;};
 </script>
 
 <script lang="ts">
@@ -19,6 +19,9 @@
     side = "left",
     variant = "sidebar",
     collapsible = "offcanvas",
+    mobileLabel = "Sidebar",
+    mobileDescriptionLabel = "Mobile navigation sidebar",
+    closeLabel = "Close sheet",
     "class": className,
     ref = $bindable(),
     children,
@@ -77,6 +80,7 @@
   >
     <SheetContent
       side={side}
+      closeLabel={closeLabel}
       class={sidebarMobileContent({  })}
       style={mobileStyle}
       data-sw-sidebar-side={side}
@@ -87,10 +91,10 @@
         class={"sr-only"}
       >
         <SheetTitle>
-          Sidebar
+          {mobileLabel}
         </SheetTitle>
         <SheetDescription>
-          Mobile navigation sidebar
+          {mobileDescriptionLabel}
         </SheetDescription>
       </SheetHeader>
       <div

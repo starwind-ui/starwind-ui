@@ -10,7 +10,7 @@
   import { InputGroupButton } from "../input-group/index.js";
   import { ComboboxClear } from "@starwind-ui/svelte/combobox";
 
-  export type ComboboxInputProps = Omit<ComponentProps<typeof ComboboxInput>, "children" | "size"> & VariantProps<typeof comboboxInputGroup> & { children?: Snippet;   showClear?: boolean; showTrigger?: boolean; };
+  export type ComboboxInputProps = Omit<ComponentProps<typeof ComboboxInput>, "children" | "size"> & VariantProps<typeof comboboxInputGroup> & { children?: Snippet;   showClear?: boolean; clearLabel?: string; showTrigger?: boolean; };
 </script>
 
 <script lang="ts">
@@ -19,6 +19,7 @@
     disabled = false,
     size = "md",
     showClear = false,
+    clearLabel = "Clear selection",
     showTrigger = true,
     children,
     ...rest
@@ -82,7 +83,7 @@
     {#if showClear}
       <ComboboxClear
         disabled={!!disabled}
-        aria-label={"Clear selection"}
+        aria-label={clearLabel}
         data-slot={"combobox-clear"}
       >
         {#snippet child({ props: buttonProps })}

@@ -7,12 +7,13 @@
   import { Button } from "../button/index.js";
   import "./styles.css";
 
-  export type DialogContentProps = ComponentProps<typeof DialogPopup> & { backdrop?: Snippet; icon?: Snippet; };
+  export type DialogContentProps = ComponentProps<typeof DialogPopup> & { closeLabel?: string; backdrop?: Snippet; icon?: Snippet; };
 </script>
 
 <script lang="ts">
   let {
     "class": className,
+    closeLabel = "Close dialog",
     children,
     backdrop,
     icon,
@@ -37,7 +38,7 @@
     variant={"ghost"}
     size={"icon-sm"}
     class={dialogCloseButton({  })}
-    aria-label={"Close dialog"}
+    aria-label={closeLabel}
     data-slot={"dialog-close"}
     data-sw-dialog-close
   >
@@ -64,10 +65,5 @@
         d={"M6 6l12 12"}
       />
     </svg>{/if}
-    <span
-      class={"sr-only"}
-    >
-      Close
-    </span>
   </Button>
 </DialogPopup>

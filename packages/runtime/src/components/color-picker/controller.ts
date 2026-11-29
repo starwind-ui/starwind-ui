@@ -21,8 +21,11 @@ import {
 } from "./color-picker";
 import {
   COLOR_PICKER_INITIAL_OWNERSHIP_ATTRIBUTE,
+  COLOR_PICKER_LABEL_OPTIONS,
   type ColorPickerInitialPartProjection,
   type ColorPickerInitialState,
+  type ColorPickerLabelOption,
+  type ColorPickerLabelOptions,
   createColorPickerInitialState,
   normalizeColorPickerCapabilityValue,
   normalizeColorPickerValue,
@@ -107,7 +110,7 @@ export type ColorPickerOptions = {
     details: ColorPickerValueCommitDetails,
   ) => void;
   onFormatChange?: (format: ColorPickerFormat, details: ColorPickerFormatChangeDetails) => void;
-};
+} & ColorPickerLabelOptions;
 export type ColorPickerSetValueOptions = {
   emit?: boolean;
   commit?: boolean;
@@ -135,6 +138,9 @@ export type ColorPickerSetOptions = Omit<
   dir?: ColorPickerDirection | null;
   form?: string | null;
   locale?: string | null;
+} & {
+  /** A string replaces the label, null restores the English default, and undefined keeps it. */
+  [Option in ColorPickerLabelOption]?: string | null;
 };
 export type ColorPickerInstance = {
   readonly root: HTMLElement;
@@ -234,6 +240,7 @@ class ColorPickerController implements ColorPickerInstance {
   private alpha: boolean;
   private allowEmpty: boolean;
   private locale?: string;
+  private labels: ColorPickerLabelOptions = {};
   private dir: ColorPickerDirection;
   private optionDir?: ColorPickerDirection;
   private authoredDir: string | null;
@@ -265,6 +272,8 @@ class ColorPickerController implements ColorPickerInstance {
   private readonly initialFormat: ColorPickerFormat;
   private authoredAreaRoleDescriptions = new Set<HTMLInputElement>();
   private runtimeAreaRoleDescriptions = new Map<HTMLInputElement, string>();
+  private authoredInputLabels = new Set<HTMLInputElement>();
+  private runtimeInputLabels = new Map<HTMLInputElement, string>();
   private initialProjectionOwnership = new WeakMap<HTMLElement, Set<string>>();
   private subscribers = {
     stateSync: new Set<() => void>(),
@@ -290,6 +299,10 @@ class ColorPickerController implements ColorPickerInstance {
     this.form = options.form ?? root.getAttribute("data-form") ?? undefined;
     this.required = options.required ?? readBooleanAttribute(root, "data-required");
     this.locale = options.locale ?? root.getAttribute("data-locale") ?? undefined;
+    for (const { option, attribute } of COLOR_PICKER_LABEL_OPTIONS) {
+      const label = options[option] ?? root.getAttribute(attribute) ?? undefined;
+      if (label !== undefined) this.labels[option] = label;
+    }
     this.optionDir = options.dir;
     this.authoredDir = root.getAttribute("dir");
     this.directionSourceParent = root.parentElement;
@@ -328,6 +341,7 @@ class ColorPickerController implements ColorPickerInstance {
     this.clearResetTimer();
     this.abort.abort();
     this.cleanupAreaRoleDescriptions();
+    this.cleanupInputLabels();
     this.detachFormReset();
     this.clearDrafts();
     this.directionSubscription.destroy();
@@ -462,6 +476,11 @@ class ColorPickerController implements ColorPickerInstance {
     }
     if (Object.hasOwn(options, "locale") && options.locale !== undefined)
       this.locale = options.locale ?? undefined;
+    for (const { option } of COLOR_PICKER_LABEL_OPTIONS) {
+      const label = options[option];
+      if (label === null) delete this.labels[option];
+      else if (label !== undefined) this.labels[option] = label;
+    }
     if (Object.hasOwn(options, "form") && options.form !== undefined)
       this.form = options.form ?? undefined;
     if (options.required !== undefined) this.required = options.required;
@@ -1288,6 +1307,7 @@ class ColorPickerController implements ColorPickerInstance {
       getAriaValueText: this.options.getAriaValueText,
       getAreaRoleDescription: this.options.getAreaRoleDescription,
       getColorDescription: this.options.getColorDescription,
+      ...this.labels,
     });
   }
   private render() {
@@ -1303,6 +1323,11 @@ class ColorPickerController implements ColorPickerInstance {
     applyProjection(this.root, projectColorPickerInitialPart(state, { part: "root" }), {
       excludedAttributes: new Set(["data-invalid", "dir"]),
     });
+    // The projection owns a label attribute only while its label is set. Remove a cleared one.
+    for (const { option, attribute } of COLOR_PICKER_LABEL_OPTIONS) {
+      if (this.labels[option] === undefined && this.root.hasAttribute(attribute))
+        this.root.removeAttribute(attribute);
+    }
     this.projectDirectionAttribute();
     this.queryOwnedAll<HTMLInputElement>(
       "[data-sw-color-picker-area-input], [data-sw-color-picker-channel-input]",
@@ -1781,35 +1806,63 @@ class ColorPickerController implements ColorPickerInstance {
     return identity;
   }
   private classifyAreaRoleDescription(input: HTMLInputElement) {
-    const current = input.getAttribute("aria-roledescription");
-    if (this.consumeInitialProjectionOwnership(input, "a:aria-roledescription")) {
-      this.authoredAreaRoleDescriptions.delete(input);
-      if (current === null) this.runtimeAreaRoleDescriptions.delete(input);
-      else this.runtimeAreaRoleDescriptions.set(input, current);
+    this.classifyRuntimeAttribute(
+      input,
+      "aria-roledescription",
+      this.authoredAreaRoleDescriptions,
+      this.runtimeAreaRoleDescriptions,
+    );
+  }
+  private classifyInputLabel(input: HTMLInputElement) {
+    this.classifyRuntimeAttribute(
+      input,
+      "aria-label",
+      this.authoredInputLabels,
+      this.runtimeInputLabels,
+    );
+  }
+  /** An attribute is authored unless the initial projection owned it or Runtime last wrote it. */
+  private classifyRuntimeAttribute(
+    input: HTMLInputElement,
+    name: string,
+    authored: Set<HTMLInputElement>,
+    runtime: Map<HTMLInputElement, string>,
+  ) {
+    const current = input.getAttribute(name);
+    if (this.consumeInitialProjectionOwnership(input, `a:${name}`)) {
+      authored.delete(input);
+      if (current === null) runtime.delete(input);
+      else runtime.set(input, current);
       return;
     }
-    const runtimeValue = this.runtimeAreaRoleDescriptions.get(input);
+    const runtimeValue = runtime.get(input);
     if (current === null) {
-      this.authoredAreaRoleDescriptions.delete(input);
-      this.runtimeAreaRoleDescriptions.delete(input);
+      authored.delete(input);
+      runtime.delete(input);
     } else if (current !== runtimeValue) {
-      this.authoredAreaRoleDescriptions.add(input);
-      this.runtimeAreaRoleDescriptions.delete(input);
+      authored.add(input);
+      runtime.delete(input);
     }
   }
   private cleanupAreaRoleDescriptions() {
-    this.runtimeAreaRoleDescriptions.forEach((runtimeValue, input) => {
-      if (input.getAttribute("aria-roledescription") === runtimeValue)
-        input.removeAttribute("aria-roledescription");
-    });
-    this.runtimeAreaRoleDescriptions.clear();
-    this.authoredAreaRoleDescriptions.clear();
+    cleanupRuntimeAttribute(
+      "aria-roledescription",
+      this.authoredAreaRoleDescriptions,
+      this.runtimeAreaRoleDescriptions,
+    );
+  }
+  private cleanupInputLabels() {
+    cleanupRuntimeAttribute("aria-label", this.authoredInputLabels, this.runtimeInputLabels);
   }
   private renderInput(input: HTMLInputElement, state: ColorPickerInitialState) {
     input.removeAttribute("name");
     const area = input.hasAttribute("data-sw-color-picker-area-input"),
       channel = this.inputChannel(input);
     let partProjection: ColorPickerInitialPartProjection;
+    this.classifyInputLabel(input);
+    const ariaLabel = this.authoredInputLabels.has(input)
+      ? (input.getAttribute("aria-label") ?? undefined)
+      : undefined;
     if (area) {
       this.classifyAreaRoleDescription(input);
       const labelledBy = this.sharedAreaLabel(input);
@@ -1838,7 +1891,7 @@ class ColorPickerController implements ColorPickerInstance {
             : null,
           yChannel,
         ),
-        ariaLabel: input.getAttribute("aria-label") ?? undefined,
+        ariaLabel,
         ariaLabelledBy: input.getAttribute("aria-labelledby") ?? labelledBy,
         ariaRoleDescription: this.authoredAreaRoleDescriptions.has(input)
           ? (input.getAttribute("aria-roledescription") ?? undefined)
@@ -1852,10 +1905,12 @@ class ColorPickerController implements ColorPickerInstance {
         orientation:
           slider?.getAttribute("data-orientation") === "vertical" ? "vertical" : "horizontal",
         step: readStep(input, channel),
-        ariaLabel: input.getAttribute("aria-label") ?? undefined,
+        ariaLabel,
       });
     }
     applyProjection(input, partProjection);
+    if (!this.authoredInputLabels.has(input))
+      this.runtimeInputLabels.set(input, input.getAttribute("aria-label")!);
     if (area && !this.authoredAreaRoleDescriptions.has(input)) {
       const roleDescription = input.getAttribute("aria-roledescription")!;
       this.runtimeAreaRoleDescriptions.set(input, roleDescription);
@@ -1959,6 +2014,18 @@ function projectChannel(
 ) {
   return projectColorPickerChannel(color, channel, readStep(input, channel));
 }
+function cleanupRuntimeAttribute(
+  name: string,
+  authored: Set<HTMLInputElement>,
+  runtime: Map<HTMLInputElement, string>,
+) {
+  runtime.forEach((runtimeValue, input) => {
+    if (input.getAttribute(name) === runtimeValue) input.removeAttribute(name);
+  });
+  runtime.clear();
+  authored.clear();
+}
+
 function applyProjection(
   element: HTMLElement,
   projection: ColorPickerInitialPartProjection,

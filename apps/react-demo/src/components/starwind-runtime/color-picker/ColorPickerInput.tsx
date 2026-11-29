@@ -22,6 +22,7 @@ export type ColorPickerInputProps = React.ComponentPropsWithoutRef<"div"> & {
   formatContentSize?: "sm" | "md" | "lg";
   portalContainer?: string;
   disablePortal?: boolean;
+  formatLabel?: string;
 };
 
 function ColorPickerInput(props: ColorPickerInputProps) {
@@ -31,6 +32,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
     formatContentSize = "md",
     portalContainer,
     disablePortal = false,
+    formatLabel = "Color format",
     className,
     ...rest
   } = props;
@@ -57,7 +59,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
         >
           <ColorPickerPrimitive.FormatSelect
             className={colorPickerNativeFormatSelect()}
-            aria-label="Color format"
+            aria-label={formatLabel}
             data-slot="color-picker-native-format-select"
           >
             {normalizedFormats.map((formatOption, formatIndex) => (
@@ -81,7 +83,7 @@ function ColorPickerInput(props: ColorPickerInputProps) {
           data-slot="color-picker-format-control"
         >
           <Select>
-            <SelectTrigger aria-label="Color format" className={colorPickerFormatSelectTrigger()} />
+            <SelectTrigger aria-label={formatLabel} className={colorPickerFormatSelectTrigger()} />
 
             <SelectContent
               size={formatContentSize}

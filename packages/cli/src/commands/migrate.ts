@@ -13,6 +13,15 @@ import {
   type StarwindConfig,
   updateConfig,
 } from "@/utils/config.js";
+import {
+  collectCatalogNotices,
+  findBlockingCatalogNotice,
+  planDependencyInstalls,
+  recordCatalogSkippedComponent,
+  reportCatalogSkippedComponents,
+  setCatalogNoticePackageManager,
+  warnCatalogDependencies,
+} from "@/utils/dependency-resolver.js";
 import { highlighter } from "@/utils/highlighter.js";
 import { detectPackageManager, type PackageManager } from "@/utils/package-manager.js";
 import { resolveProjectMutationPath } from "@/utils/project-path.js";
@@ -70,6 +79,8 @@ export async function migrate(options?: MigrateOptions): Promise<void> {
     p.intro(highlighter.title(" Starwind Runtime Migration "));
   }
 
+  if (!options?.withinInit) setCatalogNoticePackageManager(options?.packageManager);
+
   try {
     const configState = await getConfigState();
 
@@ -109,6 +120,25 @@ export async function migrate(options?: MigrateOptions): Promise<void> {
       existingFolders.filter((folder) => !legacyComponentNames.has(folder)),
     );
 
+    const migrationPlan = new Map<string, MigrationPlanItem>();
+    const legacyComponents = new Map<string, ComponentConfig>();
+
+    for (const component of legacyConfig.components) {
+      const collected = collectMigrationPlan({
+        componentName: component.name,
+        legacyComponent: component,
+        plan: migrationPlan,
+        registry,
+      });
+
+      if (!collected) {
+        report.legacy.push(component.name);
+        legacyComponents.set(component.name, toLegacyComponent(component));
+      }
+    }
+
+    await stopForCatalogVersions(migrationPlan);
+
     const shouldBackup = options?.yes
       ? true
       : await p.confirm({
@@ -140,23 +170,6 @@ export async function migrate(options?: MigrateOptions): Promise<void> {
         ]);
         backupDirs.push(actualBackupDir);
         report.backedUpTo = actualBackupDir;
-      }
-    }
-
-    const migrationPlan = new Map<string, MigrationPlanItem>();
-    const legacyComponents = new Map<string, ComponentConfig>();
-
-    for (const component of legacyConfig.components) {
-      const collected = collectMigrationPlan({
-        componentName: component.name,
-        legacyComponent: component,
-        plan: migrationPlan,
-        registry,
-      });
-
-      if (!collected) {
-        report.legacy.push(component.name);
-        legacyComponents.set(component.name, toLegacyComponent(component));
       }
     }
 
@@ -256,6 +269,15 @@ export async function migrate(options?: MigrateOptions): Promise<void> {
         throw new Error("Failed to migrate Starwind components");
       }
 
+      // A skipped component that the project had before stays a legacy component.
+      for (const skipped of result.skipped) {
+        const legacyComponent = migrationPlan.get(skipped.name)?.legacyComponent;
+        if (!legacyComponent) continue;
+        p.log.warn(`Could not migrate ${skipped.name}: ${skipped.error ?? "Unknown error"}`);
+        report.legacy.push(skipped.name);
+        finalComponents.set(skipped.name, toLegacyComponent(legacyComponent));
+      }
+
       if (result.failed.length > 0) {
         for (const failed of result.failed) {
           p.log.warn(`Could not migrate ${failed.name}: ${failed.error ?? "Unknown error"}`);
@@ -320,6 +342,8 @@ export async function migrate(options?: MigrateOptions): Promise<void> {
     ]);
 
     logMigrationSummary(report);
+    // Inside init or add, the outer command prints the notices it collects.
+    if (!options?.withinInit) reportCatalogSkippedComponents();
     await sleep(250);
     if (!options?.withinInit) {
       p.outro("Starwind migration complete 🚀");
@@ -376,6 +400,42 @@ async function promptForBulkOverwrite(options: {
   }
 
   return shouldOverwriteAll ? true : undefined;
+}
+
+/**
+ * Stops the migration before it changes anything when a catalog holds a Starwind package version
+ * that a component cannot use. The config stays legacy, so the user can run migrate again after
+ * updating the catalog.
+ */
+async function stopForCatalogVersions(
+  migrationPlan: Map<string, MigrationPlanItem>,
+): Promise<void> {
+  const items = [...migrationPlan.values()];
+  const { catalogNotices } = await planDependencyInstalls([
+    ...new Set(
+      items.flatMap((item) =>
+        item.target.packageRequirements.map(({ name, range }) => `${name}@${range}`),
+      ),
+    ),
+  ]);
+  const blocked = items.flatMap((item) => {
+    const notice = findBlockingCatalogNotice(item.target.packageRequirements, catalogNotices);
+    return notice ? [{ item, notice }] : [];
+  });
+
+  if (blocked.length === 0) {
+    warnCatalogDependencies(catalogNotices);
+    return;
+  }
+
+  collectCatalogNotices();
+  warnCatalogDependencies(catalogNotices);
+  for (const { item, notice } of blocked)
+    recordCatalogSkippedComponent(notice, item.component.name);
+  reportCatalogSkippedComponents();
+  throw new Error(
+    "Starwind did not migrate any components and left your project unchanged. Update your catalog, then run starwind migrate again.",
+  );
 }
 
 function collectMigrationPlan(options: {

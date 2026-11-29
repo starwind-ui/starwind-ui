@@ -64,6 +64,30 @@ const vuePackage = JSON.parse(
   readFileSync(new URL("../../../vue/package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
+const STALE_REACT_NOTICE = {
+  catalog: null,
+  installedVersion: "1.5.0",
+  name: "@starwind-ui/react",
+  range: "^1.6.0",
+  state: "outdated" as const,
+};
+
+// Blocks the named items as if a catalog held a too old version of a package they need.
+function blockCatalogItems(
+  names: string[],
+  reason = "@starwind-ui/react 1.5.0 from your catalog is older than ^1.6.0",
+) {
+  vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementationOnce(
+    async (items, options) => ({
+      blocked: items
+        .filter((item) => names.includes(options.getName(item)))
+        .map((item) => ({ item, notice: STALE_REACT_NOTICE, reason })),
+      catalogPackages: new Set(["@starwind-ui/react"]),
+      retained: items.filter((item) => !names.includes(options.getName(item))),
+    }),
+  );
+}
+
 const runtimeConfig: StarwindConfig = {
   $schema: "https://starwind.dev/config-schema.v2.json",
   version: 2,
@@ -214,6 +238,14 @@ describe.sequential("runtime component installs", () => {
       return undefined;
     });
     mockFilterUninstalledDependencies.mockImplementation(async (packages) => packages);
+    vi.mocked(dependencyResolver.planDependencyInstalls).mockResolvedValue({
+      catalogNotices: [],
+      catalogPackages: [],
+      dependenciesToInstall: [],
+    });
+    vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementation(
+      async (items) => ({ blocked: [], catalogPackages: new Set(), retained: [...items] }),
+    );
     mockInstallDependencies.mockResolvedValue(undefined);
     mockUpdateConfig.mockResolvedValue(undefined);
     mockGetStyledComponentDir.mockImplementation((starwindConfig, framework) => {
@@ -850,6 +882,71 @@ describe.sequential("runtime component installs", () => {
             version: "2.0.0",
           },
         ],
+      },
+      { appendComponents: true },
+    );
+  });
+
+  it("skips a component whose catalog package is too old and installs the independent one", async () => {
+    mockLoadRegistry.mockResolvedValue({
+      ...registryFixture,
+      components: [
+        {
+          ...registryFixture.components[0],
+          targets: {
+            react: {
+              ...registryFixture.components[0].targets!.react!,
+              packageRequirements: [{ name: "@starwind-ui/react", range: "^1.6.0" }],
+            },
+          },
+        },
+        {
+          name: "card",
+          version: "3.0.0",
+          sourceVersion: "3.0.0",
+          type: "component",
+          dependencies: [],
+          targets: {
+            react: {
+              files: [
+                {
+                  path: "src/components/starwind/card/index.tsx",
+                  content: "export function Card() { return null; }\n",
+                },
+              ],
+              componentDependencies: [],
+              packageRequirements: [{ name: "shared-package", range: "^3.0.0" }],
+            },
+          },
+        },
+      ],
+    });
+    blockCatalogItems(["button"]);
+    const buttonDestination = join(tempDir, "src", "components", "starwind", "button", "index.tsx");
+
+    const result = await installRuntimeComponents(["button", "card"], {
+      config: runtimeConfig,
+      packageManager: "pnpm",
+      skipPrompts: true,
+    });
+
+    expect(result).toEqual({
+      failed: [],
+      installed: [{ name: "card", status: "installed", version: "3.0.0" }],
+      skipped: [
+        {
+          error: "@starwind-ui/react 1.5.0 from your catalog is older than ^1.6.0",
+          name: "button",
+          status: "skipped",
+          version: "2.0.0",
+        },
+      ],
+    });
+    await expect(readFile(buttonDestination, "utf-8")).rejects.toThrow();
+    expect(mockFilterUninstalledDependencies).toHaveBeenCalledWith(["shared-package@^3.0.0"]);
+    expect(mockUpdateConfig).toHaveBeenCalledWith(
+      {
+        components: [{ framework: "react", name: "card", registry: "default", version: "3.0.0" }],
       },
       { appendComponents: true },
     );
@@ -1707,6 +1804,46 @@ describe.sequential("runtime component installs", () => {
     );
   });
 
+  it("keeps the files and recorded version of an update whose catalog package is too old", async () => {
+    const currentConfig: StarwindConfig = {
+      ...runtimeConfig,
+      components: [{ name: "button", version: "1.0.0", framework: "react" }],
+    };
+    const destination = join(tempDir, "src", "components", "starwind", "button", "index.tsx");
+    await mkdir(dirname(destination), { recursive: true });
+    await writeFile(destination, "export function Button() { return 'old'; }\n", "utf-8");
+    mockFilterUninstalledDependencies.mockResolvedValue([]);
+    blockCatalogItems(["button"]);
+
+    const result = await updateRuntimeComponents(["button"], {
+      config: currentConfig,
+      packageManager: "pnpm",
+      skipPrompts: true,
+    });
+
+    expect(result.updated).toEqual([]);
+    expect(result.skipped).toEqual([
+      {
+        delivery: "source",
+        error: "@starwind-ui/react 1.5.0 from your catalog is older than ^1.6.0",
+        name: "button",
+        newVersion: "2.0.0",
+        oldVersion: "1.0.0",
+        status: "skipped",
+      },
+    ]);
+    await expect(readFile(destination, "utf-8")).resolves.toBe(
+      "export function Button() { return 'old'; }\n",
+    );
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    expect(mockUpdateConfig).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        components: expect.arrayContaining([expect.objectContaining({ version: "2.0.0" })]),
+      }),
+      expect.anything(),
+    );
+  });
+
   it("delivers a styled behavior update without reading or rewriting customized files", async () => {
     await writeFile(
       "package.json",
@@ -2455,6 +2592,63 @@ describe.sequential("runtime component installs", () => {
     expect(mockInstallDependencies).not.toHaveBeenCalled();
     expect(mockUpdateConfig).not.toHaveBeenCalled();
     await expect(readFile(buttonPath, "utf-8")).resolves.toContain("return 'old'");
+    await expect(readFile(cardPath, "utf-8")).resolves.toContain("return 'old'");
+  });
+
+  it("checks catalog versions before it compares package ranges between updates", async () => {
+    mockLoadRegistry.mockResolvedValue({
+      ...registryFixture,
+      components: [
+        registryFixture.components[0],
+        {
+          name: "card",
+          version: "2.0.0",
+          sourceVersion: "2.0.0",
+          type: "component",
+          dependencies: [],
+          targets: {
+            react: {
+              files: [
+                {
+                  path: "src/components/starwind/card/index.tsx",
+                  content: "export function Card() { return null; }\n",
+                },
+              ],
+              componentDependencies: [],
+              packageRequirements: [{ name: "@starwind-ui/react", range: "^2.0.0" }],
+            },
+          },
+        },
+      ],
+    });
+    const currentConfig: StarwindConfig = {
+      ...runtimeConfig,
+      components: [
+        { name: "button", version: "1.0.0", framework: "react" },
+        { name: "card", version: "1.0.0", framework: "react" },
+      ],
+    };
+    const buttonPath = join(tempDir, "src", "components", "starwind", "button", "index.tsx");
+    const cardPath = join(tempDir, "src", "components", "starwind", "card", "index.tsx");
+    await mkdir(dirname(buttonPath), { recursive: true });
+    await mkdir(dirname(cardPath), { recursive: true });
+    await writeFile(buttonPath, "export function Button() { return 'old'; }\n", "utf-8");
+    await writeFile(cardPath, "export function Card() { return 'old'; }\n", "utf-8");
+    mockFilterUninstalledDependencies.mockResolvedValue([]);
+    // The catalog adapter meets button's range and fails card's range.
+    blockCatalogItems(["card"]);
+
+    const result = await updateRuntimeComponents(["button", "card"], {
+      config: currentConfig,
+      packageManager: "pnpm",
+      skipPrompts: true,
+    });
+
+    expect(result.failed).toEqual([]);
+    expect(result.updated.map((item) => item.name)).toEqual(["button"]);
+    expect(result.skipped).toEqual([expect.objectContaining({ name: "card", status: "skipped" })]);
+    expect(mockFilterUninstalledDependencies).toHaveBeenCalledWith([]);
+    await expect(readFile(buttonPath, "utf-8")).resolves.toContain("return null");
     await expect(readFile(cardPath, "utf-8")).resolves.toContain("return 'old'");
   });
 

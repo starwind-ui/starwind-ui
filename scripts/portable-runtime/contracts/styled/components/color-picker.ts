@@ -1,3 +1,4 @@
+import { colorPickerLabelOptionProps } from "../../primitive/color-picker.js";
 import { LOGICAL_CLASS_TAILWIND_MERGE_REQUIREMENT } from "../package-requirements.js";
 import type {
   AttributeContract,
@@ -81,6 +82,23 @@ const swatchesField = {
   optional: true,
   type: 'readonly (import("@starwind-ui/runtime/color-picker").ColorPickerValue | { value: import("@starwind-ui/runtime/color-picker").ColorPickerValue; label: string; disabled?: boolean })[]',
 } as const;
+
+/** Built-in English text in the default editor. Each prop replaces one whole string. */
+const builtInLabelDefaults = {
+  eyeDropperLabel: '"Pick a color from the screen"',
+  swatchesLabel: '"Suggested colors"',
+  clearLabel: '"Clear"',
+  formatLabel: '"Color format"',
+} as const;
+type BuiltInLabelName = keyof typeof builtInLabelDefaults;
+const builtInLabelNames = Object.keys(builtInLabelDefaults) as BuiltInLabelName[];
+
+const labelFields = (names: readonly string[]) =>
+  names.map((name) => ({ name, optional: true, type: "string" }));
+const labelDestructure = (names: readonly BuiltInLabelName[] = builtInLabelNames) =>
+  names.map((name) => ({ name, defaultValue: builtInLabelDefaults[name] }));
+const labelAttrs = (names: readonly string[]): AttributeContract[] =>
+  names.map((name) => ({ name, value: variable(name) }));
 
 function simplePart(
   exportName: string,
@@ -175,6 +193,7 @@ function defaultAnatomyNodes(inline: boolean): RenderNode[] {
       { name: "swatches", value: variable("swatches") },
       { name: "portalContainer", value: variable("portalContainer") },
       { name: "disablePortal", value: variable("disablePortal") },
+      ...labelAttrs(builtInLabelNames),
     ],
   };
 
@@ -209,7 +228,7 @@ function defaultAnatomyNodes(inline: boolean): RenderNode[] {
                   name: "aria-label",
                   value: {
                     type: "raw",
-                    code: 'label ? `Open ${label.toLowerCase()} picker` : "Open color picker"',
+                    code: 'openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")',
                   },
                 },
               ],
@@ -232,13 +251,7 @@ function defaultAnatomyNodes(inline: boolean): RenderNode[] {
             { name: "avoidCollisions", value: variable("avoidCollisions") },
             { name: "portalContainer", value: variable("portalContainer") },
             { name: "disablePortal", value: variable("disablePortal") },
-            {
-              name: "aria-label",
-              value: {
-                type: "raw",
-                code: 'label ? `${label} editor` : "Color editor"',
-              },
-            },
+            ...labelAttrs(builtInLabelNames),
           ],
         },
       ],
@@ -269,6 +282,7 @@ function colorPickerRootNode(floating: boolean, inline: boolean): RenderNode {
       { name: "form", value: variable("form") },
       { name: "required", value: variable("required") },
       { name: "locale", value: variable("locale") },
+      ...labelAttrs(colorPickerLabelOptionProps),
       { name: "dir", value: variable("dir") },
       {
         name: "onValueChange",
@@ -365,7 +379,7 @@ function defaultEditorNodes(): RenderNode[] {
               type: "component",
               component: "color-picker",
               exportName: "ColorPickerEyeDropper",
-              attrs: [{ name: "aria-label", value: literal("Pick a color from the screen") }],
+              attrs: [{ name: "aria-label", value: variable("eyeDropperLabel") }],
               children: [
                 {
                   type: "icon",
@@ -407,6 +421,7 @@ function defaultEditorNodes(): RenderNode[] {
             { name: "formats", value: variable("formats") },
             { name: "portalContainer", value: variable("portalContainer") },
             { name: "disablePortal", value: variable("disablePortal") },
+            { name: "formatLabel", value: variable("formatLabel") },
             { name: "class", value: literal("min-w-0 flex-1") },
           ],
         },
@@ -447,7 +462,7 @@ function defaultEditorNodes(): RenderNode[] {
               type: "component",
               component: "color-picker",
               exportName: "ColorPickerSwatchGroup",
-              attrs: [{ name: "aria-label", value: literal("Suggested colors") }],
+              attrs: [{ name: "aria-label", value: variable("swatchesLabel") }],
               children: [
                 {
                   type: "repeat",
@@ -481,8 +496,8 @@ function defaultEditorNodes(): RenderNode[] {
           type: "component",
           component: "color-picker",
           exportName: "ColorPickerClear",
-          attrs: [{ name: "aria-label", value: literal("Clear color") }],
-          children: [{ type: "text", value: "Clear" }],
+          attrs: [],
+          children: [{ type: "text", value: "{clearLabel}" }],
         },
       ],
     },
@@ -561,7 +576,7 @@ function colorPickerInputNodes(): RenderNode[] {
                         args: {},
                       },
                     },
-                    { name: "aria-label", value: literal("Color format") },
+                    { name: "aria-label", value: variable("formatLabel") },
                     dataSlot("color-picker-native-format-select"),
                   ],
                   formatOptionNodes("native-select"),
@@ -608,7 +623,7 @@ function colorPickerInputNodes(): RenderNode[] {
                       component: "select",
                       exportName: "SelectTrigger",
                       attrs: [
-                        { name: "aria-label", value: literal("Color format") },
+                        { name: "aria-label", value: variable("formatLabel") },
                         {
                           name: "class",
                           value: {
@@ -877,7 +892,9 @@ export const colorPickerStyledContract: StyledAdapterContract = {
             type: 'import("@starwind-ui/runtime/color-picker").ColorPickerDirection',
           },
           { name: "inline", optional: true, type: "boolean" },
+          ...labelFields(colorPickerLabelOptionProps),
           { name: "label", optional: true, type: "string" },
+          ...labelFields(["openLabel", ...builtInLabelNames]),
           { name: "showEyeDropper", optional: true, type: "boolean" },
           { name: "showValueText", optional: true, type: "boolean" },
           ...formatFields,
@@ -946,9 +963,12 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "form" },
           { name: "required", defaultValue: "false" },
           { name: "locale" },
+          ...colorPickerLabelOptionProps.map((name) => ({ name })),
           { name: "dir" },
           { name: "inline", defaultValue: "false" },
           { name: "label" },
+          { name: "openLabel" },
+          ...labelDestructure(),
           { name: "showEyeDropper", defaultValue: "true" },
           { name: "showValueText", defaultValue: "true" },
           { name: "formatControl", defaultValue: '"select"' },
@@ -1087,6 +1107,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "disablePortal", optional: true, type: "boolean" },
           ...formatFields,
           swatchesField,
+          ...labelFields(builtInLabelNames),
         ],
       },
       destructure: {
@@ -1098,6 +1119,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "formatControl", defaultValue: '"select"' },
           { name: "formats", defaultValue: JSON.stringify(formatOptions) },
           { name: "swatches", defaultValue: "[]" },
+          ...labelDestructure(),
         ],
       },
       variables: [
@@ -1139,6 +1161,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "formatContentSize", optional: true, type: '"sm" | "md" | "lg"' },
           { name: "portalContainer", optional: true, type: "string" },
           { name: "disablePortal", optional: true, type: "boolean" },
+          ...labelFields(["formatLabel"]),
         ],
       },
       destructure: {
@@ -1148,6 +1171,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "formatContentSize", defaultValue: '"md"' },
           { name: "portalContainer" },
           { name: "disablePortal", defaultValue: "false" },
+          ...labelDestructure(["formatLabel"]),
           { name: "class", alias: "className" },
         ],
         rest: "rest",
@@ -1243,6 +1267,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "showEyeDropper", optional: true, type: "boolean" },
           ...formatFields,
           swatchesField,
+          ...labelFields(builtInLabelNames),
         ],
       },
       destructure: {
@@ -1258,6 +1283,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
           { name: "exitMotion", defaultValue: '"fade"' },
           { name: "portalContainer" },
           { name: "disablePortal", defaultValue: "false" },
+          ...labelDestructure(),
         ],
         rest: "rest",
       },
@@ -1300,6 +1326,7 @@ export const colorPickerStyledContract: StyledAdapterContract = {
                   { name: "formatControl", value: variable("formatControl") },
                   { name: "formats", value: variable("formats") },
                   { name: "swatches", value: variable("swatches") },
+                  ...labelAttrs(builtInLabelNames),
                 ],
               },
             ]),

@@ -6,13 +6,14 @@
   import { DrawerBackdrop } from "@starwind-ui/svelte/drawer";
   import { Button } from "../button/index.js";
 
-  export type SheetContentProps = ComponentProps<typeof DrawerPopup> & { backdrop?: Snippet; icon?: Snippet; };
+  export type SheetContentProps = ComponentProps<typeof DrawerPopup> & { closeLabel?: string; backdrop?: Snippet; icon?: Snippet; };
 </script>
 
 <script lang="ts">
   let {
     "class": className,
     side = "right",
+    closeLabel = "Close sheet",
     children,
     backdrop,
     icon,
@@ -38,6 +39,7 @@
     variant={"ghost"}
     size={"icon-sm"}
     class={sheetCloseButton({  })}
+    aria-label={closeLabel}
     data-slot={"sheet-close"}
     data-sw-drawer-close
   >
@@ -64,11 +66,6 @@
         d={"M6 6l12 12"}
       />
     </svg>{/if}
-    <span
-      class={"sr-only"}
-    >
-      Close sheet
-    </span>
   </Button>
   <div
     class={"pointer-events-none fixed inset-0"}
