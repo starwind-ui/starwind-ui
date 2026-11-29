@@ -1,7 +1,0 @@
-{
-  "impact": "source",
-  "primitives": {
-    "progress": "patch",
-    "tabs": "patch"
-  }
-}

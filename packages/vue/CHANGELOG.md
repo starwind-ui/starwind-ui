@@ -1,5 +1,38 @@
 # @starwind-ui/vue
 
+## 1.7.0
+
+### Minor Changes
+
+- You can now translate the text that a Color Picker announces to screen readers. The Color Picker Primitive Root (`ColorPickerRoot`) has ten new text props. Each one is optional and uses the English text when you do not set it.
+  - `emptyLabel` sets the text for an empty color in the server-rendered markup. The default is "Empty". After the picker starts, the sliders announce the last color.
+  - `areaRoleDescriptionLabel` sets the role description of the color area. The default is "2D Slider".
+  - `hueLabel`, `saturationLabel`, `brightnessLabel`, `lightnessLabel`, `redLabel`, `greenLabel`, `blueLabel`, and `alphaLabel` set the channel names. The defaults are "Hue", "Saturation", and so on.
+
+  The channel names go into the slider names, the value text such as "Farbton 180°", and the color description. Set `locale` to format the numbers for the same language.
+
+  ```astro
+  <ColorPickerRoot locale="de-DE" hueLabel="Farbton" alphaLabel="Deckkraft" />
+  ```
+
+  The props work the same in Astro, React, Vue, and Svelte. The props apply to the server-rendered markup and to the picker after it starts. When you change a prop in React, Vue, or Svelte, the picker updates the text. An `aria-label` that you pass to a slider input stays in place. In Astro, pass it through `input({ ariaLabel })`.
+
+### Patch Changes
+
+- Vue and Svelte Carousel now use your `aria-roledescription` on the carousel and on each slide. Before, the built-in values "carousel" and "slide" always replaced it, so you could not translate them. Astro and React already worked this way.
+- Select, Combobox, Menu, and Context Menu popups now stay on screen when their trigger is near the side of the screen, for example on a phone. The Styled Dropdown uses Menu, so it gets the same fix.
+
+  On some Android phones, a Select with a long list opened partly off screen. The list did not switch to the other alignment, even when that alignment had room. Now it switches.
+
+  When a popup does not fit with either alignment, it now moves along its trigger until it fits on screen. It stays next to the trigger and keeps its side. Before, part of the popup went off screen. Submenus work the same way.
+
+- Astro Tabs now put `role="tablist"`, `role="tab"` and `role="tabpanel"` in the server HTML. The Tabs Indicator gets `role="presentation"`. Before this update, Astro Tabs got these roles only when the Tabs script started in the browser.
+
+  Progress now puts `aria-valuemin`, `aria-valuemax` and `aria-valuenow` in the server HTML in Astro, React, Vue and Svelte. A screen reader can read the progress value before the page script runs. When `value` is `null` (an indeterminate Progress), the HTML has no `aria-valuenow`. The server values are the same values that Progress sets when its script starts. If `min` is larger than `max`, Progress swaps them, and it keeps the value between the two limits.
+
+- Updated dependencies
+  - @starwind-ui/runtime@1.7.0
+
 ## 1.6.0
 
 ### Minor Changes

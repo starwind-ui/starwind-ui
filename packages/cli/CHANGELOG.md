@@ -1,5 +1,109 @@
 # starwind
 
+## 3.7.1
+
+### Patch Changes
+
+- Vue and Svelte Carousel now use your `aria-roledescription` on the carousel and on each slide. Before, the built-in values "carousel" and "slide" always replaced it, so you could not translate them. Astro and React already worked this way.
+- The CLI now keeps every `catalog:` entry in your `package.json`. Before, `starwind init`, `add`, `update`, `primitives add`, `primitives update`, `migrate` and Pro installs could install a version such as `@starwind-ui/react@^1.6.0`. Your package manager then wrote that version over the `catalog:` entry, and your app left the shared catalog. Named catalogs such as `catalog:react` had the same problem. Init also keeps catalog entries for Astro, Tailwind and the Astro framework integrations.
+
+  For a catalog entry, the CLI reads the installed version instead, including a copy that a workspace keeps in a parent `node_modules` folder. Projects without catalogs work as before.
+  - When the version matches what the CLI needs, the CLI does nothing.
+  - When the version is too old or outside the supported range, the CLI skips the package install. For a Starwind package such as `@starwind-ui/react`, it also skips each component and Pro component whose requirement the version fails. An install also skips the components that depend on them. Their recorded versions stay the same. Other components still install or update. After the summary, the CLI lists the skipped components. `starwind migrate` stops before it changes anything.
+  - When the CLI cannot find an installed copy, for example with Yarn Plug'n'Play, it still adds or updates the components and asks you to check the catalog version.
+
+  If you see a catalog notice, set the version that it names in your catalog, run your package manager's install command, and then run the Starwind command again.
+
+- You can now translate the built-in screen-reader labels in Dialog, Sheet, and Sidebar. The new props work the same in Astro, React, Vue, and Svelte.
+  - `DialogContent` and `SheetContent` take a `closeLabel` prop. It sets the name that screen readers announce for the close button. The defaults stay "Close dialog" and "Close sheet".
+  - `Sidebar` takes `closeLabel`, `mobileLabel`, and `mobileDescriptionLabel` for its mobile sheet. They set the close button name, the hidden title, and the hidden description. The defaults stay "Close sheet", "Sidebar", and "Mobile navigation sidebar".
+
+  ```astro
+  <DialogContent closeLabel="Dialog schließen">...</DialogContent>
+  ```
+
+  The Sheet close button, including the one in the Sidebar mobile sheet, now gets its name from `aria-label`. Before, a custom icon with its own name added that name to the button name.
+
+  The Dialog close button, the Sheet close button, and `SidebarTrigger` no longer render hidden text inside the button. If a test finds one of these buttons by its text, find it by role and name instead.
+
+  Run `starwind update dialog sheet sidebar` to get the new props.
+
+  Thanks to Luis Alaguna for starting this work in #296.
+
+- You can now translate the text that a Color Picker announces to screen readers. The Color Picker Primitive Root (`ColorPickerRoot`) has ten new text props. Each one is optional and uses the English text when you do not set it.
+  - `emptyLabel` sets the text for an empty color in the server-rendered markup. The default is "Empty". After the picker starts, the sliders announce the last color.
+  - `areaRoleDescriptionLabel` sets the role description of the color area. The default is "2D Slider".
+  - `hueLabel`, `saturationLabel`, `brightnessLabel`, `lightnessLabel`, `redLabel`, `greenLabel`, `blueLabel`, and `alphaLabel` set the channel names. The defaults are "Hue", "Saturation", and so on.
+
+  The channel names go into the slider names, the value text such as "Farbton 180°", and the color description. Set `locale` to format the numbers for the same language.
+
+  ```astro
+  <ColorPickerRoot locale="de-DE" hueLabel="Farbton" alphaLabel="Deckkraft" />
+  ```
+
+  The props work the same in Astro, React, Vue, and Svelte. The props apply to the server-rendered markup and to the picker after it starts. When you change a prop in React, Vue, or Svelte, the picker updates the text. An `aria-label` that you pass to a slider input stays in place. In Astro, pass it through `input({ ariaLabel })`.
+
+- You can now translate the built-in English text in the Styled Color Picker. Each new prop is optional and replaces one whole string. When you do not set it, the picker shows the same English text as before.
+  - `openLabel` names the trigger. The default is "Open color picker". When you set `label`, the default uses it, so `label="Brand"` gives "Open brand picker". `openLabel` also names the open color editor, because the editor takes its name from the trigger.
+  - `eyeDropperLabel` names the eyedropper button. The default is "Pick a color from the screen".
+  - `swatchesLabel` names the group of suggested colors. The default is "Suggested colors".
+  - `clearLabel` sets the text of the Clear button. The default is "Clear".
+  - `formatLabel` names the format control. The default is "Color format".
+
+  ColorPicker takes all five props. ColorPickerContent takes `eyeDropperLabel`, `swatchesLabel`, `clearLabel`, and `formatLabel`. ColorPickerInput takes `formatLabel`.
+
+  ColorPicker also passes the Color Picker Primitive text props to the picker: `emptyLabel`, `areaRoleDescriptionLabel`, `hueLabel`, `saturationLabel`, `brightnessLabel`, `lightnessLabel`, `redLabel`, `greenLabel`, `blueLabel`, and `alphaLabel`.
+
+  ```astro
+  <ColorPicker
+    locale="de-DE"
+    label="Markenfarbe"
+    openLabel="Farbwähler öffnen"
+    clearLabel="Löschen"
+    hueLabel="Farbton"
+    alphaLabel="Deckkraft"
+  />
+  ```
+
+  The props work the same in Astro, React, Vue, and Svelte.
+
+  The accessible name of the Clear button in the default editor changes from "Clear color" to "Clear". The button now has no separate `aria-label`, so screen readers announce the text that people see.
+
+  If a test finds this button by the name "Clear color", find it by role and the name "Clear" instead.
+
+  The popup editor that ColorPicker renders no longer has an `aria-label` such as "Brand editor". Screen readers did not announce it, because the editor takes its name from the trigger. If a test finds the editor by that attribute, find it by the `dialog` role and the trigger name instead.
+
+  Run `starwind update color-picker` to get these changes.
+
+- Fixed titles that use `font-heading` (Card, Dialog, Sheet, Alert, and Alert Dialog) getting no heading font. New Starwind stylesheets now define `--font-heading: var(--font-sans);`, so you can set a separate heading font by changing that token. Thanks to Luis Alaguna for the fix in PR #295.
+
+  Existing projects: add `--font-heading: var(--font-sans);` inside the `@theme inline` block of your Starwind CSS file.
+
+- You can now translate more built-in screen-reader labels. The changes work the same in Astro, React, Vue, and Svelte.
+  - **Spinner** accepts `aria-label`. Before, the Spinner type did not allow it, and Svelte removed it. The default stays "Loading".
+  - **ComboboxClear** uses your `aria-label`. Before, "Clear selection" always replaced it.
+  - **ComboboxInput** takes a new `clearLabel` prop. It names the clear button that `showClear` adds. The default stays "Clear selection".
+  - **Toaster** takes a new `closeLabel` prop. It names the close button in the default toasts. The default stays "Close notification".
+  - **CarouselPrevious** and **CarouselNext** no longer render hidden "Previous slide" and "Next slide" text. The name still comes from `aria-label`.
+
+  ```astro
+  <Toaster closeLabel="Benachrichtigung schließen" />
+  ```
+
+  If a test finds CarouselPrevious or CarouselNext by its text, find it by role and name instead.
+
+  Run `starwind update spinner combobox toast carousel` to get these changes.
+
+- Select, Combobox, Menu, and Context Menu popups now stay on screen when their trigger is near the side of the screen, for example on a phone. The Styled Dropdown uses Menu, so it gets the same fix.
+
+  On some Android phones, a Select with a long list opened partly off screen. The list did not switch to the other alignment, even when that alignment had room. Now it switches.
+
+  When a popup does not fit with either alignment, it now moves along its trigger until it fits on screen. It stays next to the trigger and keeps its side. Before, part of the popup went off screen. Submenus work the same way.
+
+- Astro Tabs now put `role="tablist"`, `role="tab"` and `role="tabpanel"` in the server HTML. The Tabs Indicator gets `role="presentation"`. Before this update, Astro Tabs got these roles only when the Tabs script started in the browser.
+
+  Progress now puts `aria-valuemin`, `aria-valuemax` and `aria-valuenow` in the server HTML in Astro, React, Vue and Svelte. A screen reader can read the progress value before the page script runs. When `value` is `null` (an indeterminate Progress), the HTML has no `aria-valuenow`. The server values are the same values that Progress sets when its script starts. If `min` is larger than `max`, Progress swaps them, and it keeps the value between the two limits.
+
 ## 3.7.0
 
 ### Minor Changes

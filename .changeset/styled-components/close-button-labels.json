@@ -1,8 +1,0 @@
-{
-  "components": {
-    "dialog": "minor",
-    "sheet": "minor",
-    "sidebar": "minor"
-  },
-  "impact": "source"
-}

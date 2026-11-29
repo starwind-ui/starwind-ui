@@ -29,7 +29,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -40,8 +40,8 @@
     {
       "component": "carousel",
       "framework": "astro",
-      "sourceVersion": "1.1.0",
-      "version": "1.1.0",
+      "sourceVersion": "1.1.1",
+      "version": "1.1.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/carousel/CarouselContainer.astro",
@@ -95,7 +95,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -131,7 +131,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -203,7 +203,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -245,7 +245,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -287,7 +287,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -323,7 +323,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -365,7 +365,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -407,7 +407,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -449,7 +449,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -515,7 +515,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -563,7 +563,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -599,7 +599,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -635,7 +635,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -671,7 +671,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -682,8 +682,8 @@
     {
       "component": "tabs",
       "framework": "astro",
-      "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "sourceVersion": "1.3.1",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/controller-lifecycle.ts",
@@ -731,7 +731,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -791,7 +791,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -839,7 +839,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -850,8 +850,8 @@
     {
       "component": "progress",
       "framework": "astro",
-      "sourceVersion": "1.0.4",
-      "version": "1.0.4",
+      "sourceVersion": "1.0.5",
+      "version": "1.0.5",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/controller-lifecycle.ts",
@@ -899,7 +899,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -965,7 +965,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1019,7 +1019,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1085,7 +1085,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1181,7 +1181,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1259,7 +1259,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1331,7 +1331,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1415,7 +1415,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1499,7 +1499,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1559,7 +1559,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1571,7 +1571,7 @@
       "component": "menu",
       "framework": "astro",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/controller-lifecycle.ts",
@@ -1697,7 +1697,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1799,7 +1799,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1811,7 +1811,7 @@
       "component": "context-menu",
       "framework": "astro",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/context-menu/ContextMenuRoot.astro",
@@ -1955,7 +1955,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -1967,7 +1967,7 @@
       "component": "select",
       "framework": "astro",
       "sourceVersion": "1.4.0",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/controller-lifecycle.ts",
@@ -2087,7 +2087,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -2147,7 +2147,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -2159,7 +2159,7 @@
       "component": "combobox",
       "framework": "astro",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/combobox/ComboboxClear.astro",
@@ -2291,7 +2291,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -2302,8 +2302,8 @@
     {
       "component": "color-picker",
       "framework": "astro",
-      "sourceVersion": "1.2.0",
-      "version": "1.2.0",
+      "sourceVersion": "1.3.0",
+      "version": "1.3.0",
       "files": [
         {
           "path": "src/components/starwind-primitives/color-picker/ColorPickerArea.astro",
@@ -2465,7 +2465,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -2549,7 +2549,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "astro",
@@ -2771,7 +2771,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "@tanstack/charts",
@@ -2817,7 +2817,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -2832,8 +2832,8 @@
     {
       "component": "carousel",
       "framework": "react",
-      "sourceVersion": "1.1.0",
-      "version": "1.1.0",
+      "sourceVersion": "1.1.1",
+      "version": "1.1.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/carousel/CarouselContainer.tsx",
@@ -2893,7 +2893,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -2945,7 +2945,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3039,7 +3039,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3091,7 +3091,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3143,7 +3143,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3195,7 +3195,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3247,7 +3247,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3305,7 +3305,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3363,7 +3363,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3439,7 +3439,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3497,7 +3497,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3549,7 +3549,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3601,7 +3601,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3653,7 +3653,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3668,8 +3668,8 @@
     {
       "component": "tabs",
       "framework": "react",
-      "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "sourceVersion": "1.3.1",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/compose-refs.ts",
@@ -3729,7 +3729,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3799,7 +3799,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3857,7 +3857,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -3872,8 +3872,8 @@
     {
       "component": "progress",
       "framework": "react",
-      "sourceVersion": "1.0.4",
-      "version": "1.0.4",
+      "sourceVersion": "1.0.5",
+      "version": "1.0.5",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/compose-refs.ts",
@@ -3927,7 +3927,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4003,7 +4003,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4067,7 +4067,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4149,7 +4149,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4261,7 +4261,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4355,7 +4355,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4443,7 +4443,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4549,7 +4549,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4655,7 +4655,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4731,7 +4731,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -4747,7 +4747,7 @@
       "component": "menu",
       "framework": "react",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/compose-refs.ts",
@@ -4891,7 +4891,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5009,7 +5009,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5025,7 +5025,7 @@
       "component": "context-menu",
       "framework": "react",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/context-menu/ContextMenuRoot.tsx",
@@ -5169,7 +5169,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5185,7 +5185,7 @@
       "component": "select",
       "framework": "react",
       "sourceVersion": "1.4.0",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/internal/compose-refs.ts",
@@ -5329,7 +5329,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5405,7 +5405,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5421,7 +5421,7 @@
       "component": "combobox",
       "framework": "react",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/combobox/ComboboxClear.tsx",
@@ -5577,7 +5577,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5592,8 +5592,8 @@
     {
       "component": "color-picker",
       "framework": "react",
-      "sourceVersion": "1.2.0",
-      "version": "1.2.0",
+      "sourceVersion": "1.3.0",
+      "version": "1.3.0",
       "files": [
         {
           "path": "src/components/starwind-primitives/color-picker/ColorPickerArea.tsx",
@@ -5755,7 +5755,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -5849,7 +5849,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "react",
@@ -6075,7 +6075,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "@tanstack/charts",
@@ -6113,7 +6113,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6124,8 +6124,8 @@
     {
       "component": "carousel",
       "framework": "vue",
-      "sourceVersion": "1.1.0",
-      "version": "1.1.0",
+      "sourceVersion": "1.1.1",
+      "version": "1.1.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/carousel/CarouselContainer.vue",
@@ -6179,7 +6179,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6215,7 +6215,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6293,7 +6293,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6329,7 +6329,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6365,7 +6365,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6401,7 +6401,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6437,7 +6437,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6479,7 +6479,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6521,7 +6521,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6581,7 +6581,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6635,7 +6635,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6671,7 +6671,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6707,7 +6707,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6743,7 +6743,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6754,8 +6754,8 @@
     {
       "component": "tabs",
       "framework": "vue",
-      "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "sourceVersion": "1.3.1",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/tabs/TabsContext.ts",
@@ -6803,7 +6803,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6863,7 +6863,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6905,7 +6905,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -6916,8 +6916,8 @@
     {
       "component": "progress",
       "framework": "vue",
-      "sourceVersion": "1.0.4",
-      "version": "1.0.4",
+      "sourceVersion": "1.0.5",
+      "version": "1.0.5",
       "files": [
         {
           "path": "src/components/starwind-primitives/progress/ProgressIndicator.vue",
@@ -6959,7 +6959,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7019,7 +7019,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7067,7 +7067,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7145,7 +7145,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7253,7 +7253,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7343,7 +7343,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7421,7 +7421,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7517,7 +7517,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7613,7 +7613,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7673,7 +7673,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7685,7 +7685,7 @@
       "component": "menu",
       "framework": "vue",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/as-child-target.ts",
@@ -7829,7 +7829,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7943,7 +7943,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -7955,7 +7955,7 @@
       "component": "context-menu",
       "framework": "vue",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/portal.ts",
@@ -8087,7 +8087,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8099,7 +8099,7 @@
       "component": "select",
       "framework": "vue",
       "sourceVersion": "1.4.0",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/as-child-target.ts",
@@ -8231,7 +8231,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8303,7 +8303,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8315,7 +8315,7 @@
       "component": "combobox",
       "framework": "vue",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/as-child-target.ts",
@@ -8459,7 +8459,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8470,8 +8470,8 @@
     {
       "component": "color-picker",
       "framework": "vue",
-      "sourceVersion": "1.2.0",
-      "version": "1.2.0",
+      "sourceVersion": "1.3.0",
+      "version": "1.3.0",
       "files": [
         {
           "path": "src/components/starwind-primitives/color-picker/ColorPickerArea.vue",
@@ -8627,7 +8627,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8705,7 +8705,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "vue",
@@ -8921,7 +8921,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "@tanstack/charts",
@@ -8961,7 +8961,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -8972,8 +8972,8 @@
     {
       "component": "carousel",
       "framework": "svelte",
-      "sourceVersion": "1.1.0",
-      "version": "1.1.0",
+      "sourceVersion": "1.1.1",
+      "version": "1.1.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/ref-attachment.ts",
@@ -9027,7 +9027,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9057,7 +9057,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9147,7 +9147,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9189,7 +9189,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9237,7 +9237,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9279,7 +9279,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9321,7 +9321,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9369,7 +9369,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9411,7 +9411,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9477,7 +9477,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9531,7 +9531,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9567,7 +9567,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9603,7 +9603,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9639,7 +9639,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9650,8 +9650,8 @@
     {
       "component": "tabs",
       "framework": "svelte",
-      "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "sourceVersion": "1.3.1",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/ref-attachment.ts",
@@ -9705,7 +9705,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9771,7 +9771,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9819,7 +9819,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9830,8 +9830,8 @@
     {
       "component": "progress",
       "framework": "svelte",
-      "sourceVersion": "1.0.4",
-      "version": "1.0.4",
+      "sourceVersion": "1.0.5",
+      "version": "1.0.5",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/ref-attachment.ts",
@@ -9879,7 +9879,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9945,7 +9945,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -9999,7 +9999,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10083,7 +10083,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10197,7 +10197,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10287,7 +10287,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10365,7 +10365,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10473,7 +10473,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10581,7 +10581,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10647,7 +10647,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10659,7 +10659,7 @@
       "component": "menu",
       "framework": "svelte",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/portal-document-observer.ts",
@@ -10803,7 +10803,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10923,7 +10923,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -10935,7 +10935,7 @@
       "component": "context-menu",
       "framework": "svelte",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/portal-document-observer.ts",
@@ -11079,7 +11079,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11091,7 +11091,7 @@
       "component": "select",
       "framework": "svelte",
       "sourceVersion": "1.4.0",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/portal-document-observer.ts",
@@ -11229,7 +11229,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11301,7 +11301,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11313,7 +11313,7 @@
       "component": "combobox",
       "framework": "svelte",
       "sourceVersion": "1.3.0",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/portal-document-observer.ts",
@@ -11463,7 +11463,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11474,8 +11474,8 @@
     {
       "component": "color-picker",
       "framework": "svelte",
-      "sourceVersion": "1.2.0",
-      "version": "1.2.0",
+      "sourceVersion": "1.3.0",
+      "version": "1.3.0",
       "files": [
         {
           "path": "src/components/starwind-primitives/_internal/ref-attachment.ts",
@@ -11637,7 +11637,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11721,7 +11721,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "svelte",
@@ -11949,7 +11949,7 @@
       "packageRequirements": [
         {
           "name": "@starwind-ui/runtime",
-          "range": "^1.6.0"
+          "range": "^1.7.0"
         },
         {
           "name": "@tanstack/charts",
