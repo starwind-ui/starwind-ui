@@ -43929,7 +43929,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "carousel",
       displayName: "Carousel",
       category: "viewport-measurement",
-      registryVersion: "1.1.0",
+      registryVersion: "1.1.1",
       packages: [
         {
           framework: "astro",
@@ -52481,7 +52481,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "color-picker",
       displayName: "Color Picker",
       category: "form-value-control",
-      registryVersion: "1.2.0",
+      registryVersion: "1.3.0",
       packages: [
         {
           framework: "astro",
@@ -56450,7 +56450,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "combobox",
       displayName: "Combobox",
       category: "floating-value-control",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -59912,7 +59912,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "context-menu",
       displayName: "Context Menu",
       category: "composite-menu-overlay",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -73218,7 +73218,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "menu",
       displayName: "Menu",
       category: "composite-menu-overlay",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -83874,7 +83874,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "progress",
       displayName: "Progress",
       category: "static-semantic",
-      registryVersion: "1.0.4",
+      registryVersion: "1.0.5",
       packages: [
         {
           framework: "astro",
@@ -87886,7 +87886,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "select",
       displayName: "Select",
       category: "floating-value-control",
-      registryVersion: "1.4.0",
+      registryVersion: "1.4.1",
       packages: [
         {
           framework: "astro",
@@ -95432,7 +95432,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "tabs",
       displayName: "Tabs",
       category: "controlled-value-group",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
