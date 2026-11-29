@@ -178,6 +178,11 @@ export function defineAstroStyledOutputTests(getTempRoot: GetTempRoot): void {
     expect(carouselNext).toContain(
       "class={carouselControl({ variant, size, class: controlClassName })}",
     );
+    // Icon-only controls take their name from one aria-label that a consumer can replace.
+    expect(carouselPrevious.indexOf('aria-label="Previous slide"')).toBeLessThan(
+      carouselPrevious.indexOf("{...rest}"),
+    );
+    expect(carouselPrevious).not.toContain("sr-only");
     expect(carouselPrevious).toContain(
       "const controlClassName = carouselPrevious({ class: className });",
     );
@@ -193,6 +198,8 @@ export function defineAstroStyledOutputTests(getTempRoot: GetTempRoot): void {
       'import { initThemeController } from "@starwind-ui/astro/theme";',
     );
     expect(toaster).toContain('import ToastPrimitive from "@starwind-ui/astro/toast";');
+    expect(toaster).toContain('closeLabel = "Close notification"');
+    expect(toaster.match(/aria-label=\{closeLabel\}/g)).toHaveLength(6);
 
     const outputTree = await readGeneratedTree(outputRoot);
     const directRuntimeRefs = Object.entries(outputTree)

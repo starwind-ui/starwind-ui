@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  colorPickerLabelOptionProps,
   colorPickerRuntimeAdapterContract,
   colorPickerRuntimeFacade,
 } from "../contracts/primitive/color-picker.js";
@@ -101,6 +102,43 @@ describe("Color Picker specialized adapter model", () => {
     expect(facts.cssVariables).toHaveLength(15);
     expect(JSON.stringify(facts)).not.toMatch(
       /<\w|\.astro\b|\.tsx\b|\bJSX\b|useEffect\(|onMount\(|addEventListener\(|parseColor\(|rgbTo|hslTo|hsbTo|pointermove/i,
+    );
+  });
+
+  it("carries every label option as a live string option with a Root attribute", () => {
+    const facts = buildColorPickerSpecializedAdapterSpec(
+      colorPickerRuntimeAdapterContract,
+    ).colorPicker;
+    const setOptions = facts.setters.find((setter) => setter.method === "setOptions");
+    const root = colorPickerRuntimeAdapterContract.parts.find((part) => part.name === "root");
+
+    expect(colorPickerLabelOptionProps).toEqual([
+      "emptyLabel",
+      "areaRoleDescriptionLabel",
+      "hueLabel",
+      "saturationLabel",
+      "brightnessLabel",
+      "lightnessLabel",
+      "redLabel",
+      "greenLabel",
+      "blueLabel",
+      "alphaLabel",
+    ]);
+    for (const name of colorPickerLabelOptionProps) {
+      expect(facts.props[name]).toMatchObject({ name, kind: "option", type: "string" });
+      expect(facts.optionLifecycles[name]).toBe("setter-backed");
+      expect(setOptions?.props).toContain(name);
+      expect(colorPickerRuntimeAdapterContract.initialStateProjection.rootStateProps).toContain(
+        name,
+      );
+    }
+    expect(root?.initialAttributes).toEqual(
+      expect.arrayContaining([
+        { name: "data-empty-label", source: "prop" },
+        { name: "data-area-role-description-label", source: "prop" },
+        { name: "data-hue-label", source: "prop" },
+        { name: "data-alpha-label", source: "prop" },
+      ]),
     );
   });
 

@@ -17,6 +17,11 @@ export interface CommandRecipe {
   commands: { observe: string[]; method: string; args: Expr[] }[];
   /** SSR seeds for attributes that Runtime owns after connection. */
   initialInputs?: string[];
+  /**
+   * Module-level helper source, printed verbatim. Attribute expressions call these helpers by
+   * name, because expression printing replaces every identifier that matches a prop name.
+   */
+  helpers?: string;
   attributes: { name: string; expression: string }[];
 }
 const input = (name: string): Expr => ({ input: name });
@@ -67,6 +72,22 @@ export const fieldset: CommandRecipe = {
     { name: "data-disabled", expression: 'disabled ? "" : undefined' },
   ],
 };
+// Matches the Progress Runtime option path: non-finite bounds fall back to 0 and 100, the bounds
+// swap when min is greater than max, and a finite value clamps between them. A null or
+// non-finite value has no aria-valuenow. Runtime owns aria-valuetext after it starts.
+const progressAriaHelpers = `function getProgressAriaBound(bound: number, fallback: number): number {
+  return Number.isFinite(bound) ? bound : fallback;
+}
+function getProgressAriaValueMin(min: number, max: number): number {
+  return Math.min(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueMax(min: number, max: number): number {
+  return Math.max(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueNow(value: ProgressValue | undefined, min: number, max: number): number | undefined {
+  if (value == null || !Number.isFinite(value)) return undefined;
+  return Math.min(Math.max(value, getProgressAriaValueMin(min, max)), getProgressAriaValueMax(min, max));
+}`;
 export const progress: CommandRecipe = {
   component: "Progress",
   tag: "div",
@@ -112,7 +133,11 @@ export const progress: CommandRecipe = {
     { name: "data-max", expression: "max" },
     { name: "data-indeterminate", expression: 'value == null ? "" : undefined' },
     { name: "role", expression: '"progressbar"' },
+    { name: "aria-valuemin", expression: "getProgressAriaValueMin(min, max)" },
+    { name: "aria-valuemax", expression: "getProgressAriaValueMax(min, max)" },
+    { name: "aria-valuenow", expression: "getProgressAriaValueNow(value, min, max)" },
     { name: "aria-valuetext", expression: "ariaValueText" },
   ],
+  helpers: progressAriaHelpers,
 };
 export const recipes = { button, fieldset, progress };

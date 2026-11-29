@@ -10,6 +10,7 @@ import { comboboxInput, comboboxInputGroup } from "./variants";
 type Props = Omit<HTMLAttributes<"input">, "size"> &
   VariantProps<typeof comboboxInputGroup> & {
     showClear?: boolean;
+    clearLabel?: string;
     showTrigger?: boolean;
   };
 
@@ -18,6 +19,7 @@ const {
   disabled = false,
   size = "md",
   showClear = false,
+  clearLabel = "Clear selection",
   showTrigger = true,
   ...rest
 } = Astro.props;
@@ -57,7 +59,7 @@ const {
         <ComboboxPrimitive.Clear
           asChild={true}
           disabled={disabled}
-          aria-label="Clear selection"
+          aria-label={clearLabel}
           data-slot="combobox-clear"
         >
           <InputGroupButton

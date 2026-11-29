@@ -240,6 +240,14 @@ describe.sequential("primitive component vendoring", () => {
     previousCwd = process.cwd();
     process.chdir(tempDir);
     mockFilterUninstalledDependencies.mockImplementation(async (packages) => packages);
+    vi.mocked(dependencyResolver.planDependencyInstalls).mockResolvedValue({
+      catalogNotices: [],
+      catalogPackages: [],
+      dependenciesToInstall: [],
+    });
+    vi.mocked(dependencyResolver.partitionCatalogBlockedItems).mockImplementation(
+      async (items) => ({ blocked: [], catalogPackages: new Set(), retained: [...items] }),
+    );
     mockInstallDependencies.mockResolvedValue(undefined);
     mockUpdateConfig.mockResolvedValue(undefined);
     mockConfirm.mockResolvedValue(true);
@@ -604,6 +612,86 @@ describe.sequential("primitive component vendoring", () => {
     await expect(readFile(targetPath, "utf-8")).resolves.toBe("old local edit\n");
     expect(mockInstallDependencies).not.toHaveBeenCalled();
     expect(mockUpdateConfig).not.toHaveBeenCalled();
+  });
+
+  it("skips a primitive install and update when its catalog Runtime is too old", async () => {
+    const reason = "@starwind-ui/runtime 1.5.0 from your catalog is older than ^1.6.0";
+    const blockAll = () =>
+      vi
+        .mocked(dependencyResolver.partitionCatalogBlockedItems)
+        .mockImplementationOnce(async (items) => ({
+          blocked: items.map((item) => ({
+            item,
+            notice: {
+              catalog: null,
+              installedVersion: "1.5.0",
+              name: "@starwind-ui/runtime",
+              range: "^1.6.0",
+              state: "outdated" as const,
+            },
+            reason,
+          })),
+          catalogPackages: new Set(["@starwind-ui/runtime"]),
+          retained: [],
+        }));
+    const targetPath = join(
+      tempDir,
+      "src",
+      "components",
+      "starwind-primitives",
+      "button",
+      "ButtonRoot.astro",
+    );
+
+    blockAll();
+    const installResult = await installPrimitiveComponents(["button"], {
+      artifacts: { primitives: [primitiveArtifact()] },
+      config: primitiveConfig,
+      packageManager: "pnpm",
+      skipPrompts: true,
+    });
+
+    expect(installResult).toEqual({
+      failed: [],
+      installed: [],
+      skipped: [{ error: reason, name: "button", status: "skipped", version: "0.1.0" }],
+    });
+    await expect(readFile(targetPath, "utf-8")).rejects.toThrow();
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    expect(mockUpdateConfig).not.toHaveBeenCalled();
+
+    await mkdir(dirname(targetPath), { recursive: true });
+    await writeFile(targetPath, "old primitive\n", "utf-8");
+    blockAll();
+    const updateResult = await updatePrimitiveComponents(["button"], {
+      artifacts: { primitives: [primitiveArtifact("0.2.0")] },
+      config: {
+        ...primitiveConfig,
+        primitives: [{ name: "button", version: "0.1.0", framework: "astro", source: "bundled" }],
+      },
+      packageManager: "pnpm",
+      skipPrompts: true,
+    });
+
+    expect(updateResult.updated).toEqual([]);
+    expect(updateResult.skipped).toEqual([
+      {
+        delivery: "source",
+        error: reason,
+        name: "button",
+        newVersion: "0.2.0",
+        oldVersion: "0.1.0",
+        status: "skipped",
+      },
+    ]);
+    await expect(readFile(targetPath, "utf-8")).resolves.toBe("old primitive\n");
+    expect(mockInstallDependencies).not.toHaveBeenCalled();
+    expect(mockUpdateConfig).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        primitives: expect.arrayContaining([expect.objectContaining({ version: "0.2.0" })]),
+      }),
+      expect.anything(),
+    );
   });
 
   it("warns and skips primitive updates when required Runtime package updates are declined", async () => {

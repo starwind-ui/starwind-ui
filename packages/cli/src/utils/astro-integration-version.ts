@@ -1,5 +1,6 @@
 import semver from "semver";
 
+import { getInstalledVersion, isCatalogDependencySpec } from "./dependency-resolver.js";
 import { readJsonFile } from "./fs.js";
 import { ASTRO_INTEGRATION_RANGES } from "./install-defaults.js";
 
@@ -12,7 +13,7 @@ export type SupportedAstroMajor = 5 | 6 | 7;
 const SUPPORTED_ASTRO_MAJORS = [5, 6, 7] as const;
 
 export function getMinimumVersion(range: string | undefined): semver.SemVer | undefined {
-  if (!range || /^(?:file|link|portal|workspace):/i.test(range)) return undefined;
+  if (!range || /^(?:catalog|file|link|portal|workspace):/i.test(range)) return undefined;
   return semver.minVersion(range) ?? undefined;
 }
 
@@ -22,7 +23,13 @@ export async function resolveAstroMajor(
   readInstalledVersion: InstalledVersionReader,
   frameworkLabel: "React" | "Svelte" | "Vue",
 ): Promise<SupportedAstroMajor | string> {
-  const installedVersion = getMinimumVersion(await readInstalledVersion("astro"));
+  // A catalog Astro can sit in a workspace root, so its lookup walks up.
+  const installedVersion = getMinimumVersion(
+    (await readInstalledVersion("astro")) ??
+      (isCatalogDependencySpec(declaredRange)
+        ? ((await getInstalledVersion("astro", { searchParents: true })) ?? undefined)
+        : undefined),
+  );
   if (installedVersion) {
     if ((SUPPORTED_ASTRO_MAJORS as readonly number[]).includes(installedVersion.major)) {
       return installedVersion.major as SupportedAstroMajor;
@@ -53,6 +60,12 @@ export function meetsIntegrationPolicyFloor(
   installedVersion: string | undefined,
   requiredRange: string,
 ): boolean {
+  // The CLI cannot change a catalog entry, so the full range decides. A prerelease such as
+  // 6.1.0-beta.1 does not pass for ^6.0.1.
+  if (isCatalogDependencySpec(declaredRange)) {
+    return Boolean(installedVersion && semver.satisfies(installedVersion, requiredRange));
+  }
+
   const requiredFloor = semver.minVersion(requiredRange);
   if (!requiredFloor) return false;
   const installed = getMinimumVersion(installedVersion);
@@ -79,6 +92,21 @@ export function needsExperimentalAstroSvg(
   if (installed) return semver.lt(installed, "5.7.0");
   if (!declaredRange || !semver.validRange(declaredRange)) return false;
   return semver.gtr("5.7.0", declaredRange);
+}
+
+/**
+ * Wraps a reader so a catalog entry also finds a copy that a workspace keeps in a parent
+ * `node_modules` folder. Other entries keep reading the project folder only.
+ */
+export function withCatalogParentLookup(
+  readInstalledVersion: InstalledVersionReader,
+  dependencies: Record<string, string | undefined>,
+): InstalledVersionReader {
+  return async (packageName) =>
+    (await readInstalledVersion(packageName)) ??
+    (isCatalogDependencySpec(dependencies[packageName])
+      ? ((await getInstalledVersion(packageName, { searchParents: true })) ?? undefined)
+      : undefined);
 }
 
 export const defaultInstalledVersionReader: InstalledVersionReader = async (packageName) => {

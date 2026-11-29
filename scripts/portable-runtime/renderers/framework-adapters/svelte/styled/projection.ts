@@ -65,6 +65,9 @@ import type {
 } from "./types.js";
 import { specializeSvelteStyledVideo } from "./video.js";
 
+// A text node such as "{mobileLabel}" prints the destructured prop that it names.
+const PROP_TEXT = /^\{([A-Za-z_$][\w$]*)\}$/;
+
 export function projectSvelteStyledGroup(
   source: StyledOutputComponentGroup,
   options: SvelteStyledRenderOptions,
@@ -151,6 +154,13 @@ export function projectSvelteStyledComponent(
   const context = `${group.component}/${component.exportName}.svelte`;
   const fail = (detail: string): never => {
     throw new TypeError(`Svelte Styled ${context}: ${detail}.`);
+  };
+  const destructuredNames = new Set(
+    (component.destructure?.props ?? []).map((prop) => prop.alias ?? prop.name),
+  );
+  const propText = (value: string): string | undefined => {
+    const name = PROP_TEXT.exec(value)?.[1];
+    return name && destructuredNames.has(name) ? name : undefined;
   };
   const isSidebar = group.component === "sidebar";
   const isColorPicker = group.component === "color-picker";
@@ -513,7 +523,9 @@ export function projectSvelteStyledComponent(
               ? { type: "expression", value: "legend" }
               : (isCheckbox || isSwitch) && node.value === "{label}"
                 ? { type: "expression", value: "label" }
-                : node;
+                : propText(node.value)
+                  ? { type: "expression", value: propText(node.value)! }
+                  : node;
       case "primitive":
       case "component":
       case "element": {

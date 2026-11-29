@@ -5,6 +5,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { page } from "vitest/browser";
 import AlertDialog from "../../../apps/react-demo/src/components/starwind-runtime/alert-dialog";
 import Dialog from "../../../apps/react-demo/src/components/starwind-runtime/dialog";
 import Sheet from "../../../apps/react-demo/src/components/starwind-runtime/sheet";
@@ -289,4 +290,59 @@ describe("Styled native overlay control wiring", () => {
       expect(refs.at(-1)).toBe("null");
     },
   );
+
+  const closeLabelCases = [
+    ["Dialog", Dialog, "dialog-close", "the default", undefined, "Close dialog"],
+    [
+      "Dialog",
+      Dialog,
+      "dialog-close",
+      "a custom closeLabel",
+      "Dialog schließen",
+      "Dialog schließen",
+    ],
+    ["Sheet", Sheet, "sheet-close", "the default", undefined, "Close sheet"],
+    ["Sheet", Sheet, "sheet-close", "a custom closeLabel", "Blatt schließen", "Blatt schließen"],
+  ] as const;
+  it.each(closeLabelCases)(
+    "names the %s close button with %s",
+    async (_family, Parts, slot, _case, closeLabel, name) => {
+      await render(
+        <Parts.Root defaultOpen>
+          <Parts.Content closeLabel={closeLabel}>
+            <Parts.Title>Title</Parts.Title>
+          </Parts.Content>
+        </Parts.Root>,
+      );
+      await vi.waitFor(() =>
+        expect(document.querySelector<HTMLDialogElement>("dialog")!.open).toBe(true),
+      );
+      const close = page.getByRole("button", { name, exact: true });
+      await expect.element(close).toHaveAttribute("data-slot", slot);
+      expect(document.querySelectorAll(`[data-slot="${slot}"]`)).toHaveLength(1);
+    },
+  );
+
+  it("keeps the Dialog close name exact with a named custom icon", async () => {
+    await render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Content
+          closeLabel="Dialog schließen"
+          icon={
+            <svg role="img" aria-label="Dismiss">
+              <title>Dismiss</title>
+            </svg>
+          }
+        >
+          <Dialog.Title>Title</Dialog.Title>
+        </Dialog.Content>
+      </Dialog.Root>,
+    );
+    await vi.waitFor(() =>
+      expect(document.querySelector<HTMLDialogElement>("dialog")!.open).toBe(true),
+    );
+    await expect
+      .element(page.getByRole("button", { name: "Dialog schließen", exact: true }))
+      .toHaveAttribute("data-slot", "dialog-close");
+  });
 });

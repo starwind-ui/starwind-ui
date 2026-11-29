@@ -18,6 +18,10 @@ export type ColorPickerContentProps = React.ComponentProps<typeof PopoverContent
           disabled?: boolean;
         }
     )[];
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
   };
 
 function ColorPickerContent(props: ColorPickerContentProps) {
@@ -33,6 +37,10 @@ function ColorPickerContent(props: ColorPickerContentProps) {
     exitMotion = "fade",
     portalContainer,
     disablePortal = false,
+    eyeDropperLabel = "Pick a color from the screen",
+    swatchesLabel = "Suggested colors",
+    clearLabel = "Clear",
+    formatLabel = "Color format",
     children,
     ...rest
   } = props;
@@ -60,6 +68,10 @@ function ColorPickerContent(props: ColorPickerContentProps) {
           formatControl={formatControl}
           formats={formats}
           swatches={swatches}
+          eyeDropperLabel={eyeDropperLabel}
+          swatchesLabel={swatchesLabel}
+          clearLabel={clearLabel}
+          formatLabel={formatLabel}
         />
       )}
     </PopoverContent>

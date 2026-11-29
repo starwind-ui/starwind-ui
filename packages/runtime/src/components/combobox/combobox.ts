@@ -1484,7 +1484,7 @@ class ComboboxController implements ComboboxInstance {
           COMBOBOX_AVOID_COLLISIONS_ATTRIBUTE,
           true,
         ),
-        preserveAnchor: true,
+        preserveAnchor: "side",
         side: readFloatingSideAttribute(placementElement.getAttribute(COMBOBOX_SIDE_ATTRIBUTE)),
         sideOffset: readNumberAttribute(placementElement, COMBOBOX_SIDE_OFFSET_ATTRIBUTE, 6),
       }),

@@ -55,7 +55,6 @@ const attrs = useAttrs();
           <path d="M9 4l0 16" />
         </svg>
       </slot>
-      <span class="sr-only"> Toggle Sidebar </span>
     </Button>
   </SidebarPrimitive.SidebarTrigger>
 </template>

@@ -145,6 +145,9 @@ export async function assertAstroStyledOverlayOutput(outputRoot: string): Promis
   expect(dialogContent).toContain('size="icon-sm"');
   expect(dialogContent).toContain("class={dialogCloseButton()}");
   expect(dialogContent).toContain("data-sw-dialog-close");
+  expect(dialogContent).toContain('closeLabel = "Close dialog"');
+  expect(dialogContent.match(/aria-label=\{closeLabel\}/g)).toHaveLength(1);
+  expect(dialogContent).not.toContain("sr-only");
   expect(dialogContent).toContain('import "./styles.css";');
   expect(dialogContent).toContain('data-slot="dialog-backdrop"');
   expect(dialogContent).toContain('data-slot="dialog-content"');
@@ -199,8 +202,9 @@ export async function assertAstroStyledOverlayOutput(outputRoot: string): Promis
   expect(sheetContent).toContain('data-slot="sheet-backdrop"');
   expect(sheetContent).toContain('data-slot="sheet-content"');
   expect(sheetContent).toContain('data-slot="sheet-close"');
-  expect(sheetContent).toContain('<span class="sr-only">Close sheet</span>');
-  expect(sheetContent).not.toContain('aria-label="Close dialog"');
+  expect(sheetContent).toContain('closeLabel = "Close sheet"');
+  expect(sheetContent.match(/aria-label=\{closeLabel\}/g)).toHaveLength(1);
+  expect(sheetContent).not.toContain("sr-only");
   expect(sheetClose).toContain("asChild?: boolean;");
   expect(sheetClose).toContain("asChild={asChild}");
   expect(sheetClose).not.toContain("data-as-child");

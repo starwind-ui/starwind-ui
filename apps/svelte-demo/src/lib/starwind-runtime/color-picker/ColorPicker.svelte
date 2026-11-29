@@ -13,7 +13,7 @@
   import { default as ColorPickerContent } from "./ColorPickerContent.svelte";
   import { ColorPickerHiddenInput } from "@starwind-ui/svelte/color-picker";
 
-  export type ColorPickerProps = Omit<ComponentProps<typeof ColorPickerRoot>, "children" | "allowEmpty"> & Pick<ComponentProps<typeof Popover>, "open" | "defaultOpen" | "onOpenChange" | "onCloseComplete" | "closeOnEscape" | "closeOnOutsideInteract" | "modal" | "openOnHover" | "closeDelay"> & VariantProps<typeof colorPicker> & {children?:Snippet; value?: import("@starwind-ui/svelte/color-picker").ColorPickerValue; defaultValue?: import("@starwind-ui/svelte/color-picker").ColorPickerValue; format?: import("@starwind-ui/svelte/color-picker").ColorPickerFormat; alpha?: boolean; clearable?: boolean; disabled?: boolean; readOnly?: boolean; name?: string; form?: string; required?: boolean; locale?: string; dir?: import("@starwind-ui/svelte/color-picker").ColorPickerDirection; inline?: boolean; label?: string; showEyeDropper?: boolean; showValueText?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[]; defaultOpen?: boolean; open?: boolean; closeOnEscape?: boolean; closeOnOutsideInteract?: boolean; modal?: boolean; openOnHover?: boolean; closeDelay?: number; side?: "top" | "right" | "bottom" | "left"; align?: "start" | "center" | "end"; sideOffset?: number; avoidCollisions?: boolean; portalContainer?: string; disablePortal?: boolean; onValueChange?: (value: import("@starwind-ui/svelte/color-picker").ColorPickerColor | null, details: import("@starwind-ui/svelte/color-picker").ColorPickerValueChangeDetails) => void; onValueCommitted?: (value: import("@starwind-ui/svelte/color-picker").ColorPickerColor | null, details: import("@starwind-ui/svelte/color-picker").ColorPickerValueCommitDetails) => void; onFormatChange?: (format: import("@starwind-ui/svelte/color-picker").ColorPickerFormat, details: import("@starwind-ui/svelte/color-picker").ColorPickerFormatChangeDetails) => void;};
+  export type ColorPickerProps = Omit<ComponentProps<typeof ColorPickerRoot>, "children" | "allowEmpty"> & Pick<ComponentProps<typeof Popover>, "open" | "defaultOpen" | "onOpenChange" | "onCloseComplete" | "closeOnEscape" | "closeOnOutsideInteract" | "modal" | "openOnHover" | "closeDelay"> & VariantProps<typeof colorPicker> & {children?:Snippet; value?: import("@starwind-ui/svelte/color-picker").ColorPickerValue; defaultValue?: import("@starwind-ui/svelte/color-picker").ColorPickerValue; format?: import("@starwind-ui/svelte/color-picker").ColorPickerFormat; alpha?: boolean; clearable?: boolean; disabled?: boolean; readOnly?: boolean; name?: string; form?: string; required?: boolean; locale?: string; dir?: import("@starwind-ui/svelte/color-picker").ColorPickerDirection; inline?: boolean; emptyLabel?: string; areaRoleDescriptionLabel?: string; hueLabel?: string; saturationLabel?: string; brightnessLabel?: string; lightnessLabel?: string; redLabel?: string; greenLabel?: string; blueLabel?: string; alphaLabel?: string; label?: string; openLabel?: string; eyeDropperLabel?: string; swatchesLabel?: string; clearLabel?: string; formatLabel?: string; showEyeDropper?: boolean; showValueText?: boolean; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; swatches?: readonly (import("@starwind-ui/svelte/color-picker").ColorPickerValue | { value: import("@starwind-ui/svelte/color-picker").ColorPickerValue; label: string; disabled?: boolean })[]; defaultOpen?: boolean; open?: boolean; closeOnEscape?: boolean; closeOnOutsideInteract?: boolean; modal?: boolean; openOnHover?: boolean; closeDelay?: number; side?: "top" | "right" | "bottom" | "left"; align?: "start" | "center" | "end"; sideOffset?: number; avoidCollisions?: boolean; portalContainer?: string; disablePortal?: boolean; onValueChange?: (value: import("@starwind-ui/svelte/color-picker").ColorPickerColor | null, details: import("@starwind-ui/svelte/color-picker").ColorPickerValueChangeDetails) => void; onValueCommitted?: (value: import("@starwind-ui/svelte/color-picker").ColorPickerColor | null, details: import("@starwind-ui/svelte/color-picker").ColorPickerValueCommitDetails) => void; onFormatChange?: (format: import("@starwind-ui/svelte/color-picker").ColorPickerFormat, details: import("@starwind-ui/svelte/color-picker").ColorPickerFormatChangeDetails) => void;};
 </script>
 
 <script lang="ts">
@@ -29,9 +29,24 @@
     form,
     required = false,
     locale,
+    emptyLabel,
+    areaRoleDescriptionLabel,
+    hueLabel,
+    saturationLabel,
+    brightnessLabel,
+    lightnessLabel,
+    redLabel,
+    greenLabel,
+    blueLabel,
+    alphaLabel,
     dir,
     inline = false,
     label,
+    openLabel,
+    eyeDropperLabel = "Pick a color from the screen",
+    swatchesLabel = "Suggested colors",
+    clearLabel = "Clear",
+    formatLabel = "Color format",
     showEyeDropper = true,
     showValueText = true,
     formatControl = "select",
@@ -101,6 +116,16 @@
     form={form}
     required={required}
     locale={locale}
+    emptyLabel={emptyLabel}
+    areaRoleDescriptionLabel={areaRoleDescriptionLabel}
+    hueLabel={hueLabel}
+    saturationLabel={saturationLabel}
+    brightnessLabel={brightnessLabel}
+    lightnessLabel={lightnessLabel}
+    redLabel={redLabel}
+    greenLabel={greenLabel}
+    blueLabel={blueLabel}
+    alphaLabel={alphaLabel}
     dir={dir}
     onValueChange={onValueChange}
     onValueCommitted={onValueCommitted}
@@ -129,6 +154,10 @@
         swatches={swatches}
         portalContainer={portalContainer}
         disablePortal={disablePortal}
+        eyeDropperLabel={eyeDropperLabel}
+        swatchesLabel={swatchesLabel}
+        clearLabel={clearLabel}
+        formatLabel={formatLabel}
       >
 
       </ColorPickerDefaultEditor>{/if}
@@ -147,7 +176,7 @@
       >
         <ColorPickerTrigger
           showValueText={showValueText}
-          aria-label={label ? `Open ${label.toLowerCase()} picker` : "Open color picker"}
+          aria-label={openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")}
         >
 
         </ColorPickerTrigger>
@@ -164,7 +193,10 @@
         avoidCollisions={avoidCollisions}
         portalContainer={portalContainer}
         disablePortal={disablePortal}
-        aria-label={label ? `${label} editor` : "Color editor"}
+        eyeDropperLabel={eyeDropperLabel}
+        swatchesLabel={swatchesLabel}
+        clearLabel={clearLabel}
+        formatLabel={formatLabel}
       >
 
       </ColorPickerContent>{/if}

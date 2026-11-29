@@ -16,12 +16,12 @@ export const simpleRecipeOperations: CommandOperations = {
     }, [${recipe.enabledBy ?? ""}]);
     ${commands.map((c) => `useIsomorphicLayoutEffect(() => { ${c.body} }, [${[...c.reads, ...(recipe.enabledBy ? [recipe.enabledBy] : [])].join(", ")}]);`).join("\n")}`;
   },
-  frame({ recipe, name, imports, fields, destructure, attrs, code }) {
+  frame({ recipe, name, imports, fields, destructure, attrs, code, helpers }) {
     return `import { ${imports} } from '@starwind-ui/runtime/${recipe.runtime}';
 import * as React from 'react';
 import { setRef } from '../internal/compose-refs';
 import { useIsomorphicLayoutEffect } from '../internal/use-isomorphic-layout-effect';
-export type ${name}Props = Omit<React.ComponentPropsWithoutRef<'${recipe.tag}'>, ${recipe.props.map((p) => JSON.stringify(p.attribute ?? p.name)).join(" | ")}> & { ${fields} };
+${helpers ? `${helpers}\n` : ""}export type ${name}Props = Omit<React.ComponentPropsWithoutRef<'${recipe.tag}'>, ${recipe.props.map((p) => JSON.stringify(p.attribute ?? p.name)).join(" | ")}> & { ${fields} };
 const ${name} = React.forwardRef<${recipe.element}, ${name}Props>(function ${name}({children, ${destructure}, ...rest}, forwardedRef) {
 const rootRef = React.useRef<${recipe.element}>(null);
 const composedRef = React.useCallback((element: ${recipe.element} | null) => { rootRef.current = element; return setRef(forwardedRef,element); }, [forwardedRef]);

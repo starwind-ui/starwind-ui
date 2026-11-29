@@ -16,7 +16,7 @@
   import { SelectItem } from "../select/index.js";
   import "./styles.css";
 
-  export type ColorPickerInputProps = HTMLAttributes<HTMLDivElement> & {ref?:(node:HTMLDivElement|null)=>void} & {children?:Snippet; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; formatContentSize?: "sm" | "md" | "lg"; portalContainer?: string; disablePortal?: boolean;};
+  export type ColorPickerInputProps = HTMLAttributes<HTMLDivElement> & {ref?:(node:HTMLDivElement|null)=>void} & {children?:Snippet; formatControl?: "select" | "native" | "none"; formats?: readonly import("@starwind-ui/svelte/color-picker").ColorPickerFormat[]; formatContentSize?: "sm" | "md" | "lg"; portalContainer?: string; disablePortal?: boolean; formatLabel?: string;};
 </script>
 
 <script lang="ts">
@@ -26,6 +26,7 @@
     formatContentSize = "md",
     portalContainer,
     disablePortal = false,
+    formatLabel = "Color format",
     "class": className,
     ref,
     children,
@@ -56,7 +57,7 @@
     >
       <ColorPickerFormatSelect
         class={colorPickerNativeFormatSelect({  })}
-        aria-label={"Color format"}
+        aria-label={formatLabel}
         data-slot={"color-picker-native-format-select"}
       >
         {#each normalizedFormats as formatOption, formatIndex (formatIndex)}
@@ -97,7 +98,7 @@
     >
       <Select>
         <SelectTrigger
-          aria-label={"Color format"}
+          aria-label={formatLabel}
           class={colorPickerFormatSelectTrigger({  })}
         >
 

@@ -21,13 +21,7 @@ function CarouselNext(props: CarouselNextProps) {
       {...rest}
       data-slot="carousel-next"
     >
-      {children ?? (
-        <>
-          <ChevronRight className="rotate-(--sw-carousel-icon-turn)" aria-hidden={true} />
-
-          <span className="sr-only">Next slide</span>
-        </>
-      )}
+      {children ?? <ChevronRight className="rotate-(--sw-carousel-icon-turn)" aria-hidden={true} />}
     </CarouselPrimitive.Next>
   );
 }

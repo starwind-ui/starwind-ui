@@ -103,10 +103,10 @@ ${printSvelteRefAttachment("HTMLDivElement")}
 </script>
 
 <${facts.parts.root.defaultElement}
+  ${facts.attrs.roledescription}="${facts.semantics.rootRoledescription}"
   {...rest}
   ${facts.attrs.root}=""
   ${facts.attrs.role}="${facts.semantics.rootRole}"
-  ${facts.attrs.roledescription}="${facts.semantics.rootRoledescription}"
   ${facts.attrs.autoInit}="${props.autoInit.falseValue}"
   ${facts.attrs.axis}={${carouselAxis(facts, (name) => name)}}
   ${facts.attrs.opts}={JSON.stringify(${props.opts.name})}
@@ -123,7 +123,9 @@ function printItem(facts: AdapterEngineViewportFacts): string {
   return printPart(
     facts,
     "item",
-    `${facts.attrs.item}=""\n  ${facts.attrs.itemRole}="${facts.semantics.itemRole}"\n  ${facts.attrs.itemRoledescription}="${facts.semantics.itemRoledescription}"`,
+    `${facts.attrs.item}=""\n  ${facts.attrs.itemRole}="${facts.semantics.itemRole}"`,
+    // A consumer aria-roledescription replaces the default, so it comes before the rest props.
+    `${facts.attrs.itemRoledescription}="${facts.semantics.itemRoledescription}"`,
   );
 }
 
@@ -147,6 +149,7 @@ function printPart(
   facts: AdapterEngineViewportFacts,
   partName: Exclude<AdapterEngineViewportPartName, "root">,
   attributes: string,
+  defaultAttributes = "",
 ): string {
   const part = facts.parts[partName];
   const isButton = part.defaultElement === "button";
@@ -163,7 +166,7 @@ function printPart(
 ${printSvelteRefAttachment(elementType)}
 </script>
 
-<${part.defaultElement} {...rest} ${attributes} data-sw-part="${part.name}" {@attach attachRef}>
+<${part.defaultElement}${defaultAttributes ? ` ${defaultAttributes}` : ""} {...rest} ${attributes} data-sw-part="${part.name}" {@attach attachRef}>
   {@render children?.()}
 </${part.defaultElement}>
 `;

@@ -15,7 +15,14 @@ import {
   updateConfig,
 } from "@/utils/config.js";
 import { ASTRO_PACKAGES, MIN_ASTRO_VERSION, PATHS } from "@/utils/constants.js";
-import { filterUninstalledDependencies } from "@/utils/dependency-resolver.js";
+import {
+  deferCatalogNotices,
+  excludeCatalogDependencies,
+  getInstalledVersion,
+  planDependencyInstalls,
+  setCatalogNoticePackageManager,
+  warnCatalogDependencies,
+} from "@/utils/dependency-resolver.js";
 import { checkStarwindProEnv, setupStarwindProEnv } from "@/utils/env.js";
 import {
   type CliFrameworkTarget,
@@ -220,29 +227,6 @@ function declaredMinimumVersion(range: string | undefined): string | undefined {
   return semver.minVersion(range)?.version;
 }
 
-/**
- * Reads an installed package version from the nearest `node_modules`, walking up to a workspace
- * root where npm and Yarn hoist dependencies. Returns undefined when it is not installed.
- */
-async function readInstalledPackageVersion(packageName: string): Promise<string | undefined> {
-  let directory = process.cwd();
-  for (;;) {
-    try {
-      const manifest = (await readJsonFile(
-        path.join(directory, "node_modules", packageName, "package.json"),
-      )) as { version?: unknown };
-      if (typeof manifest.version === "string" && semver.valid(manifest.version)) {
-        return manifest.version;
-      }
-    } catch {
-      // Not installed at this level.
-    }
-    const parent = path.dirname(directory);
-    if (parent === directory) return undefined;
-    directory = parent;
-  }
-}
-
 /** True when this folder or a parent holds a Yarn Plug'n'Play map. */
 async function usesYarnPnp(): Promise<boolean> {
   let directory = process.cwd();
@@ -267,6 +251,7 @@ export async function init(
 ): Promise<void> {
   if (!withinAdd) {
     p.intro(highlighter.title(" Welcome to the Starwind CLI "));
+    setCatalogNoticePackageManager(options?.packageManager);
   }
 
   try {
@@ -356,7 +341,7 @@ export async function init(
       // The offline kit has no host frameworks, so stop before any setup step runs a package manager.
       // Offline work needs Astro installed, so the installed version decides, not the declared range.
       const installedAstro =
-        (await readInstalledPackageVersion("astro")) ??
+        (await getInstalledVersion("astro", { searchParents: true })) ??
         ((await usesYarnPnp())
           ? // Yarn Plug'n'Play keeps packages in zip archives, so use the declared range there.
             declaredMinimumVersion(
@@ -803,9 +788,13 @@ export async function init(
     installTasks.push({
       title: "Installing Starwind Runtime packages",
       task: async () => {
-        const missingPackages = await filterUninstalledDependencies([
-          runtimeSetupPlan.adapterPackage,
-        ]);
+        // The adapter version is a floor, so a newer catalog version is fine.
+        const adapterPlan = await planDependencyInstalls([runtimeSetupPlan.adapterPackage], {
+          acceptNewerExactVersions: true,
+        });
+        const missingPackages = adapterPlan.dependenciesToInstall;
+        // A catalog adapter stays as it is. Its notice waits until the task spinner stops.
+        deferCatalogNotices(adapterPlan.catalogNotices);
         if (missingPackages.length > 0) {
           await installDependencies([...vueUpgradePackages, ...missingPackages], pm);
           vueUpgradeInstalled = vueUpgradePackages.length > 0;
@@ -815,7 +804,15 @@ export async function init(
     });
 
     // In offline mode the early check already confirmed an installed, supported Astro.
-    if (projectFramework === "astro" && !svelteHostProject && !isOfflineMode()) {
+    // A catalog Astro stays as it is and gets a notice instead of an upgrade.
+    const astroCatalogCheck =
+      projectFramework === "astro" && !svelteHostProject && !isOfflineMode()
+        ? await excludeCatalogDependencies([`astro@${MIN_ASTRO_VERSION}`], {
+            acceptNewerExactVersions: true,
+          })
+        : undefined;
+    deferCatalogNotices(astroCatalogCheck?.catalogNotices ?? []);
+    if (astroCatalogCheck?.dependencies.length) {
       if (pkg.dependencies?.astro) {
         const astroVersion = pkg.dependencies.astro.replace(/^\^|~/, "");
         if (!semver.gte(astroVersion, MIN_ASTRO_VERSION)) {
@@ -875,11 +872,16 @@ export async function init(
     // ================================================================
     //         Prepare tailwind and other package installation
     // ================================================================
-    const otherPackages = reactProjectPlan
-      ? getReactPackageRequirements(runtimeSetupPlan.packageRequirements, reactProjectPlan.kind)
-      : hostProject
-        ? hostProject.requirements(runtimeSetupPlan.packageRequirements)
-        : runtimeSetupPlan.packageRequirements;
+    const otherPackageCheck = await excludeCatalogDependencies(
+      reactProjectPlan
+        ? getReactPackageRequirements(runtimeSetupPlan.packageRequirements, reactProjectPlan.kind)
+        : hostProject
+          ? hostProject.requirements(runtimeSetupPlan.packageRequirements)
+          : runtimeSetupPlan.packageRequirements,
+    );
+    // Catalog entries stay as they are. Their notices wait until the task spinners stop.
+    deferCatalogNotices(otherPackageCheck.catalogNotices);
+    const otherPackages = otherPackageCheck.dependencies;
     const vueUpgradeRequired =
       defaultFramework === "vue" ? (hostPlan.vueHostProject?.vueUpgradeRequired ?? false) : false;
 
@@ -949,6 +951,9 @@ export async function init(
     if (configTasks.length > 0) {
       await p.tasks(configTasks);
     }
+
+    // Inside add, the component install prints these with its own notices.
+    if (!withinAdd) warnCatalogDependencies([], options?.packageManager);
 
     await sleep(250);
 

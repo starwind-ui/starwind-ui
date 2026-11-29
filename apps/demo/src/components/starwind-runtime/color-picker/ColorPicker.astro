@@ -27,7 +27,22 @@ type Props = Omit<HTMLAttributes<"div">, "value" | "defaultValue" | "onChange" |
     locale?: string;
     dir?: import("@starwind-ui/astro/color-picker").ColorPickerDirection;
     inline?: boolean;
+    emptyLabel?: string;
+    areaRoleDescriptionLabel?: string;
+    hueLabel?: string;
+    saturationLabel?: string;
+    brightnessLabel?: string;
+    lightnessLabel?: string;
+    redLabel?: string;
+    greenLabel?: string;
+    blueLabel?: string;
+    alphaLabel?: string;
     label?: string;
+    openLabel?: string;
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
     showEyeDropper?: boolean;
     showValueText?: boolean;
     formatControl?: "select" | "native" | "none";
@@ -65,9 +80,24 @@ const {
   form,
   required = false,
   locale,
+  emptyLabel,
+  areaRoleDescriptionLabel,
+  hueLabel,
+  saturationLabel,
+  brightnessLabel,
+  lightnessLabel,
+  redLabel,
+  greenLabel,
+  blueLabel,
+  alphaLabel,
   dir,
   inline = false,
   label,
+  openLabel,
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
   showEyeDropper = true,
   showValueText = true,
   formatControl = "select",
@@ -111,6 +141,16 @@ const normalizedFormats = requestedFormats.includes(resolvedFormat)
       form={form}
       required={required}
       locale={locale}
+      emptyLabel={emptyLabel}
+      areaRoleDescriptionLabel={areaRoleDescriptionLabel}
+      hueLabel={hueLabel}
+      saturationLabel={saturationLabel}
+      brightnessLabel={brightnessLabel}
+      lightnessLabel={lightnessLabel}
+      redLabel={redLabel}
+      greenLabel={greenLabel}
+      blueLabel={blueLabel}
+      alphaLabel={alphaLabel}
       dir={dir}
       {...rest}
       data-size={size}
@@ -141,6 +181,10 @@ const normalizedFormats = requestedFormats.includes(resolvedFormat)
                 swatches={swatches}
                 portalContainer={portalContainer}
                 disablePortal={disablePortal}
+                eyeDropperLabel={eyeDropperLabel}
+                swatchesLabel={swatchesLabel}
+                clearLabel={clearLabel}
+                formatLabel={formatLabel}
               />
             </>
           )}
@@ -173,6 +217,16 @@ const normalizedFormats = requestedFormats.includes(resolvedFormat)
         form={form}
         required={required}
         locale={locale}
+        emptyLabel={emptyLabel}
+        areaRoleDescriptionLabel={areaRoleDescriptionLabel}
+        hueLabel={hueLabel}
+        saturationLabel={saturationLabel}
+        brightnessLabel={brightnessLabel}
+        lightnessLabel={lightnessLabel}
+        redLabel={redLabel}
+        greenLabel={greenLabel}
+        blueLabel={blueLabel}
+        alphaLabel={alphaLabel}
         dir={dir}
         {...rest}
         data-size={size}
@@ -205,7 +259,8 @@ const normalizedFormats = requestedFormats.includes(resolvedFormat)
                       initial={initial}
                       showValueText={showValueText}
                       aria-label={
-                        label ? `Open ${label.toLowerCase()} picker` : "Open color picker"
+                        openLabel ??
+                        (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")
                       }
                     />
                   </ColorPickerPrimitive.Control>
@@ -223,7 +278,10 @@ const normalizedFormats = requestedFormats.includes(resolvedFormat)
                     avoidCollisions={avoidCollisions}
                     portalContainer={portalContainer}
                     disablePortal={disablePortal}
-                    aria-label={label ? `${label} editor` : "Color editor"}
+                    eyeDropperLabel={eyeDropperLabel}
+                    swatchesLabel={swatchesLabel}
+                    clearLabel={clearLabel}
+                    formatLabel={formatLabel}
                   />
                 </>
               </>

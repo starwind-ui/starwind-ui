@@ -28,6 +28,10 @@ export type ColorPickerDefaultEditorProps = {
         disabled?: boolean;
       }
   )[];
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
 };
 
 function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
@@ -39,6 +43,10 @@ function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
     formatControl = "select",
     formats = ["hex", "rgb", "hsl", "hsb"],
     swatches = [],
+    eyeDropperLabel = "Pick a color from the screen",
+    swatchesLabel = "Suggested colors",
+    clearLabel = "Clear",
+    formatLabel = "Color format",
   } = props;
 
   const isSwatchDescriptor = (
@@ -67,7 +75,7 @@ function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
         </div>
 
         {showEyeDropper && (
-          <ColorPickerEyeDropper aria-label="Pick a color from the screen">
+          <ColorPickerEyeDropper aria-label={eyeDropperLabel}>
             <ColorPicker className="size-4" aria-hidden="true" />
           </ColorPickerEyeDropper>
         )}
@@ -80,6 +88,7 @@ function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
           formats={formats}
           portalContainer={portalContainer}
           disablePortal={disablePortal}
+          formatLabel={formatLabel}
           className="min-w-0 flex-1"
         />
       </div>
@@ -97,7 +106,7 @@ function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
         />
 
         {normalizedSwatches.length > 0 && (
-          <ColorPickerSwatchGroup aria-label="Suggested colors">
+          <ColorPickerSwatchGroup aria-label={swatchesLabel}>
             {normalizedSwatches.map((swatch, swatchIndex) => (
               <ColorPickerSwatch
                 value={swatch.value}
@@ -109,7 +118,7 @@ function ColorPickerDefaultEditor(props: ColorPickerDefaultEditorProps) {
           </ColorPickerSwatchGroup>
         )}
 
-        <ColorPickerClear aria-label="Clear color">Clear</ColorPickerClear>
+        <ColorPickerClear>{clearLabel}</ColorPickerClear>
       </div>
     </>
   );

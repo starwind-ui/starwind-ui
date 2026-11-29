@@ -2,6 +2,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { page } from "vitest/browser";
 import StyledSidebar from "../../../apps/react-demo/src/components/starwind-runtime/sidebar/Sidebar";
 import StyledProvider from "../../../apps/react-demo/src/components/starwind-runtime/sidebar/SidebarProvider";
 import StyledTrigger from "../../../apps/react-demo/src/components/starwind-runtime/sidebar/SidebarTrigger";
@@ -17,6 +18,36 @@ afterEach(async () => {
 });
 
 describe("React Sidebar ownership", () => {
+  it("names the Styled mobile Sheet and its close button from the Sidebar label props", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    root = createRoot(host);
+    await act(() =>
+      root!.render(
+        <StyledProvider mobileQuery="(min-width: 0px)">
+          <StyledSidebar mobileLabel="Navigation" closeLabel="Seitenleiste schließen">
+            Links
+          </StyledSidebar>
+          <StyledTrigger aria-label="Seitenleiste umschalten" />
+        </StyledProvider>,
+      ),
+    );
+    await act(async () => {
+      host.querySelector<HTMLElement>('[data-slot="sidebar-trigger"]')!.click();
+      await Promise.resolve();
+    });
+    await vi.waitFor(() =>
+      expect(host.querySelector<HTMLDialogElement>('[data-sidebar="mobile"] dialog')!.open).toBe(
+        true,
+      ),
+    );
+    await expect
+      .element(page.getByRole("dialog", { name: "Navigation", exact: true }))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Seitenleiste schließen", exact: true }))
+      .toHaveAttribute("data-slot", "sheet-close");
+  });
   for (const strict of [false, true]) {
     it(`keeps each Styled mobile Sheet with its accepted Provider (${strict ? "Strict Mode" : "normal"})`, async () => {
       const notifications: boolean[] = [];

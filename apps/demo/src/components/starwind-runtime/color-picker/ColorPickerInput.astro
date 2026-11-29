@@ -22,6 +22,7 @@ type Props = HTMLAttributes<"div"> & {
   formatContentSize?: "sm" | "md" | "lg";
   portalContainer?: string;
   disablePortal?: boolean;
+  formatLabel?: string;
   initial?: import("@starwind-ui/astro/color-picker").ColorPickerRenderProjection;
 };
 
@@ -32,6 +33,7 @@ const {
   formatContentSize = "md",
   portalContainer,
   disablePortal = false,
+  formatLabel = "Color format",
   class: className,
   ...rest
 } = Astro.props;
@@ -55,7 +57,7 @@ const normalizedFormats = Array.from(new Set(formats));
         <ColorPickerPrimitive.FormatSelect
           initial={initial?.formatSelect.initial}
           class={colorPickerNativeFormatSelect()}
-          aria-label="Color format"
+          aria-label={formatLabel}
           data-slot="color-picker-native-format-select"
         >
           {normalizedFormats.map((formatOption) => (
@@ -85,7 +87,7 @@ const normalizedFormats = Array.from(new Set(formats));
         data-slot="color-picker-format-control"
       >
         <Select>
-          <SelectTrigger aria-label="Color format" class={colorPickerFormatSelectTrigger()} />
+          <SelectTrigger aria-label={formatLabel} class={colorPickerFormatSelectTrigger()} />
 
           <SelectContent
             size={formatContentSize}

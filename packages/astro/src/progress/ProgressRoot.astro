@@ -13,6 +13,21 @@ type Props = Omit<HTMLAttributes<"div">, "value"> & {
 
 const { max = 100, min = 0, value = null, ...rest } = Astro.props;
 const isIndeterminate = value == null;
+const readAriaNumber = (input: unknown, fallback: number): number => {
+  if (input == null) return fallback;
+  const text = String(input);
+  if (text.trim() === "") return fallback;
+  const parsed = Number(text);
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+const ariaRangeStart = readAriaNumber(min, 0);
+const ariaRangeEnd = readAriaNumber(max, 100);
+const ariaValueMin = Math.min(ariaRangeStart, ariaRangeEnd);
+const ariaValueMax = Math.max(ariaRangeStart, ariaRangeEnd);
+const ariaValue = isIndeterminate ? Number.NaN : readAriaNumber(value, Number.NaN);
+const ariaValueNow = Number.isNaN(ariaValue)
+  ? undefined
+  : Math.min(Math.max(ariaValue, ariaValueMin), ariaValueMax);
 ---
 
 <div
@@ -23,6 +38,9 @@ const isIndeterminate = value == null;
   data-max={max}
   data-indeterminate={isIndeterminate ? "" : undefined}
   role="progressbar"
+  aria-valuemin={ariaValueMin}
+  aria-valuemax={ariaValueMax}
+  aria-valuenow={ariaValueNow}
 >
   <slot />
 </div>

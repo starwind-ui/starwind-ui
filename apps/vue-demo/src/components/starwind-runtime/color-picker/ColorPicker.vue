@@ -27,8 +27,13 @@ export type ColorPickerProps = Omit<
   HTMLAttributes,
   | "align"
   | "alpha"
+  | "alphaLabel"
+  | "areaRoleDescriptionLabel"
   | "avoidCollisions"
+  | "blueLabel"
+  | "brightnessLabel"
   | "class"
+  | "clearLabel"
   | "clearable"
   | "closeDelay"
   | "closeOnEscape"
@@ -38,27 +43,37 @@ export type ColorPickerProps = Omit<
   | "dir"
   | "disablePortal"
   | "disabled"
+  | "emptyLabel"
+  | "eyeDropperLabel"
   | "form"
   | "format"
   | "formatControl"
+  | "formatLabel"
   | "formats"
+  | "greenLabel"
+  | "hueLabel"
   | "inline"
   | "label"
+  | "lightnessLabel"
   | "locale"
   | "modal"
   | "modelValue"
   | "name"
   | "onChange"
   | "open"
+  | "openLabel"
   | "openOnHover"
   | "portalContainer"
   | "readOnly"
+  | "redLabel"
   | "required"
+  | "saturationLabel"
   | "showEyeDropper"
   | "showValueText"
   | "side"
   | "sideOffset"
   | "swatches"
+  | "swatchesLabel"
   | "value"
 > &
   VariantProps<typeof colorPicker> & {
@@ -74,7 +89,22 @@ export type ColorPickerProps = Omit<
     locale?: string;
     dir?: import("@starwind-ui/runtime/color-picker").ColorPickerDirection;
     inline?: boolean;
+    emptyLabel?: string;
+    areaRoleDescriptionLabel?: string;
+    hueLabel?: string;
+    saturationLabel?: string;
+    brightnessLabel?: string;
+    lightnessLabel?: string;
+    redLabel?: string;
+    greenLabel?: string;
+    blueLabel?: string;
+    alphaLabel?: string;
     label?: string;
+    openLabel?: string;
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
     showEyeDropper?: boolean;
     showValueText?: boolean;
     formatControl?: "select" | "native" | "none";
@@ -116,7 +146,22 @@ type ColorPickerDeclaredProps = {
   locale?: string;
   dir?: import("@starwind-ui/runtime/color-picker").ColorPickerDirection;
   inline?: boolean;
+  emptyLabel?: string;
+  areaRoleDescriptionLabel?: string;
+  hueLabel?: string;
+  saturationLabel?: string;
+  brightnessLabel?: string;
+  lightnessLabel?: string;
+  redLabel?: string;
+  greenLabel?: string;
+  blueLabel?: string;
+  alphaLabel?: string;
   label?: string;
+  openLabel?: string;
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
   showEyeDropper?: boolean;
   showValueText?: boolean;
   formatControl?: "select" | "native" | "none";
@@ -157,9 +202,24 @@ const {
   form,
   required = false,
   locale,
+  emptyLabel,
+  areaRoleDescriptionLabel,
+  hueLabel,
+  saturationLabel,
+  brightnessLabel,
+  lightnessLabel,
+  redLabel,
+  greenLabel,
+  blueLabel,
+  alphaLabel,
   dir,
   inline = false,
   label,
+  openLabel,
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
   showEyeDropper = true,
   showValueText = true,
   formatControl = "select",
@@ -291,6 +351,16 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
       :form="form"
       :required="required"
       :locale="locale"
+      :empty-label="emptyLabel"
+      :area-role-description-label="areaRoleDescriptionLabel"
+      :hue-label="hueLabel"
+      :saturation-label="saturationLabel"
+      :brightness-label="brightnessLabel"
+      :lightness-label="lightnessLabel"
+      :red-label="redLabel"
+      :green-label="greenLabel"
+      :blue-label="blueLabel"
+      :alpha-label="alphaLabel"
       :dir="dir"
       v-bind="attrs"
       :data-size="size"
@@ -321,6 +391,10 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
           :swatches="swatches"
           :portal-container="portalContainer"
           :disable-portal="disablePortal"
+          :eye-dropper-label="eyeDropperLabel"
+          :swatches-label="swatchesLabel"
+          :clear-label="clearLabel"
+          :format-label="formatLabel"
         />
       </slot>
       <ColorPickerPrimitive.ColorPickerHiddenInput
@@ -356,6 +430,16 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
         :form="form"
         :required="required"
         :locale="locale"
+        :empty-label="emptyLabel"
+        :area-role-description-label="areaRoleDescriptionLabel"
+        :hue-label="hueLabel"
+        :saturation-label="saturationLabel"
+        :brightness-label="brightnessLabel"
+        :lightness-label="lightnessLabel"
+        :red-label="redLabel"
+        :green-label="greenLabel"
+        :blue-label="blueLabel"
+        :alpha-label="alphaLabel"
         :dir="dir"
         v-bind="attrs"
         :data-size="size"
@@ -385,7 +469,9 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
           >
             <ColorPickerTrigger
               :show-value-text="showValueText"
-              :aria-label="label ? `Open ${label.toLowerCase()} picker` : 'Open color picker'"
+              :aria-label="
+                openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : 'Open color picker')
+              "
             />
           </ColorPickerPrimitive.ColorPickerControl>
           <ColorPickerContent
@@ -400,7 +486,10 @@ function setElement(value: Element | ComponentPublicInstance | null): void {
             :avoid-collisions="avoidCollisions"
             :portal-container="portalContainer"
             :disable-portal="disablePortal"
-            :aria-label="label ? `${label} editor` : 'Color editor'"
+            :eye-dropper-label="eyeDropperLabel"
+            :swatches-label="swatchesLabel"
+            :clear-label="clearLabel"
+            :format-label="formatLabel"
           />
         </slot>
         <ColorPickerPrimitive.ColorPickerHiddenInput

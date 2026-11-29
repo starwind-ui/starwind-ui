@@ -27,8 +27,8 @@ function ComboboxClear(props: ComboboxClearProps) {
         className={comboboxClear({ class: className })}
         asChild={asChild}
         disabled={disabled}
-        {...rest}
         aria-label="Clear selection"
+        {...rest}
         data-slot="combobox-clear"
       >
         {children}
@@ -40,8 +40,8 @@ function ComboboxClear(props: ComboboxClearProps) {
     <ComboboxPrimitive.Clear
       asChild={true}
       disabled={disabled}
-      {...rest}
       aria-label="Clear selection"
+      {...rest}
       data-slot="combobox-clear"
     >
       <InputGroupButton

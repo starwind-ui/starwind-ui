@@ -35,6 +35,16 @@ const props = withDefaults(
     getAriaValueText?: ColorPickerOptions["getAriaValueText"];
     getAreaRoleDescription?: ColorPickerOptions["getAreaRoleDescription"];
     getColorDescription?: ColorPickerOptions["getColorDescription"];
+    emptyLabel?: string;
+    areaRoleDescriptionLabel?: string;
+    hueLabel?: string;
+    saturationLabel?: string;
+    brightnessLabel?: string;
+    lightnessLabel?: string;
+    redLabel?: string;
+    greenLabel?: string;
+    blueLabel?: string;
+    alphaLabel?: string;
   }>(),
   {
     defaultValue: "#000000",
@@ -84,6 +94,16 @@ const initialState = computed(() =>
     getAriaValueText: props.getAriaValueText,
     getAreaRoleDescription: props.getAreaRoleDescription,
     getColorDescription: props.getColorDescription,
+    emptyLabel: props.emptyLabel,
+    areaRoleDescriptionLabel: props.areaRoleDescriptionLabel,
+    hueLabel: props.hueLabel,
+    saturationLabel: props.saturationLabel,
+    brightnessLabel: props.brightnessLabel,
+    lightnessLabel: props.lightnessLabel,
+    redLabel: props.redLabel,
+    greenLabel: props.greenLabel,
+    blueLabel: props.blueLabel,
+    alphaLabel: props.alphaLabel,
   }),
 );
 provide(ColorPickerRootContext, { initialState });
@@ -119,6 +139,16 @@ function readOptions(): ColorPickerOptions {
     getAriaValueText: props.getAriaValueText,
     getAreaRoleDescription: props.getAreaRoleDescription,
     getColorDescription: props.getColorDescription,
+    emptyLabel: props.emptyLabel,
+    areaRoleDescriptionLabel: props.areaRoleDescriptionLabel,
+    hueLabel: props.hueLabel,
+    saturationLabel: props.saturationLabel,
+    brightnessLabel: props.brightnessLabel,
+    lightnessLabel: props.lightnessLabel,
+    redLabel: props.redLabel,
+    greenLabel: props.greenLabel,
+    blueLabel: props.blueLabel,
+    alphaLabel: props.alphaLabel,
     onValueChange: (value, details) => emit("valueChange", value, details),
     onValueCommitted: (value, details) => emit("valueCommitted", value, details),
     onFormatChange: (format, details) => emit("formatChange", format, details),
@@ -270,7 +300,17 @@ function connectColorPicker(root: HTMLElement, transport: ColorPickerConnectionT
       Object.is(next.dir, applied.dir) &&
       Object.is(next.getAriaValueText, applied.getAriaValueText) &&
       Object.is(next.getAreaRoleDescription, applied.getAreaRoleDescription) &&
-      Object.is(next.getColorDescription, applied.getColorDescription)
+      Object.is(next.getColorDescription, applied.getColorDescription) &&
+      Object.is(next.emptyLabel, applied.emptyLabel) &&
+      Object.is(next.areaRoleDescriptionLabel, applied.areaRoleDescriptionLabel) &&
+      Object.is(next.hueLabel, applied.hueLabel) &&
+      Object.is(next.saturationLabel, applied.saturationLabel) &&
+      Object.is(next.brightnessLabel, applied.brightnessLabel) &&
+      Object.is(next.lightnessLabel, applied.lightnessLabel) &&
+      Object.is(next.redLabel, applied.redLabel) &&
+      Object.is(next.greenLabel, applied.greenLabel) &&
+      Object.is(next.blueLabel, applied.blueLabel) &&
+      Object.is(next.alphaLabel, applied.alphaLabel)
     )
       return;
     if (!Object.is(next.disabled, applied.disabled)) owner.setDisabled(next.disabled ?? false);
@@ -286,6 +326,16 @@ function connectColorPicker(root: HTMLElement, transport: ColorPickerConnectionT
       getColorDescription: next.getColorDescription,
       locale: next.locale ?? null,
       required: next.required ?? false,
+      emptyLabel: next.emptyLabel ?? null,
+      areaRoleDescriptionLabel: next.areaRoleDescriptionLabel ?? null,
+      hueLabel: next.hueLabel ?? null,
+      saturationLabel: next.saturationLabel ?? null,
+      brightnessLabel: next.brightnessLabel ?? null,
+      lightnessLabel: next.lightnessLabel ?? null,
+      redLabel: next.redLabel ?? null,
+      greenLabel: next.greenLabel ?? null,
+      blueLabel: next.blueLabel ?? null,
+      alphaLabel: next.alphaLabel ?? null,
     });
     applied = next;
   }
@@ -494,6 +544,16 @@ watch(
     props.getAriaValueText,
     props.getAreaRoleDescription,
     props.getColorDescription,
+    props.emptyLabel,
+    props.areaRoleDescriptionLabel,
+    props.hueLabel,
+    props.saturationLabel,
+    props.brightnessLabel,
+    props.lightnessLabel,
+    props.redLabel,
+    props.greenLabel,
+    props.blueLabel,
+    props.alphaLabel,
   ],
   () => connection?.update(),
   { flush: "post" },

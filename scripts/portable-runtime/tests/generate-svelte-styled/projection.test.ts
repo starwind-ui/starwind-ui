@@ -2,11 +2,17 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { colorPickerLabelOptionProps } from "../../contracts/primitive/color-picker.js";
 import { buttonStyledContract } from "../../contracts/styled/components/button.js";
 import { carouselStyledContract } from "../../contracts/styled/components/carousel.js";
 import { colorPickerStyledContract } from "../../contracts/styled/components/color-picker.js";
+import { comboboxStyledContract } from "../../contracts/styled/components/combobox.js";
+import { dialogStyledContract } from "../../contracts/styled/components/dialog.js";
+import { starwindStyledContracts } from "../../contracts/styled/components/index.js";
+import { sheetStyledContract } from "../../contracts/styled/components/sheet.js";
 import { sidebarStyledContract } from "../../contracts/styled/components/sidebar.js";
 import { toastStyledContract } from "../../contracts/styled/components/toast.js";
+import { getImplementedSvelteStyledRoots } from "../../renderers/framework-adapters/svelte/inventory.js";
 import { projectSvelteStyledGroup } from "../../renderers/framework-adapters/svelte/styled/projection.js";
 import { renderSvelteStyledFiles } from "../../renderers/framework-adapters/svelte/styled/render.js";
 import { writeSvelteStyledOutput } from "../../renderers/framework-adapters/svelte/styled/writer.js";
@@ -34,10 +40,121 @@ describe("Svelte Styled typed projection", () => {
     expect(content("SidebarMenuButton.svelte")).toContain('"data-sw-tooltip-trigger"');
     expect(content("SidebarMenuButton.svelte")).not.toContain("<TooltipTrigger");
     expect(content("SidebarTrigger.svelte")).toContain("{@render icon()}");
+    expect(content("Sidebar.svelte")).toContain('"mobileLabel"?:string;');
+    expect(content("Sidebar.svelte")).toContain('mobileLabel = "Sidebar"');
+    expect(content("Sidebar.svelte")).toContain('closeLabel = "Close sheet"');
+    expect(content("Sidebar.svelte")).toContain("closeLabel={closeLabel}");
+    expect(content("Sidebar.svelte")).toMatch(/<SheetTitle>\s*\{mobileLabel\}/);
+    expect(content("Sidebar.svelte")).toMatch(/<SheetDescription>\s*\{mobileDescriptionLabel\}/);
     const unknown = structuredClone(group.components[0]!);
     unknown.exportName = "SidebarUnknown";
     group.components.push(unknown);
     expect(() => projectSvelteStyledGroup(group, options)).toThrow(/missing part owner/);
+  });
+  it("types and prints every localizable *Label contract prop", () => {
+    const roots = new Set(getImplementedSvelteStyledRoots());
+    const checked: string[] = [];
+    for (const contract of starwindStyledContracts.filter((entry) => roots.has(entry.component))) {
+      const files = renderSvelteStyledFiles(
+        projectSvelteStyledGroup(projectStyledOutputComponentGroup(contract), options),
+      );
+      for (const component of contract.components) {
+        const labels = (component.props?.fields ?? []).filter(
+          (field) =>
+            field.name.endsWith("Label") &&
+            (!field.frameworks || field.frameworks.includes("svelte")),
+        );
+        if (!labels.length) continue;
+        const file = `${contract.component}/${component.exportName}.svelte`;
+        const content = files.find((entry) => entry.relativePath === file)!.content;
+        for (const { name } of labels) {
+          checked.push(`${file}:${name}`);
+          expect(content, `${file} types ${name}`).toMatch(
+            new RegExp(`\\b"?${name}"?\\?:\\s*string`),
+          );
+          expect(content, `${file} prints ${name}`).toMatch(
+            new RegExp(`=\\{${name}(\\}|\\s*\\?\\?)|>\\s*\\{${name}\\}`),
+          );
+          expect(content, `${file} escapes ${name}`).not.toContain(`&#123;${name}`);
+        }
+      }
+    }
+    expect(checked).toEqual(
+      expect.arrayContaining([
+        "dialog/DialogContent.svelte:closeLabel",
+        "sidebar/Sidebar.svelte:mobileLabel",
+        ...[
+          ...colorPickerLabelOptionProps,
+          "openLabel",
+          "eyeDropperLabel",
+          "swatchesLabel",
+          "clearLabel",
+          "formatLabel",
+        ].map((name) => `color-picker/ColorPicker.svelte:${name}`),
+        "color-picker/ColorPickerContent.svelte:clearLabel",
+        "color-picker/ColorPickerDefaultEditor.svelte:clearLabel",
+        "color-picker/ColorPickerInput.svelte:formatLabel",
+      ]),
+    );
+  });
+  it.each([
+    ["dialog/DialogContent.svelte", dialogStyledContract, "Close dialog"],
+    ["sheet/SheetContent.svelte", sheetStyledContract, "Close sheet"],
+  ] as const)(
+    "prints the %s close button name from one closeLabel prop",
+    (file, contract, label) => {
+      const files = renderSvelteStyledFiles(
+        projectSvelteStyledGroup(projectStyledOutputComponentGroup(contract), options),
+      );
+      const content = files.find((entry) => entry.relativePath === file)!.content;
+      expect(content).toContain("closeLabel?: string;");
+      expect(content).toContain(`closeLabel = "${label}"`);
+      expect(content.match(/aria-label=\{closeLabel\}/g)).toHaveLength(1);
+      expect(content).not.toContain("sr-only");
+    },
+  );
+  it("prints the Color Picker label props with today's English defaults", () => {
+    const files = renderSvelteStyledFiles(
+      projectSvelteStyledGroup(
+        projectStyledOutputComponentGroup(colorPickerStyledContract),
+        options,
+      ),
+    );
+    const content = (name: string) =>
+      files.find((file) => file.relativePath === `color-picker/${name}`)!.content;
+    const root = content("ColorPicker.svelte");
+    for (const name of colorPickerLabelOptionProps) expect(root).toContain(`${name}={${name}}`);
+    expect(root).toContain(
+      'aria-label={openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")}',
+    );
+    expect(root).not.toContain("editorLabel");
+    expect(root).not.toContain("Color editor");
+    const editor = content("ColorPickerDefaultEditor.svelte");
+    expect(editor).toContain('eyeDropperLabel = "Pick a color from the screen"');
+    expect(editor).toContain('swatchesLabel = "Suggested colors"');
+    expect(editor).toContain('clearLabel = "Clear"');
+    expect(editor).toMatch(/<ColorPickerClear>\s*\{clearLabel\}\s*<\/ColorPickerClear>/);
+    expect(editor).not.toContain("Clear color");
+    const input = content("ColorPickerInput.svelte");
+    expect(input).toContain('formatLabel = "Color format"');
+    expect(input.match(/aria-label=\{formatLabel\}/g)).toHaveLength(2);
+  });
+  it("lets a consumer aria-label name the Combobox clear buttons", () => {
+    const files = renderSvelteStyledFiles(
+      projectSvelteStyledGroup(projectStyledOutputComponentGroup(comboboxStyledContract), options),
+    );
+    const content = (name: string) =>
+      files.find((file) => file.relativePath === `combobox/${name}`)!.content;
+    const clear = content("ComboboxClear.svelte");
+    expect(clear.match(/aria-label=\{"Clear selection"\}/g)).toHaveLength(2);
+    for (const branch of clear.split("{:else}"))
+      expect(branch.indexOf('aria-label={"Clear selection"}')).toBeLessThan(
+        branch.indexOf("{...rest}"),
+      );
+    const input = content("ComboboxInput.svelte");
+    expect(input).toContain("clearLabel?: string;");
+    expect(input).toContain('clearLabel = "Clear selection"');
+    expect(input).toContain("aria-label={clearLabel}");
   });
   it("projects Button without mutating the shared model or its framework filters", () => {
     const group = projectStyledOutputComponentGroup(buttonStyledContract);
@@ -219,6 +336,9 @@ describe("Svelte Styled typed projection", () => {
     expect(toaster).toContain("peek={peek}");
     expect(toaster).toContain("style={style}");
     expect(toaster).not.toContain("viewportStyle");
+    expect(toaster).toContain("closeLabel?: string");
+    expect(toaster).toContain('closeLabel = "Close notification"');
+    expect(toaster.match(/aria-label=\{closeLabel\}/g)).toHaveLength(6);
     expect(files.filter((file) => file.content.includes('import "./styles.css";'))).toHaveLength(1);
     expect(files.find((file) => file.relativePath === "toast/styles.css")!.content).toBe(
       group.styles!.content.join("\n") + "\n",

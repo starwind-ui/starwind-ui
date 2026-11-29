@@ -10,8 +10,7 @@
   const attachRef = createAttachRef<HTMLDivElement>(() => ref);
 </script>
 
-<div {...rest} data-sw-carousel-item=""
-  role="group"
-  aria-roledescription="slide" data-sw-part="item" {@attach attachRef}>
+<div aria-roledescription="slide" {...rest} data-sw-carousel-item=""
+  role="group" data-sw-part="item" {@attach attachRef}>
   {@render children?.()}
 </div>

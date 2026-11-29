@@ -14,12 +14,18 @@ type Props = HTMLAttributes<"div"> & {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  mobileLabel?: string;
+  mobileDescriptionLabel?: string;
+  closeLabel?: string;
 };
 
 const {
   side = "left",
   variant = "sidebar",
   collapsible = "offcanvas",
+  mobileLabel = "Sidebar",
+  mobileDescriptionLabel = "Mobile navigation sidebar",
+  closeLabel = "Close sheet",
   class: className,
   ...rest
 } = Astro.props;
@@ -66,6 +72,7 @@ const mobileStyle = { "--sidebar-width": "18rem" };
       <Sheet class="md:hidden" data-sidebar="mobile" data-slot="sidebar-mobile">
         <SheetContent
           side={side}
+          closeLabel={closeLabel}
           class={sidebarMobileContent()}
           style={mobileStyle}
           data-sw-sidebar-side={side}
@@ -73,9 +80,9 @@ const mobileStyle = { "--sidebar-width": "18rem" };
           data-slot="sidebar-mobile-content"
         >
           <SheetHeader class="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
+            <SheetTitle>{mobileLabel}</SheetTitle>
 
-            <SheetDescription>Mobile navigation sidebar</SheetDescription>
+            <SheetDescription>{mobileDescriptionLabel}</SheetDescription>
           </SheetHeader>
 
           <div class="flex h-full w-full flex-col">

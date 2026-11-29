@@ -20,6 +20,10 @@ type Props = ComponentProps<typeof PopoverContent> &
           disabled?: boolean;
         }
     )[];
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
     initial?: import("@starwind-ui/astro/color-picker").ColorPickerRenderProjection;
   };
 
@@ -36,6 +40,10 @@ const {
   exitMotion = "fade",
   portalContainer,
   disablePortal = false,
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
   ...rest
 } = Astro.props;
 ---
@@ -63,6 +71,10 @@ const {
       formatControl={formatControl}
       formats={formats}
       swatches={swatches}
+      eyeDropperLabel={eyeDropperLabel}
+      swatchesLabel={swatchesLabel}
+      clearLabel={clearLabel}
+      formatLabel={formatLabel}
     />
   </slot>
 </PopoverContent>

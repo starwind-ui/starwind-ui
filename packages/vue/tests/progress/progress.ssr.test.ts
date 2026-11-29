@@ -24,7 +24,7 @@ describe("Vue Progress SSR", () => {
     const first = await render();
     expect(await render()).toBe(first);
     expect(first).toContain(
-      '<div class="progress-root" data-review="server" data-sw-progress data-value="80" data-min="20" data-max="200" role="progressbar">',
+      '<div class="progress-root" data-review="server" data-sw-progress data-value="80" data-min="20" data-max="200" role="progressbar" aria-valuemin="20" aria-valuemax="200" aria-valuenow="80">',
     );
     expect(first).toContain(
       '<span class="progress-label" data-sw-progress-label role="presentation">',
@@ -53,6 +53,8 @@ describe("Vue Progress SSR", () => {
 
     expect(html).toMatch(/data-sw-progress[^>]+data-indeterminate(?:="")?(?:\s|>)/);
     expect(html).not.toContain("data-value=");
+    expect(html).not.toContain("aria-valuenow=");
+    expect(html).toContain('aria-valuemin="0" aria-valuemax="100"');
     expect(html).toContain('aria-label="Upload progress"');
     expect(html).toMatch(
       /<span id="custom-value" data-sw-progress-value data-preserve-text(?:="")? aria-hidden="true">[\s\S]*Waiting[\s\S]*<\/span>/,

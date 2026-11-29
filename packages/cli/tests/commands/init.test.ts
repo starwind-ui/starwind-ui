@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PATHS } from "../../src/utils/constants.js";
+import { ASTRO_PACKAGES, MIN_ASTRO_VERSION, PATHS } from "../../src/utils/constants.js";
 
 vi.mock("@clack/prompts", () => ({
   intro: vi.fn(),
@@ -56,6 +56,10 @@ import * as astroReactIntegration from "../../src/utils/astro-react-integration.
 import * as astroVueIntegration from "../../src/utils/astro-vue-integration.js";
 import * as config from "../../src/utils/config.js";
 import { CONFIG_SCHEMA_V2_URL } from "../../src/utils/config.js";
+import {
+  resetCatalogDependencyWarnings,
+  warnCatalogDependencies,
+} from "../../src/utils/dependency-resolver.js";
 import * as env from "../../src/utils/env.js";
 import { PRIVATE_VUE_FRAMEWORK_TARGET_POLICY } from "../../src/utils/framework-target-policy.js";
 import * as fsUtils from "../../src/utils/fs.js";
@@ -1333,6 +1337,95 @@ describe("init command", () => {
     expect(JSON.stringify(mockInstallDependencies.mock.calls)).not.toContain(
       JSON.stringify(CURRENT_ASTRO_SPEC),
     );
+  });
+
+  function mockCatalogProject(
+    projectPackage: Record<string, unknown>,
+    installedVersions: Record<string, string>,
+  ) {
+    mockReadJsonFile.mockImplementation(async (filePath: string) => {
+      if (filePath === "package.json") return projectPackage;
+      const name = /^node_modules\/(.+)\/package\.json$/.exec(filePath)?.[1];
+      const version = name ? installedVersions[name] : undefined;
+      if (version) return { version };
+      throw new Error(`missing ${filePath}`);
+    });
+  }
+
+  function catalogWarnings(): string[] {
+    return vi
+      .mocked(clackPrompts.log.warn)
+      .mock.calls.map(([message]) => String(message))
+      .filter((message) => message.includes("catalog"));
+  }
+
+  it.each([
+    ["meets", runtimePackage.version, []],
+    [
+      "falls below",
+      "1.5.0",
+      [
+        `@starwind-ui/astro 1.5.0 from the pnpm catalog "frontend" is too old. Set it to ${runtimePackage.version} or newer in that catalog, then run pnpm install.`,
+      ],
+    ],
+  ])(
+    "keeps a catalog adapter whose installed version %s the requirement",
+    async (_case, installedVersion, expectedWarnings) => {
+      mockCatalogProject(
+        { dependencies: { "@starwind-ui/astro": "catalog:frontend", astro: "^7.0.0" } },
+        { "@starwind-ui/astro": installedVersion },
+      );
+      vi.mocked(clackPrompts.log.warn).mockClear();
+      resetCatalogDependencyWarnings();
+
+      await init(false, { defaults: true, packageManager: "pnpm" });
+
+      expect(mockInstallDependencies.mock.calls).toEqual([
+        [ASTRO_SETUP_REQUIREMENTS, "pnpm", false, false],
+      ]);
+      expect(catalogWarnings()).toEqual(expectedWarnings);
+    },
+  );
+
+  it("leaves the adapter notice for add to print when init runs inside add", async () => {
+    mockCatalogProject(
+      { dependencies: { "@starwind-ui/astro": "catalog:", astro: "^7.0.0" } },
+      { "@starwind-ui/astro": "1.5.0" },
+    );
+    vi.mocked(clackPrompts.log.warn).mockClear();
+    resetCatalogDependencyWarnings();
+
+    await init(true, { defaults: true, packageManager: "pnpm" });
+
+    expect(catalogWarnings()).toEqual([]);
+    warnCatalogDependencies([], "pnpm");
+    expect(catalogWarnings()).toEqual([
+      `@starwind-ui/astro 1.5.0 from your pnpm catalog is too old. Set it to ${runtimePackage.version} or newer in your catalog, then run pnpm install.`,
+    ]);
+  });
+
+  it("keeps catalog setup packages and a catalog Astro out of the install", async () => {
+    mockCatalogProject(
+      {
+        dependencies: { astro: "catalog:" },
+        devDependencies: { tailwindcss: "catalog:", "tailwind-merge": "catalog:" },
+      },
+      { astro: "4.16.0", "tailwind-merge": "3.7.1" },
+    );
+    vi.mocked(clackPrompts.log.warn).mockClear();
+    resetCatalogDependencyWarnings();
+
+    await init(false, { defaults: true, framework: "astro", packageManager: "pnpm" });
+
+    const installed = mockInstallDependencies.mock.calls.flatMap(([packages]) => packages);
+    expect(installed).not.toContain(ASTRO_PACKAGES.core);
+    expect(installed.some((spec) => /^(astro|tailwindcss|tailwind-merge)@/.test(spec))).toBe(false);
+    expect(installed).toContain(CURRENT_ASTRO_SPEC);
+    expect(installed).toContain("@tailwindcss/vite@^4");
+    expect(catalogWarnings()).toEqual([
+      `astro 4.16.0 from your pnpm catalog is too old. Set it to ${MIN_ASTRO_VERSION} or newer in your catalog, then run pnpm install.`,
+      "Starwind could not find the installed version of tailwindcss. Make sure your pnpm catalog has a version that matches ^4, then run pnpm install.",
+    ]);
   });
 
   it("requires an explicit framework when defaults cannot identify the project", async () => {

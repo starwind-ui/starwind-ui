@@ -272,7 +272,7 @@
       "id": "runtime.catalog",
       "label": "@starwind-ui/runtime",
       "kind": "aggregate",
-      "gzipBytes": 138316
+      "gzipBytes": 138862
     },
     {
       "id": "runtime.chart",
@@ -290,13 +290,13 @@
       "id": "runtime.init-starwind",
       "label": "@starwind-ui/runtime/init-starwind",
       "kind": "aggregate",
-      "gzipBytes": 136909
+      "gzipBytes": 137457
     },
     {
       "id": "runtime.root",
       "label": "@starwind-ui/runtime root",
       "kind": "aggregate",
-      "gzipBytes": 138316
+      "gzipBytes": 138862
     },
     {
       "id": "vue.accordion",

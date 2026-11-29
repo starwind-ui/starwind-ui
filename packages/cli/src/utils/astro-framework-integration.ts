@@ -9,7 +9,9 @@ import {
   meetsIntegrationPolicyFloor,
   resolveAstroMajor,
   type SupportedAstroMajor,
+  withCatalogParentLookup,
 } from "./astro-integration-version.js";
+import { deferCatalogNotices, excludeCatalogDependencies } from "./dependency-resolver.js";
 import { readJsonFile } from "./fs.js";
 import type { HostProjectPreparation } from "./host-project.js";
 import { installDependencies, type PackageManager } from "./package-manager.js";
@@ -192,7 +194,7 @@ export function createAstroFrameworkIntegration(spec: AstroFrameworkIntegrationS
     const integrationRange = ASTRO_INTEGRATION_RANGES[packageName][astroMajor];
     const needsIntegration = !meetsIntegrationPolicyFloor(
       dependencies[packageName],
-      await readInstalledVersion(packageName),
+      await withCatalogParentLookup(readInstalledVersion, dependencies)(packageName),
       integrationRange,
     );
     if (needsIntegration) {
@@ -261,8 +263,11 @@ export function createAstroFrameworkIntegration(spec: AstroFrameworkIntegrationS
     packageManager?: PackageManager,
   ): Promise<AstroIntegrationSetupOutcome> {
     if (preparation.status === "ready") return { status: "ready" };
-    if (preparation.packages.length > 0) {
-      await installDependencies(preparation.packages, packageManager);
+    // A catalog entry stays as it is. The caller prints its notice.
+    const packages = await excludeCatalogDependencies(preparation.packages);
+    deferCatalogNotices(packages.catalogNotices);
+    if (packages.dependencies.length > 0) {
+      await installDependencies(packages.dependencies, packageManager);
     }
     if (!(await setupConfig())) {
       throw new Error(

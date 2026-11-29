@@ -30,6 +30,10 @@ type Props = {
         disabled?: boolean;
       }
   )[];
+  eyeDropperLabel?: string;
+  swatchesLabel?: string;
+  clearLabel?: string;
+  formatLabel?: string;
   initial?: import("@starwind-ui/astro/color-picker").ColorPickerRenderProjection;
 };
 
@@ -42,6 +46,10 @@ const {
   formatControl = "select",
   formats = ["hex", "rgb", "hsl", "hsb"],
   swatches = [],
+  eyeDropperLabel = "Pick a color from the screen",
+  swatchesLabel = "Suggested colors",
+  clearLabel = "Clear",
+  formatLabel = "Color format",
 } = Astro.props;
 
 const isSwatchDescriptor = (
@@ -69,7 +77,7 @@ const hasSwatchesAttribute = normalizedSwatches.length > 0 ? "true" : "false";
     showEyeDropper && (
       <ColorPickerEyeDropper
         initial={initial?.eyeDropperTrigger.initial}
-        aria-label="Pick a color from the screen"
+        aria-label={eyeDropperLabel}
       >
         <ColorPicker class="size-4" aria-hidden="true" />
       </ColorPickerEyeDropper>
@@ -85,6 +93,7 @@ const hasSwatchesAttribute = normalizedSwatches.length > 0 ? "true" : "false";
     formats={formats}
     portalContainer={portalContainer}
     disablePortal={disablePortal}
+    formatLabel={formatLabel}
     class="min-w-0 flex-1"
   />
 </div>
@@ -100,7 +109,7 @@ const hasSwatchesAttribute = normalizedSwatches.length > 0 ? "true" : "false";
 
   {
     normalizedSwatches.length > 0 && (
-      <ColorPickerSwatchGroup initial={initial?.swatchGroup.initial} aria-label="Suggested colors">
+      <ColorPickerSwatchGroup initial={initial?.swatchGroup.initial} aria-label={swatchesLabel}>
         {normalizedSwatches.map((swatch) => (
           <ColorPickerSwatch
             initial={initial}
@@ -113,7 +122,5 @@ const hasSwatchesAttribute = normalizedSwatches.length > 0 ? "true" : "false";
     )
   }
 
-  <ColorPickerClear initial={initial?.clear.initial} aria-label="Clear color">
-    Clear
-  </ColorPickerClear>
+  <ColorPickerClear initial={initial?.clear.initial}>{clearLabel}</ColorPickerClear>
 </div>

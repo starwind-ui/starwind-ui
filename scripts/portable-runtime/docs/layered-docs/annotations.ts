@@ -198,6 +198,14 @@ export const styledDocsAnnotations: Record<string, StyledDocsAnnotation> = {
           showEyeDropper: { description: "Shows the EyeDropper trigger when supported." },
           showValueText: { description: "Shows the formatted value beside the trigger swatch." },
           swatches: { description: "Adds suggested colors to the default editor." },
+          openLabel: {
+            description:
+              'Sets the accessible label of the trigger. The open color editor takes its name from the trigger too. Defaults to "Open color picker". With `label="Brand"`, the default is "Open brand picker".',
+          },
+          clearLabel: {
+            description:
+              'Sets the text of the built-in Clear button. The text is also its accessible name. Defaults to "Clear".',
+          },
         },
       },
       ColorPickerTrigger: {
@@ -208,6 +216,10 @@ export const styledDocsAnnotations: Record<string, StyledDocsAnnotation> = {
       ColorPickerContent: {
         props: {
           showEyeDropper: { description: "Shows the EyeDropper trigger when supported." },
+          clearLabel: {
+            description:
+              'Sets the text of the built-in Clear button. The text is also its accessible name. Defaults to "Clear".',
+          },
         },
       },
       ColorPickerChannelSlider: {
@@ -986,7 +998,7 @@ export const primitiveDocsEnrichment: Record<string, PrimitiveDocsEnrichment> = 
       {
         title: "Accessibility",
         content:
-          "Area and channel controls expose native range inputs for keyboard operation. Swatches are native buttons with selected state reflected through `aria-pressed`. Give FormatSelect an accessible label; for FormatControl, label the nested Select Trigger and let Select own combobox and listbox semantics. Supply localized value and color descriptions with `getAriaValueText`, `getAreaRoleDescription`, and `getColorDescription` when the defaults do not fit your interface.",
+          "Area and channel controls expose native range inputs for keyboard operation. Swatches are native buttons with selected state reflected through `aria-pressed`. Give FormatSelect an accessible label; for FormatControl, label the nested Select Trigger and let Select own combobox and listbox semantics. Translate the announced English text with `emptyLabel`, `areaRoleDescriptionLabel`, and the channel name options such as `hueLabel` and `alphaLabel`. Set `locale` to format the numbers. For full control, use `getAriaValueText`, `getAreaRoleDescription`, and `getColorDescription`.",
       },
     ],
     authoredExamples: colorPickerPrimitiveDocsAuthoredExamples,
@@ -1093,6 +1105,20 @@ export const primitiveDocsEnrichment: Record<string, PrimitiveDocsEnrichment> = 
       getAriaValueText: "Customizes accessible range value text.",
       getAreaRoleDescription: "Customizes the color-area role description.",
       getColorDescription: "Customizes the accessible description of a color.",
+      emptyLabel:
+        'Sets the text for an empty value in server-rendered markup. Defaults to "Empty".',
+      areaRoleDescriptionLabel:
+        'Sets the role description of the color area. Defaults to "2D Slider".',
+      hueLabel: 'Sets the name announced for the hue channel. Defaults to "Hue".',
+      saturationLabel:
+        'Sets the name announced for the saturation channel. Defaults to "Saturation".',
+      brightnessLabel:
+        'Sets the name announced for the brightness channel. Defaults to "Brightness".',
+      lightnessLabel: 'Sets the name announced for the lightness channel. Defaults to "Lightness".',
+      redLabel: 'Sets the name announced for the red channel. Defaults to "Red".',
+      greenLabel: 'Sets the name announced for the green channel. Defaults to "Green".',
+      blueLabel: 'Sets the name announced for the blue channel. Defaults to "Blue".',
+      alphaLabel: 'Sets the name announced for the alpha channel. Defaults to "Alpha".',
       onValueChange: "Receives cancellable continuous value-change details before commit.",
       onValueCommitted: "Receives the accepted value when an interaction commits.",
       onFormatChange: "Receives the accepted format after it changes.",
@@ -1113,7 +1139,7 @@ export const primitiveDocsEnrichment: Record<string, PrimitiveDocsEnrichment> = 
       setReadOnly: "Updates readonly state across editable parts.",
       setName: "Updates the hidden input's form field name.",
       setOptions:
-        "Refreshes mutable locale, direction, accessibility, alpha, empty, and form options.",
+        "Refreshes mutable locale, label, direction, accessibility, alpha, empty, and form options.",
     },
   },
   checkbox: {

@@ -4,6 +4,7 @@ import type {
   AdapterColorPickerPartName,
 } from "../../primitive-output-model/index.js";
 import {
+  colorPickerLabelOptions,
   colorPickerLiveOptions,
   printColorPickerConnection,
 } from "../../shared-recipes/color-picker/connection.js";
@@ -194,6 +195,7 @@ function printRoot(facts: AdapterColorPickerFacts): string {
   requireColorPickerModelOwnership(Object.values(facts.controlledness.states));
   const props = facts.props;
   const root = facts.parts.root;
+  const labels = colorPickerLabelOptions(facts);
   const createInitial = facts.initialStateProjection.createFunction;
   const projectInitial = facts.initialStateProjection.projectFunction;
   return `<script setup lang="ts">
@@ -231,6 +233,7 @@ const props = withDefaults(defineProps<{
   getAriaValueText?: ColorPickerOptions["getAriaValueText"];
   getAreaRoleDescription?: ColorPickerOptions["getAreaRoleDescription"];
   getColorDescription?: ColorPickerOptions["getColorDescription"];
+${labels.map((name) => `  ${name}?: string;`).join("\n")}
 }>(), {
   defaultValue: ${props.defaultValue.defaultValue},
   alpha: ${props.alpha.defaultValue},
@@ -269,6 +272,7 @@ const initialState = computed(() => ${createInitial}({
   getAriaValueText: props.getAriaValueText,
   getAreaRoleDescription: props.getAreaRoleDescription,
   getColorDescription: props.getColorDescription,
+${labels.map((name) => `  ${name}: props.${name},`).join("\n")}
 }));
 provide(ColorPickerRootContext, { initialState });
 const initialRootProjection = ${projectInitial}(initialState.value, { part: "root" });

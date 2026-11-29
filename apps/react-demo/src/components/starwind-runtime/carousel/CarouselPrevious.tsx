@@ -21,13 +21,7 @@ function CarouselPrevious(props: CarouselPreviousProps) {
       {...rest}
       data-slot="carousel-previous"
     >
-      {children ?? (
-        <>
-          <ChevronLeft className="rotate-(--sw-carousel-icon-turn)" aria-hidden={true} />
-
-          <span className="sr-only">Previous slide</span>
-        </>
-      )}
+      {children ?? <ChevronLeft className="rotate-(--sw-carousel-icon-turn)" aria-hidden={true} />}
     </CarouselPrimitive.Previous>
   );
 }

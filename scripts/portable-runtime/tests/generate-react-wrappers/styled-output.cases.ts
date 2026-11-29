@@ -327,6 +327,11 @@ export function defineReactStyledOutputTests(getTempRoot: GetTempRoot): void {
     expect(compactCode(carouselNext)).toContain(
       compactCode("className={carouselControl({ variant, size, class: controlClassName })}"),
     );
+    // Icon-only controls take their name from one aria-label that a consumer can replace.
+    expect(carouselPrevious.indexOf('aria-label="Previous slide"')).toBeLessThan(
+      carouselPrevious.indexOf("{...rest}"),
+    );
+    expect(carouselPrevious).not.toContain("sr-only");
     expect(compactCode(carouselPrevious)).toContain(
       compactCode("const controlClassName = carouselPrevious({ class: className });"),
     );
@@ -364,6 +369,8 @@ export function defineReactStyledOutputTests(getTempRoot: GetTempRoot): void {
     expect(compactCode(toaster)).toContain(
       compactCode('import ToastPrimitive from "@starwind-ui/react/toast";'),
     );
+    expect(toaster).toContain('closeLabel = "Close notification"');
+    expect(toaster.match(/aria-label=\{closeLabel\}/g)).toHaveLength(6);
 
     const outputTree = await readGeneratedTree(outputRoot);
     const directRuntimeRefs = Object.entries(outputTree)

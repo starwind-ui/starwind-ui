@@ -143,6 +143,16 @@ export type ColorPickerRootProps = Omit<
   getAriaValueText?: ColorPickerOptions["getAriaValueText"];
   getAreaRoleDescription?: ColorPickerOptions["getAreaRoleDescription"];
   getColorDescription?: ColorPickerOptions["getColorDescription"];
+  emptyLabel?: string;
+  areaRoleDescriptionLabel?: string;
+  hueLabel?: string;
+  saturationLabel?: string;
+  brightnessLabel?: string;
+  lightnessLabel?: string;
+  redLabel?: string;
+  greenLabel?: string;
+  blueLabel?: string;
+  alphaLabel?: string;
   onValueChange?: (value: ColorPickerColor | null, details: ColorPickerValueChangeDetails) => void;
   onValueCommitted?: (
     value: ColorPickerColor | null,
@@ -169,6 +179,16 @@ const ColorPickerRoot = React.forwardRef<React.ElementRef<"div">, ColorPickerRoo
       getAriaValueText,
       getAreaRoleDescription,
       getColorDescription,
+      emptyLabel,
+      areaRoleDescriptionLabel,
+      hueLabel,
+      saturationLabel,
+      brightnessLabel,
+      lightnessLabel,
+      redLabel,
+      greenLabel,
+      blueLabel,
+      alphaLabel,
       onValueChange,
       onValueCommitted,
       onFormatChange,
@@ -202,6 +222,16 @@ const ColorPickerRoot = React.forwardRef<React.ElementRef<"div">, ColorPickerRoo
       getAriaValueText,
       getAreaRoleDescription,
       getColorDescription,
+      emptyLabel,
+      areaRoleDescriptionLabel,
+      hueLabel,
+      saturationLabel,
+      brightnessLabel,
+      lightnessLabel,
+      redLabel,
+      greenLabel,
+      blueLabel,
+      alphaLabel,
       onValueChange,
       onValueCommitted,
       onFormatChange,
@@ -239,6 +269,16 @@ const ColorPickerRoot = React.forwardRef<React.ElementRef<"div">, ColorPickerRoo
           getAriaValueText,
           getAreaRoleDescription,
           getColorDescription,
+          emptyLabel,
+          areaRoleDescriptionLabel,
+          hueLabel,
+          saturationLabel,
+          brightnessLabel,
+          lightnessLabel,
+          redLabel,
+          greenLabel,
+          blueLabel,
+          alphaLabel,
         }),
       [
         acceptedValue,
@@ -255,6 +295,16 @@ const ColorPickerRoot = React.forwardRef<React.ElementRef<"div">, ColorPickerRoo
         getAriaValueText,
         getAreaRoleDescription,
         getColorDescription,
+        emptyLabel,
+        areaRoleDescriptionLabel,
+        hueLabel,
+        saturationLabel,
+        brightnessLabel,
+        lightnessLabel,
+        redLabel,
+        greenLabel,
+        blueLabel,
+        alphaLabel,
       ],
     );
     const contextValue = React.useMemo(() => ({ initialState }), [initialState]);
@@ -322,6 +372,16 @@ const ColorPickerRoot = React.forwardRef<React.ElementRef<"div">, ColorPickerRoo
       getAriaValueText,
       getAreaRoleDescription,
       getColorDescription,
+      emptyLabel,
+      areaRoleDescriptionLabel,
+      hueLabel,
+      saturationLabel,
+      brightnessLabel,
+      lightnessLabel,
+      redLabel,
+      greenLabel,
+      blueLabel,
+      alphaLabel,
     ]);
 
     const initialRootProjectionRef = React.useRef<ColorPickerInitialPartProjection | undefined>(
@@ -497,7 +557,17 @@ function connectColorPicker(root: HTMLElement, transport: ColorPickerConnectionT
       Object.is(next.dir, applied.dir) &&
       Object.is(next.getAriaValueText, applied.getAriaValueText) &&
       Object.is(next.getAreaRoleDescription, applied.getAreaRoleDescription) &&
-      Object.is(next.getColorDescription, applied.getColorDescription)
+      Object.is(next.getColorDescription, applied.getColorDescription) &&
+      Object.is(next.emptyLabel, applied.emptyLabel) &&
+      Object.is(next.areaRoleDescriptionLabel, applied.areaRoleDescriptionLabel) &&
+      Object.is(next.hueLabel, applied.hueLabel) &&
+      Object.is(next.saturationLabel, applied.saturationLabel) &&
+      Object.is(next.brightnessLabel, applied.brightnessLabel) &&
+      Object.is(next.lightnessLabel, applied.lightnessLabel) &&
+      Object.is(next.redLabel, applied.redLabel) &&
+      Object.is(next.greenLabel, applied.greenLabel) &&
+      Object.is(next.blueLabel, applied.blueLabel) &&
+      Object.is(next.alphaLabel, applied.alphaLabel)
     )
       return;
     if (!Object.is(next.disabled, applied.disabled)) owner.setDisabled(next.disabled ?? false);
@@ -513,6 +583,16 @@ function connectColorPicker(root: HTMLElement, transport: ColorPickerConnectionT
       getColorDescription: next.getColorDescription,
       locale: next.locale ?? null,
       required: next.required ?? false,
+      emptyLabel: next.emptyLabel ?? null,
+      areaRoleDescriptionLabel: next.areaRoleDescriptionLabel ?? null,
+      hueLabel: next.hueLabel ?? null,
+      saturationLabel: next.saturationLabel ?? null,
+      brightnessLabel: next.brightnessLabel ?? null,
+      lightnessLabel: next.lightnessLabel ?? null,
+      redLabel: next.redLabel ?? null,
+      greenLabel: next.greenLabel ?? null,
+      blueLabel: next.blueLabel ?? null,
+      alphaLabel: next.alphaLabel ?? null,
     });
     applied = next;
   }

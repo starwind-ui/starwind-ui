@@ -60,6 +60,12 @@ function templateBlock(selector: string): string {
   return tailwindConfig.slice(start, tailwindConfig.indexOf("\n}", start) + 1);
 }
 
+describe("heading font in the CLI template", () => {
+  it("maps the heading font to the sans font in @theme inline", () => {
+    expect(templateBlock("@theme inline")).toContain("  --font-heading: var(--font-sans);\n");
+  });
+});
+
 describe("sidebar tokens", () => {
   const sidebarLinePattern = /^\s*--(?:color-)?sidebar[\w-]*:[^\n]*\n/gm;
   const withoutSidebar = tailwindConfig.replace(sidebarLinePattern, "");

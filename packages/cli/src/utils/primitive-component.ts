@@ -13,7 +13,10 @@ import {
   updateConfig,
 } from "./config.js";
 import { PATHS } from "./constants.js";
-import { filterUninstalledDependencies } from "./dependency-resolver.js";
+import {
+  filterUninstalledDependencies,
+  partitionCatalogBlockedItems,
+} from "./dependency-resolver.js";
 import {
   type CliFrameworkTarget,
   type FrameworkTargetPolicy,
@@ -262,12 +265,34 @@ export async function installPrimitiveComponents<TFramework extends CliFramework
     writableArtifacts.push(artifact);
   }
 
-  if (writableArtifacts.length === 0) {
+  // A primitive that needs a newer version than its catalog holds is not written.
+  const catalogPartition = await partitionCatalogBlockedItems(writableArtifacts, {
+    getName: (artifact) => artifact.component,
+    getRequirements: (artifact) => artifact.packageRequirements,
+  });
+
+  for (const { item, reason } of catalogPartition.blocked) {
+    summary.skipped.push({
+      error: reason,
+      name: item.component,
+      status: "skipped",
+      version: item.version,
+    });
+  }
+
+  const retainedArtifacts = catalogPartition.retained;
+
+  if (retainedArtifacts.length === 0) {
     return summary;
   }
 
+  // The CLI never installs a catalog package, so its ranges cannot conflict.
   const packageRequirements = dedupePackageRequirements(
-    writableArtifacts.flatMap((artifact) => artifact.packageRequirements),
+    retainedArtifacts.flatMap((artifact) =>
+      artifact.packageRequirements.filter(
+        (requirement) => !catalogPartition.catalogPackages.has(requirement.name),
+      ),
+    ),
   );
   const packagesToInstall = await filterUninstalledDependencies(
     packageRequirements.map(formatPackageRequirement),
@@ -277,7 +302,7 @@ export async function installPrimitiveComponents<TFramework extends CliFramework
     await installDependenciesWithProgress(packagesToInstall, options.packageManager);
   }
 
-  for (const artifact of writableArtifacts) {
+  for (const artifact of retainedArtifacts) {
     const files = plannedFiles.get(artifact)!;
     await writePreparedPrimitiveFiles(files);
     summary.installed.push({
@@ -739,8 +764,32 @@ async function finalizePrimitiveUpdatePackagePlan<TFramework extends CliFramewor
 ): Promise<void> {
   if (plan.updates.length === 0) return;
 
+  // An update that needs a newer version than its catalog holds keeps its files and version.
+  const catalogPartition = await partitionCatalogBlockedItems(plan.updates, {
+    getName: (item) => item.component.name,
+    getRequirements: (item) => item.packageRequirements,
+  });
+
+  for (const { item, reason } of catalogPartition.blocked) {
+    plan.skipped.push({
+      delivery: item.delivery,
+      error: reason,
+      name: item.component.name,
+      newVersion: item.newVersion,
+      oldVersion: item.oldVersion,
+      status: "skipped",
+    });
+  }
+  plan.updates = catalogPartition.retained;
+  if (plan.updates.length === 0) return;
+
+  // The CLI never installs a catalog package, so its ranges cannot conflict.
   plan.packageRequirements = dedupePackageRequirements(
-    plan.updates.flatMap((item) => item.packageRequirements),
+    plan.updates.flatMap((item) =>
+      item.packageRequirements.filter(
+        (requirement) => !catalogPartition.catalogPackages.has(requirement.name),
+      ),
+    ),
   );
   plan.packagesToInstall = await filterUninstalledDependencies(
     plan.packageRequirements.map(formatPackageRequirement),

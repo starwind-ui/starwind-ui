@@ -49,9 +49,4 @@
       d={"M9 4l0 16"}
     />
   </svg>{/if}
-  <span
-    class={"sr-only"}
-  >
-    Toggle Sidebar
-  </span>
 </SidebarTrigger>

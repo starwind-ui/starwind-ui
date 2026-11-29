@@ -831,14 +831,12 @@ export async function verifyAstroMediaOverlayCases({ page, serverMode = "preview
     .evaluate((content) => {
       const closeButtons = Array.from(content.querySelectorAll('[data-slot="sheet-close"]'));
       const defaultClose = closeButtons[0];
-      const label = defaultClose?.querySelector("span");
 
       return {
         closeCount: closeButtons.length,
         defaultCloseAriaHidden: defaultClose?.getAttribute("aria-hidden"),
-        defaultCloseName: defaultClose?.textContent?.replace(/\s+/g, " ").trim(),
-        labelClassName: label?.getAttribute("class"),
-        labelText: label?.textContent?.trim(),
+        defaultCloseName: defaultClose?.getAttribute("aria-label"),
+        hiddenText: defaultClose?.textContent?.replace(/\s+/g, " ").trim(),
       };
     });
   if (
@@ -862,11 +860,10 @@ export async function verifyAstroMediaOverlayCases({ page, serverMode = "preview
     sheetCloseState.closeCount !== 1 ||
     sheetCloseState.defaultCloseAriaHidden !== null ||
     sheetCloseState.defaultCloseName !== "Close sheet" ||
-    sheetCloseState.labelText !== "Close sheet" ||
-    sheetCloseState.labelClassName?.includes("sr-only") !== true
+    sheetCloseState.hiddenText !== ""
   ) {
     throw new Error(
-      `Expected Astro Sheet to expose one icon close button with a visually hidden label, got ${JSON.stringify(
+      `Expected Astro Sheet to expose one icon close button named by aria-label, got ${JSON.stringify(
         sheetCloseState,
       )}.`,
     );

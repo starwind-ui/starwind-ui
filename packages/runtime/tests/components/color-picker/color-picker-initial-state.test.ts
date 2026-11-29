@@ -3,8 +3,10 @@ import { parseColor } from "../../../src/components/color-picker/color-picker";
 import {
   COLOR_PICKER_INITIAL_OWNERSHIP_ATTRIBUTE,
   COLOR_PICKER_INITIAL_PARTS,
+  type ColorPickerInitialChannel,
   type ColorPickerInitialPartRequest,
   createColorPickerInitialState,
+  formatColorPickerChannel,
   projectColorPickerInitialPart,
 } from "../../../src/components/color-picker/initial-state";
 
@@ -253,5 +255,25 @@ describe("Color Picker initial state projection", () => {
       attributes: { "data-unsupported": "" },
       properties: { hidden: true, disabled: true },
     });
+  });
+
+  it("names a channel outside the typed set with its capitalized name, as before label options", () => {
+    // Untyped framework input, such as a channel prop from plain markup, can name any channel.
+    const channel = "probe" as unknown as ColorPickerInitialChannel;
+    const state = createColorPickerInitialState({ value: "#336699", hueLabel: "Teinte" });
+    expect(
+      projectColorPickerInitialPart(state, { part: "channelSliderInput", channel }).attributes[
+        "aria-label"
+      ],
+    ).toBe("Probe");
+    expect(
+      projectColorPickerInitialPart(state, { part: "areaInput", axis: "x", xChannel: channel })
+        .attributes["aria-label"],
+    ).toBe("Probe");
+    expect(formatColorPickerChannel(channel, 7, "en")).toMatch(/^Probe /);
+    expect(
+      projectColorPickerInitialPart(state, { part: "channelSliderInput", channel: "hue" })
+        .attributes["aria-label"],
+    ).toBe("Teinte");
   });
 });

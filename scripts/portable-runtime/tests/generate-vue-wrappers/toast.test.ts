@@ -46,6 +46,8 @@ describe("generated Vue Toast Primitive", () => {
     expect(compactCode(source)).toContain(compactCode(':peek="peek"'));
     expect(compactCode(source)).toContain(compactCode('gap = "0.5rem"'));
     expect(compactCode(source)).toContain(compactCode('peek = "1rem"'));
+    expect(source).toContain('closeLabel = "Close notification"');
+    expect(source.match(/'aria-label': closeLabel/g)).toHaveLength(6);
     expect(() => assertVueSfcCompiles(source, "Toaster.vue")).not.toThrow();
   });
 

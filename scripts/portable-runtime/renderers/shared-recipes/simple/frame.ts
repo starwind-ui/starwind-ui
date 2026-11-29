@@ -43,6 +43,16 @@ export function renderSimpleRoot(
     .map((attr) => ops.attribute(attr.name, expression(attr.expression)))
     .join("\n");
   return ops
-    .frame({ kind, recipe, name, imports, fields, destructure, attrs, code })
+    .frame({
+      kind,
+      recipe,
+      name,
+      imports,
+      fields,
+      destructure,
+      attrs,
+      code,
+      helpers: recipe.helpers ?? "",
+    })
     .replace(/^[\t ]+$/gm, "");
 }

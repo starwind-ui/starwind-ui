@@ -19,6 +19,7 @@ const { disabled = false, value, ...rest } = Astro.props;
   data-disabled={disabled ? "" : undefined}
   data-value={value}
   disabled={disabled}
+  role="tab"
   type="button"
 >
   <slot />

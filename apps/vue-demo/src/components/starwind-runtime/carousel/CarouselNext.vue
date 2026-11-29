@@ -48,7 +48,6 @@ const controlClassName = computed(() => carouselNext({ class: className }));
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path d="M9 6l6 6l-6 6" />
       </svg>
-      <span class="sr-only"> Next slide </span>
     </slot>
   </CarouselPrimitive.CarouselNext>
 </template>

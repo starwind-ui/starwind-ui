@@ -9,6 +9,7 @@ import {
   buildInstallDependencyArgs,
   buildInstallDependencyCommands,
   detectPackageManager,
+  findProjectPackageManager,
   installDependencies,
   installDependenciesWithProgress,
   isPnpmWorkspaceRoot,
@@ -378,5 +379,34 @@ describe("package manager detection", () => {
 
     vi.unstubAllEnvs();
     rmSync(cwd, { recursive: true, force: true });
+  });
+});
+
+describe("findProjectPackageManager", () => {
+  let root: string;
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "starwind-find-pm-"));
+  });
+
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  it("finds the lockfile at a workspace root above the app", () => {
+    const app = join(root, "apps", "web");
+    mkdirSync(app, { recursive: true });
+    writeFileSync(join(root, "pnpm-lock.yaml"), "", "utf-8");
+
+    expect(findProjectPackageManager(app)).toBe("pnpm");
+  });
+
+  it("prefers the nearest lockfile", () => {
+    const app = join(root, "app");
+    mkdirSync(app, { recursive: true });
+    writeFileSync(join(root, "pnpm-lock.yaml"), "", "utf-8");
+    writeFileSync(join(app, "bun.lock"), "", "utf-8");
+
+    expect(findProjectPackageManager(app)).toBe("bun");
   });
 });

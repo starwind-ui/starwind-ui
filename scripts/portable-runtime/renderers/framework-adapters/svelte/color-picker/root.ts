@@ -1,6 +1,7 @@
 import { requireColorPickerModelOwnership } from "../../../primitive-output-model/color-picker.js";
 import type { AdapterColorPickerFacts } from "../../../primitive-output-model/index.js";
 import {
+  colorPickerLabelOptions,
   colorPickerLiveOptions,
   printColorPickerConnection,
 } from "../../../shared-recipes/color-picker/connection.js";
@@ -14,6 +15,7 @@ export function printColorPickerRoot(f: AdapterColorPickerFacts): string {
     { authority: "runtime-binding", defaultValue: "resetValue", format: "resetFormat" },
   );
   requireColorPickerModelOwnership(Object.values(f.controlledness.states));
+  const labels = colorPickerLabelOptions(f).join(", ");
   if (
     !f.events.valueChange.cancelable ||
     f.events.valueChange.callbackTiming !== "before-state-commit"
@@ -26,7 +28,7 @@ export function printColorPickerRoot(f: AdapterColorPickerFacts): string {
   import type { HTMLAttributes } from "svelte/elements";
   import { setRoot, mergeProjection, type RootContext } from "./context.js";
   type Props = Omit<HTMLAttributes<HTMLDivElement>, keyof ColorPickerOptions | "children"> & ColorPickerOptions & { children?: Snippet; ref?: (element: HTMLDivElement | null) => void };
-  let { children, value = $bindable(), value: commandValue, format = $bindable(), format: commandFormat, defaultValue, alpha = true, allowEmpty = false, disabled = false, readOnly = false, name, form, required = false, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, onValueChange, onValueCommitted, onFormatChange, ref, ...rest }: Props = $props();
+  let { children, value = $bindable(), value: commandValue, format = $bindable(), format: commandFormat, defaultValue, alpha = true, allowEmpty = false, disabled = false, readOnly = false, name, form, required = false, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, ${labels}, onValueChange, onValueCommitted, onFormatChange, ref, ...rest }: Props = $props();
   const initialValue = untrack(() => value), initialFormat = untrack(() => format);
   const resetValue = untrack(() => ${seeds.defaultValue});
   const resetFormat = ${seeds.format};
@@ -35,7 +37,7 @@ export function printColorPickerRoot(f: AdapterColorPickerFacts): string {
   let acceptedFormat = $state<ColorPickerFormat>(initial.format);
   let requestRefresh = () => {};
   const context: RootContext = {
-    get initialState() { return createColorPickerInitialState({ value: acceptedValue, format: acceptedFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription }); },
+    get initialState() { return createColorPickerInitialState({ value: acceptedValue, format: acceptedFormat, alpha, allowEmpty, disabled, readOnly, name, form, required, locale, dir, getAriaValueText, getAreaRoleDescription, getColorDescription, ${labels} }); },
     register() { requestRefresh(); return () => requestRefresh(); },
     refresh() { requestRefresh(); },
   };

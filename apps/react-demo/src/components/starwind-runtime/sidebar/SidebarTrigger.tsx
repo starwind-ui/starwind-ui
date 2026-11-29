@@ -25,8 +25,6 @@ function SidebarTrigger(props: SidebarTriggerProps) {
         data-slot="sidebar-trigger"
       >
         {icon ?? <LayoutSidebar aria-hidden="true" />}
-
-        <span className="sr-only">Toggle Sidebar</span>
       </Button>
     </SidebarPrimitive.Trigger>
   );

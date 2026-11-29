@@ -5,6 +5,10 @@ import { add } from "../../src/commands/add.js";
 import * as initModule from "../../src/commands/init.js";
 import * as migrateModule from "../../src/commands/migrate.js";
 import * as config from "../../src/utils/config.js";
+import {
+  resetCatalogDependencyWarnings,
+  warnCatalogDependencies,
+} from "../../src/utils/dependency-resolver.js";
 import { PRIVATE_VUE_FRAMEWORK_TARGET_POLICY } from "../../src/utils/framework-target-policy.js";
 import * as fs from "../../src/utils/fs.js";
 import * as proRegistry from "../../src/utils/pro-registry.js";
@@ -852,6 +856,40 @@ describe("add command", () => {
     expect(mockLog.success).toHaveBeenCalledWith(
       expect.stringContaining("Successfully installed Pro registry components:"),
     );
+  });
+
+  it("prints one catalog notice per package across Pro and styled installs", async () => {
+    resetCatalogDependencyWarnings();
+    const notice = {
+      catalog: null,
+      installedVersion: "1.4.0",
+      name: "@starwind-ui/react",
+      state: "outdated" as const,
+    };
+    mockInstallProRegistryItems.mockImplementation(async () => {
+      warnCatalogDependencies([{ ...notice, range: "^1.5.0" }]);
+      return { installed: [], skipped: [], failed: [] };
+    });
+    mockInstallRuntimeComponents.mockImplementation(async () => {
+      warnCatalogDependencies([{ ...notice, range: "^1.6.0" }]);
+      return { installed: [], skipped: [], failed: [] };
+    });
+
+    await add(["button", "@starwind-pro/free-card"], {
+      framework: "react",
+      yes: true,
+      packageManager: "yarn",
+    });
+
+    const catalogNotices = mockLog.warn.mock.calls
+      .map(([message]) => String(message))
+      .filter((message) => message.includes("catalog"));
+    expect(catalogNotices).toEqual([
+      "@starwind-ui/react 1.4.0 from your yarn catalog is too old. Set it to a version that matches ^1.6.0 in your catalog, then run yarn install.",
+    ]);
+    const summaryOrder = mockLog.message.mock.invocationCallOrder.at(-1)!;
+    const noticeOrder = mockLog.warn.mock.invocationCallOrder.at(-1)!;
+    expect(noticeOrder).toBeGreaterThan(summaryOrder);
   });
 
   it("reports native Pro installed, skipped, and failed results", async () => {

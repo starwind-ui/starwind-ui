@@ -103,7 +103,7 @@ function renderStaticVariantIcon(variant: ToastVariant): RenderNode[] {
 
 function renderTemplateChildren(
   variantExpression = "variant",
-  options: { iconNodes?: RenderNode[]; itemVariantExpression?: string } = {},
+  options: { closeLabel?: boolean; iconNodes?: RenderNode[]; itemVariantExpression?: string } = {},
 ): RenderNode[] {
   const itemVariantExpression =
     options.itemVariantExpression ??
@@ -196,6 +196,9 @@ function renderTemplateChildren(
           part: "Close",
           attrs: [
             { name: "class", value: { type: "classVariant", variant: "toastClose" } },
+            ...(options.closeLabel
+              ? [{ name: "aria-label", value: { type: "variable" as const, name: "closeLabel" } }]
+              : []),
             { name: "data-slot", value: { type: "literal", value: "toast-close" } },
           ],
           children: [
@@ -220,6 +223,7 @@ function renderDefaultTemplate(variant: ToastVariant): RenderNode {
     part: "Template",
     attrs: [{ name: "variant", value: { type: "literal", value: variant } }],
     children: renderTemplateChildren(JSON.stringify(variant), {
+      closeLabel: true,
       iconNodes: renderStaticVariantIcon(variant),
       itemVariantExpression: JSON.stringify(itemVariant),
     }),
@@ -406,11 +410,13 @@ export const toastStyledContract: StyledAdapterContract = {
           { name: "gap", optional: true, type: "string" },
           { name: "peek", optional: true, type: "string" },
           { name: "duration", optional: true, type: "number" },
+          { name: "closeLabel", optional: true, type: "string" },
         ],
       },
       destructure: {
         props: [
           { name: "class", alias: "className" },
+          { name: "closeLabel", defaultValue: '"Close notification"' },
           { name: "duration", defaultValue: "5000" },
           { name: "gap", defaultValue: '"0.5rem"' },
           { name: "limit", defaultValue: "3" },

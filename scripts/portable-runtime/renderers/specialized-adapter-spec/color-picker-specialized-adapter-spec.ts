@@ -1,4 +1,5 @@
 import {
+  colorPickerLabelOptionProps,
   colorPickerRuntimeAdapterContract,
   colorPickerRuntimeFacade,
 } from "../../contracts/primitive/color-picker.js";
@@ -40,6 +41,7 @@ const REQUIRED_PROPS = [
   "getAriaValueText",
   "getAreaRoleDescription",
   "getColorDescription",
+  ...colorPickerLabelOptionProps,
   "onValueChange",
   "onValueCommitted",
   "onFormatChange",

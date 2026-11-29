@@ -6,6 +6,19 @@ import { untrack, type Snippet } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type { HTMLAttributes } from 'svelte/elements';
 import { createRefAttachment } from '../_internal/ref-attachment.js';
+function getProgressAriaBound(bound: number, fallback: number): number {
+  return Number.isFinite(bound) ? bound : fallback;
+}
+function getProgressAriaValueMin(min: number, max: number): number {
+  return Math.min(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueMax(min: number, max: number): number {
+  return Math.max(getProgressAriaBound(min, 0), getProgressAriaBound(max, 100));
+}
+function getProgressAriaValueNow(value: ProgressValue | undefined, min: number, max: number): number | undefined {
+  if (value == null || !Number.isFinite(value)) return undefined;
+  return Math.min(Math.max(value, getProgressAriaValueMin(min, max)), getProgressAriaValueMax(min, max));
+}
 type Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | "value" | "min" | "max" | "format" | "locale" | "getAriaValueText" | "aria-valuetext"> & {children?:Snippet; ref?:(element:HTMLDivElement | null)=>void; "value"?: ProgressValue;
 "min"?: number;
 "max"?: number;
@@ -33,4 +46,7 @@ data-min={min}
 data-max={max}
 data-indeterminate={value == null ? "" : undefined}
 role={"progressbar"}
+aria-valuemin={getProgressAriaValueMin(min, max)}
+aria-valuemax={getProgressAriaValueMax(min, max)}
+aria-valuenow={getProgressAriaValueNow(value, min, max)}
 aria-valuetext={ariaValueText} {@attach attachRuntime} {@attach attachRef}>{@render children?.()}</div>

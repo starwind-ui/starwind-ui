@@ -19,13 +19,20 @@ defineOptions({ inheritAttrs: false });
 
 export type ColorPickerInputProps = Omit<
   HTMLAttributes,
-  "class" | "disablePortal" | "formatContentSize" | "formatControl" | "formats" | "portalContainer"
+  | "class"
+  | "disablePortal"
+  | "formatContentSize"
+  | "formatControl"
+  | "formatLabel"
+  | "formats"
+  | "portalContainer"
 > & {
   formatControl?: "select" | "native" | "none";
   formats?: readonly import("@starwind-ui/runtime/color-picker").ColorPickerFormat[];
   formatContentSize?: "sm" | "md" | "lg";
   portalContainer?: string;
   disablePortal?: boolean;
+  formatLabel?: string;
   class?: ClassValue;
 };
 type ColorPickerInputDeclaredProps = {
@@ -34,6 +41,7 @@ type ColorPickerInputDeclaredProps = {
   formatContentSize?: "sm" | "md" | "lg";
   portalContainer?: string;
   disablePortal?: boolean;
+  formatLabel?: string;
   class?: ClassValue;
 } & /* @vue-ignore */ ColorPickerInputProps;
 const {
@@ -42,6 +50,7 @@ const {
   formatContentSize = "md",
   portalContainer,
   disablePortal = false,
+  formatLabel = "Color format",
   class: className,
 } = defineProps<ColorPickerInputDeclaredProps>();
 defineSlots<{}>();
@@ -65,7 +74,7 @@ const normalizedFormats = computed(() => Array.from(new Set(formats)));
       >
         <ColorPickerPrimitive.ColorPickerFormatSelect
           :class="colorPickerNativeFormatSelect()"
-          v-bind="{ 'aria-label': 'Color format' } as Record<string, unknown>"
+          v-bind="{ 'aria-label': formatLabel } as Record<string, unknown>"
           data-slot="color-picker-native-format-select"
         >
           <template v-for="formatOption in normalizedFormats">
@@ -97,7 +106,7 @@ const normalizedFormats = computed(() => Array.from(new Set(formats)));
         data-slot="color-picker-format-control"
       >
         <Select>
-          <SelectTrigger aria-label="Color format" :class="colorPickerFormatSelectTrigger()" />
+          <SelectTrigger :aria-label="formatLabel" :class="colorPickerFormatSelectTrigger()" />
           <SelectContent
             :size="formatContentSize"
             :portal-container="portalContainer"

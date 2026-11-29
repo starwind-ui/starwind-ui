@@ -11,6 +11,7 @@ export type ComboboxInputProps = Omit<React.ComponentPropsWithoutRef<"input">, "
   VariantProps<typeof comboboxInputGroup> & {
     children?: React.ReactNode;
     showClear?: boolean;
+    clearLabel?: string;
     showTrigger?: boolean;
   };
 
@@ -20,6 +21,7 @@ function ComboboxInput(props: ComboboxInputProps) {
     disabled = false,
     size = "md",
     showClear = false,
+    clearLabel = "Clear selection",
     showTrigger = true,
     children,
     ...rest
@@ -61,7 +63,7 @@ function ComboboxInput(props: ComboboxInputProps) {
           <ComboboxPrimitive.Clear
             asChild={true}
             disabled={disabled}
-            aria-label="Clear selection"
+            aria-label={clearLabel}
             data-slot="combobox-clear"
           >
             <InputGroupButton

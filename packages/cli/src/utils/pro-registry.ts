@@ -10,7 +10,12 @@ import {
   type StarwindProRegistryConfig,
 } from "./config.js";
 import { PATHS } from "./constants.js";
-import { filterUninstalledDependencies } from "./dependency-resolver.js";
+import {
+  filterUninstalledDependencies,
+  partitionCatalogBlockedItems,
+  recordCatalogSkippedComponent,
+  toPackageRequirement,
+} from "./dependency-resolver.js";
 import { assertOnlineFeature } from "./offline.js";
 import { installDependenciesWithProgress, type PackageManager } from "./package-manager.js";
 import { parsePackageSpec } from "./package-spec.js";
@@ -215,9 +220,49 @@ export async function installProRegistryItems(
       })),
     );
 
-    await installProRegistryPackages(context.orderedItems, options.packageManager ?? "npm");
+    // A Pro component that the catalog version fails is not written. Nor is a component that
+    // depends on it, so nothing that needs the skipped component installs packages or files.
+    const catalogPartition = await partitionCatalogBlockedItems(preparedItems, {
+      getName: ({ ref }) => ref,
+      getRequirements: ({ item }) =>
+        [...item.dependencies, ...item.devDependencies].map(toPackageRequirement),
+    });
+    const skippedRefs = new Map(
+      catalogPartition.blocked.map(({ item, notice, reason }) => [item.ref, { notice, reason }]),
+    );
+    const writableItems: typeof preparedItems = [];
 
-    for (const { files, item, ref } of preparedItems) {
+    // Items come dependency first, so one pass reaches every dependent.
+    for (const prepared of preparedItems) {
+      const skipped = skippedRefs.get(prepared.ref);
+      const skippedDependency = skipped
+        ? undefined
+        : prepared.item.registryDependencies.find((ref) => skippedRefs.has(ref));
+
+      if (skippedDependency) {
+        const cause = skippedRefs.get(skippedDependency)!;
+        const reason = `Required component "${skippedDependency}" was skipped: ${cause.reason}`;
+        skippedRefs.set(prepared.ref, { notice: cause.notice, reason });
+        recordCatalogSkippedComponent(cause.notice, prepared.ref);
+      }
+
+      const outcome = skippedRefs.get(prepared.ref);
+      if (!outcome) {
+        writableItems.push(prepared);
+        continue;
+      }
+
+      summary.skipped.push({
+        error: outcome.reason,
+        name: prepared.ref,
+        status: "skipped",
+        version: prepared.item.meta?.version,
+      });
+    }
+
+    await installProRegistryPackages(writableItems, options.packageManager ?? "npm");
+
+    for (const { files, item, ref } of writableItems) {
       const writeResult = await writePreparedProRegistryFiles(files, options.overwrite);
       const status = writeResult.skipped.length > 0 ? "skipped" : "installed";
 

@@ -9,6 +9,11 @@ import {
 } from "@/utils/config.js";
 import { PATHS } from "@/utils/constants.js";
 import {
+  collectCatalogNotices,
+  reportCatalogSkippedComponents,
+  setCatalogNoticePackageManager,
+} from "@/utils/dependency-resolver.js";
+import {
   type CliFrameworkTarget,
   type FrameworkTargetPolicy,
   isConfigTarget,
@@ -102,6 +107,10 @@ export async function add(
   try {
     p.intro(highlighter.title(" Welcome to the Starwind CLI "));
     const packageManager = options?.packageManager ?? detectPackageManager().name;
+    // Catalog notices name only an explicit choice or the nearest lockfile. They wait until the
+    // summary, so a package that Pro and styled components both need gets one notice.
+    setCatalogNoticePackageManager(options?.packageManager);
+    collectCatalogNotices();
     const selectedStarwindUiMajor = options?.starwindUiVersion === "2" ? 2 : 3;
     const targetPolicy = (dependencies?.targetPolicy ??
       PUBLIC_FRAMEWORK_TARGET_POLICY) as FrameworkTargetPolicy<CliFrameworkTarget>;
@@ -562,7 +571,7 @@ ${sortComponentPresentation(registryResults.failed)
         p.log.warn(
           `${highlighter.warn("Skipped Pro registry components:")}
 ${sortComponentPresentation(registryResults.skipped)
-  .map((result) => `  ${result.name}`)
+  .map((result) => (result.error ? `  ${result.name} - ${result.error}` : `  ${result.name}`))
   .join("\n")}`,
         );
       }
@@ -576,6 +585,8 @@ ${sortComponentPresentation(registryResults.installed)
         );
       }
     }
+
+    reportCatalogSkippedComponents();
 
     if (results.failed.length > 0 || (registryResults?.failed.length ?? 0) > 0) {
       process.exitCode = 1;

@@ -18,6 +18,7 @@ const { keepMounted = false, value, ...rest } = Astro.props;
   data-sw-tabs-panel
   data-keep-mounted={keepMounted ? "" : undefined}
   data-value={value}
+  role="tabpanel"
 >
   <slot />
 </div>

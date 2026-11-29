@@ -186,6 +186,25 @@ export function detectPackageManager(options: PackageManagerOptions = {}): Packa
 }
 
 /**
+ * Finds the package manager from the nearest lockfile in this folder or a parent folder. A
+ * workspace member keeps its lockfile at the workspace root. Returns null when no lockfile exists.
+ */
+export function findProjectPackageManager(cwd: string = process.cwd()): PackageManager | null {
+  const packageManagers: PackageManager[] = ["pnpm", "yarn", "bun", "npm"];
+  let directory = resolve(cwd);
+
+  for (;;) {
+    for (const pm of packageManagers) {
+      if (LOCK_FILES[pm].some((lockFile) => existsSync(resolve(directory, lockFile)))) return pm;
+    }
+
+    const parent = path.dirname(directory);
+    if (parent === directory) return null;
+    directory = parent;
+  }
+}
+
+/**
  * Installs the specified packages using the detected package manager
  * @param packages - Array of package names to install
  * @param pm - The package manager to use

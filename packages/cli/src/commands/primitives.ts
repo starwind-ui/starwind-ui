@@ -6,6 +6,10 @@ import {
 import { getConfigState, type StarwindConfigFor, type StarwindFramework } from "@/utils/config.js";
 import { PATHS } from "@/utils/constants.js";
 import {
+  reportCatalogSkippedComponents,
+  setCatalogNoticePackageManager,
+} from "@/utils/dependency-resolver.js";
+import {
   type CliFrameworkTarget,
   type FrameworkTargetPolicy,
   isConfigTarget,
@@ -109,6 +113,7 @@ export async function primitivesAdd(
 ) {
   try {
     p.intro(highlighter.title(" Welcome to the Starwind CLI "));
+    setCatalogNoticePackageManager(options?.packageManager);
 
     if (options?.all && primitives && primitives.length > 0) {
       p.log.error("Use either primitive names or --all, not both.");
@@ -155,6 +160,7 @@ export async function primitivesAdd(
     });
 
     logPrimitiveInstallSummary(results);
+    reportCatalogSkippedComponents();
 
     await sleep(1000);
 
@@ -198,6 +204,7 @@ export async function primitivesUpdate(
 ) {
   try {
     p.intro(highlighter.title(" Welcome to the Starwind CLI "));
+    setCatalogNoticePackageManager(options?.packageManager);
     const previewMode = getPreviewMode(options);
 
     if (options?.all && primitives && primitives.length > 0) {
@@ -284,6 +291,7 @@ export async function primitivesUpdate(
     });
 
     logPrimitiveUpdateSummary(results);
+    reportCatalogSkippedComponents();
 
     await sleep(1000);
 
@@ -756,7 +764,9 @@ function formatPrimitiveResults(results: PrimitiveAddResult[]): string {
         return `  ${result.name} - ${result.error ?? "Unknown error"}`;
       }
 
-      return `  ${result.name}${result.version ? ` v${result.version}` : ""}`;
+      return `  ${result.name}${result.version ? ` v${result.version}` : ""}${
+        result.error ? ` - ${result.error}` : ""
+      }`;
     })
     .join("\n");
 }
@@ -770,7 +780,7 @@ function formatPrimitiveUpdateResults(results: PrimitiveUpdateResult[]): string 
 
       return `  ${result.name} (${result.oldVersion ?? "unknown"} -> ${
         result.newVersion ?? "unknown"
-      })${result.delivery ? ` [${result.delivery}]` : ""}`;
+      })${result.delivery ? ` [${result.delivery}]` : ""}${result.error ? ` - ${result.error}` : ""}`;
     })
     .join("\n");
 }

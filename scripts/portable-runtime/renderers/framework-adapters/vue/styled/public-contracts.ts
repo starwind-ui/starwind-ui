@@ -287,7 +287,7 @@ const PUBLIC_CONTRACTS: Readonly<Record<string, VueStyledPublicContract>> = {
     omittedRepeatIndexes: ["formatIndex"],
     primitiveSpreadExpressions: [
       {
-        code: "({ 'aria-label': 'Color format' } as Record<string, unknown>)",
+        code: "({ 'aria-label': formatLabel } as Record<string, unknown>)",
         omittedNames: ["aria-label"],
         target: { component: "color-picker", part: "FormatSelect" },
       },
@@ -1206,6 +1206,16 @@ const PUBLIC_CONTRACTS: Readonly<Record<string, VueStyledPublicContract>> = {
     spreadExpression: "{ ...attrs, 'aria-label': ariaLabel }",
     target: { component: "switch", part: "Root" },
   },
+  "toast:Toaster": {
+    // A Primitive part declares no aria-label prop, so strict templates need the object spread.
+    primitiveSpreadExpressions: [
+      {
+        code: "({ 'aria-label': closeLabel } as Record<string, unknown>)",
+        omittedNames: ["aria-label"],
+        target: { component: "toast", part: "Close" },
+      },
+    ],
+  },
   "toggle:Toggle": {
     attributeBindings: { "data-slot": 'dataSlot ?? "toggle"' },
     declaredPropNames: { "data-slot": "dataSlot" },
@@ -1497,19 +1507,23 @@ function bindNarrowTargetAttributes(
     const spread = node.attrs.find(
       (attribute) => attribute.name === "spread" && isForVue(attribute),
     );
-    const entries = bound.map((attribute) => {
+    const entry = (attribute: (typeof bound)[number]) => {
       const value = attribute.value ?? { type: "literal" as const, value: true };
       return `${renderVuePropKey(attribute.name)}: ${renderVueExpression(value)}`;
-    });
+    };
     const spreadExpression = spread?.value
       ? spread.value.type === "variable" && spread.value.name === "rest"
         ? "attrs"
         : renderVueExpression(spread.value)
       : undefined;
-    const value = {
-      type: "raw" as const,
-      code: `{ ${spreadExpression ? `...${spreadExpression}, ` : ""}${entries.join(", ")} }`,
-    };
+    // Keep the contract order: a default before the spread yields to a consumer attribute.
+    const spreadIndex = spread ? node.attrs.indexOf(spread) : -1;
+    const entries = [
+      ...bound.filter((attribute) => node.attrs.indexOf(attribute) < spreadIndex).map(entry),
+      ...(spreadExpression ? [`...${spreadExpression}`] : []),
+      ...bound.filter((attribute) => node.attrs.indexOf(attribute) > spreadIndex).map(entry),
+    ];
+    const value = { type: "raw" as const, code: `{ ${entries.join(", ")} }` };
     if (spread) spread.value = value;
     const insertionIndex = spread ? -1 : node.attrs.indexOf(bound[0]!);
     node.attrs = node.attrs.filter((attribute) => !bound.includes(attribute));

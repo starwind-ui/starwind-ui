@@ -4,6 +4,7 @@ import type {
   AdapterColorPickerPartName,
 } from "../../primitive-output-model/index.js";
 import {
+  colorPickerLabelOptions,
   colorPickerLiveOptions,
   printColorPickerConnection,
 } from "../../shared-recipes/color-picker/connection.js";
@@ -109,6 +110,7 @@ function printRoot(facts: AdapterColorPickerFacts): string {
   });
   const root = facts.parts.root;
   const rootExport = facts.exports.parts.root;
+  const labels = colorPickerLabelOptions(facts);
   const createInitialState = facts.initialStateProjection.createFunction;
   const projectInitialPart = facts.initialStateProjection.projectFunction;
   const ownershipAttribute = facts.initialStateProjection.ownershipAttribute;
@@ -248,6 +250,7 @@ export type ${rootExport}Props = Omit<
   getAriaValueText?: ColorPickerOptions["getAriaValueText"];
   getAreaRoleDescription?: ColorPickerOptions["getAreaRoleDescription"];
   getColorDescription?: ColorPickerOptions["getColorDescription"];
+${labels.map((name) => `  ${name}?: string;`).join("\n")}
   onValueChange?: (value: ColorPickerColor | null, details: ColorPickerValueChangeDetails) => void;
   onValueCommitted?: (value: ColorPickerColor | null, details: ColorPickerValueCommitDetails) => void;
   onFormatChange?: (format: ColorPickerFormat, details: ColorPickerFormatChangeDetails) => void;
@@ -270,6 +273,7 @@ const ${rootExport} = React.forwardRef<React.ElementRef<"${root.defaultElement}"
     getAriaValueText,
     getAreaRoleDescription,
     getColorDescription,
+${labels.map((name) => `    ${name},`).join("\n")}
     onValueChange,
     onValueCommitted,
     onFormatChange,
@@ -306,6 +310,7 @@ const ${rootExport} = React.forwardRef<React.ElementRef<"${root.defaultElement}"
         getAriaValueText,
         getAreaRoleDescription,
         getColorDescription,
+${labels.map((name) => `        ${name},`).join("\n")}
       }),
     [
       acceptedValue,
@@ -322,6 +327,7 @@ const ${rootExport} = React.forwardRef<React.ElementRef<"${root.defaultElement}"
       getAriaValueText,
       getAreaRoleDescription,
       getColorDescription,
+${labels.map((name) => `      ${name},`).join("\n")}
     ],
   );
   const contextValue = React.useMemo(() => ({ initialState }), [initialState]);

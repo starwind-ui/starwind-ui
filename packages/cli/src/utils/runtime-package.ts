@@ -4,6 +4,14 @@ import semver from "semver";
 import runtimeBundledRegistry from "../registry/bundled-registry.json" with { type: "json" };
 import primitiveVendoringArtifacts from "../registry/primitive-vendoring-artifacts.json" with { type: "json" };
 import { DEFAULT_STYLED_REGISTRY_REFERENCE } from "./config.js";
+import {
+  type CatalogDependencyNotice,
+  getInstalledVersion,
+  isCatalogDependency,
+  type ProjectPackage,
+  planDependencyInstalls,
+  warnCatalogDependencies,
+} from "./dependency-resolver.js";
 import { readJsonFile } from "./fs.js";
 import {
   detectPackageManager,
@@ -45,10 +53,7 @@ export type RuntimePackageUpdateStatus = "current" | "declined" | "failed" | "up
 export async function planRuntimePackageUpdates(
   config: RuntimePackageConfig,
 ): Promise<RuntimePackageUpdate[]> {
-  let pkg: {
-    dependencies?: Record<string, string>;
-    devDependencies?: Record<string, string>;
-  };
+  let pkg: ProjectPackage;
 
   try {
     pkg = await readJsonFile("package.json");
@@ -65,6 +70,9 @@ export async function planRuntimePackageUpdates(
         const dev = !dependencies[requirement.name];
         const currentRange = dependencies[requirement.name] ?? devDependencies[requirement.name];
 
+        // A catalog entry in any section belongs to the project. planRuntimeCatalogNotices checks it.
+        if (isCatalogDependency(pkg, requirement.name)) return null;
+
         return currentRange &&
           (await isPackageOutdated(requirement.name, currentRange, requirement.range))
           ? { name: requirement.name, currentRange, requiredRange: requirement.range, dev }
@@ -75,6 +83,20 @@ export async function planRuntimePackageUpdates(
   const outdated = updates.filter((update) => update !== null);
 
   return outdated.some((update) => update.name === RUNTIME_PACKAGE_NAME) ? outdated : [];
+}
+
+/**
+ * Checks the direct Starwind package entries that the project takes from a catalog. The update
+ * offer cannot change them, so a too old or missing version gets a notice instead. This also
+ * covers a command where no component has an update.
+ */
+export async function planRuntimeCatalogNotices(
+  config: RuntimePackageConfig,
+): Promise<CatalogDependencyNotice[]> {
+  const { catalogNotices } = await planDependencyInstalls(
+    getStarwindPackageRequirements(config).map(formatRequirementSpec),
+  );
+  return catalogNotices;
 }
 
 /**
@@ -96,6 +118,7 @@ export function usesCustomStyledRegistry(config: RuntimePackageConfig): boolean 
 export async function offerRuntimePackageUpdates(
   options: OfferRuntimePackageUpdatesOptions,
 ): Promise<RuntimePackageUpdateStatus> {
+  warnCatalogDependencies(await planRuntimeCatalogNotices(options.config), options.packageManager);
   const updates = await planRuntimePackageUpdates(options.config);
 
   if (updates.length === 0) return "current";
@@ -142,6 +165,7 @@ export async function addRuntimePackageUpdatesToPreview<TPlan extends UpdatePrev
   plan: TPlan,
   config: RuntimePackageConfig,
 ): Promise<TPlan> {
+  warnCatalogDependencies(await planRuntimeCatalogNotices(config));
   const updates = await planRuntimePackageUpdates(config);
 
   return {
@@ -238,13 +262,8 @@ async function isPackageOutdated(
   );
 }
 
-async function getInstalledVersion(name: string): Promise<string | null> {
-  try {
-    const { version } = await readJsonFile(`node_modules/${name}/package.json`);
-    return semver.valid(version);
-  } catch {
-    return null;
-  }
+function formatRequirementSpec(requirement: RegistryPackageRequirement): string {
+  return `${requirement.name}@${requirement.range}`;
 }
 
 function formatPackageSpec(update: RuntimePackageUpdate): string {

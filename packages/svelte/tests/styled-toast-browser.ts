@@ -18,6 +18,7 @@ assert.equal(globalThis.document,undefined);assert.equal(getToastManager(),null)
   const { body } = JSON.parse(await consumer.run("toast-ssr.mjs", { loader: true }));
   assert.equal(body.match(/data-sw-toast-template=/g)?.length, 6);
   assert.match(body, /data-slot="toast-viewport"/);
+  assert.equal(body.match(/aria-label="Hinweis schließen"/g)?.length, 6);
   const build = JSON.parse(await consumer.run("build-toast.mjs"));
   assert.ok(build.inputs.includes(path.join(consumer.root, "toast/styles.css")));
   const javascript = await readFile(path.join(consumer.root, "browser.js"));
@@ -95,7 +96,7 @@ export function snapshot(){return {refs:refs.size,attachments:attachments.size,o
  </ToastItem>
 </ToastTemplate>
 {/snippet}
-<Toaster id="notifications" {position} {limit} {duration} {gap} {peek} style="--caller: ready" class="caller-viewport" ref={viewportRef} {...viewportAttrs} children={custom?templates:undefined} />`;
+<Toaster id="notifications" closeLabel="Hinweis schließen" {position} {limit} {duration} {gap} {peek} style="--caller: ready" class="caller-viewport" ref={viewportRef} {...viewportAttrs} children={custom?templates:undefined} />`;
 
 const CLIENT = `import {hydrate,flushSync,tick,unmount} from "svelte";
 import App from "./Toast.svelte";
@@ -121,7 +122,7 @@ try{
   const node=viewport.querySelector('[data-toast-id="'+id+'"]');
   assert(node?.querySelector('[data-slot="toast-title-text"]').textContent==="Notice "+variant,"default title population "+variant);
   assert(node.querySelectorAll('[data-slot="toast-title"] svg').length===(variant==="default"?0:1),"variant icon "+variant);
-  assert(node.querySelector('[data-slot="toast-close"]').getAttribute("aria-label")==="Close notification","default close label");
+  assert(node.querySelector('[data-slot="toast-close"]').getAttribute("aria-label")==="Hinweis schließen","Toaster closeLabel reaches each cloned close button");
  }
  await settle();result.defaults=true;
  assert(getComputedStyle(viewport.querySelector("[data-toast-id]")).transform!=="none","contract stylesheet applied");result.stylesheet=true;

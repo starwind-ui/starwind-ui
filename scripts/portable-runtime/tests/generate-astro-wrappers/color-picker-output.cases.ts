@@ -5,7 +5,10 @@ import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
 import { promisify } from "node:util";
 
-import { colorPickerRuntimeAdapterContract } from "../../contracts/primitive/color-picker.js";
+import {
+  colorPickerLabelOptionProps,
+  colorPickerRuntimeAdapterContract,
+} from "../../contracts/primitive/color-picker.js";
 import { astroFrameworkAdapterTarget } from "../../renderers/framework-adapters/index.js";
 import { assertColorPickerFamilyProjected } from "../../renderers/primitive-output-model/index.js";
 import {
@@ -159,6 +162,37 @@ export function defineAstroColorPickerOutputTests(getTempRoot: GetTempRoot): voi
     const first = tree;
     await generateStarwindAstroWrappers({ outputDir, repoRoot: tempRoot });
     expect(await readGeneratedTree(path.join(tempRoot, outputDir, "color-picker"))).toEqual(first);
+  });
+
+  it("prints the styled Color Picker label props with today's English defaults", async () => {
+    const tempRoot = getTempRoot();
+    const outputDir = "generated/styled/astro";
+    await generateStarwindAstroWrappers({ outputDir, repoRoot: tempRoot });
+    const tree = await readGeneratedTree(path.join(tempRoot, outputDir, "color-picker"));
+    const root = tree["ColorPicker.astro"];
+    for (const name of colorPickerLabelOptionProps) {
+      expect(root).toContain(`${name}?: string;`);
+      expect(root.match(new RegExp(`\\b${name}=\\{${name}\\}`, "g"))).toHaveLength(2);
+    }
+    expect(root).toContain(
+      'aria-label={openLabel ?? (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")}',
+    );
+    expect(root).not.toContain("editorLabel");
+    expect(root).not.toContain("Color editor");
+    for (const file of ["ColorPicker.astro", "ColorPickerContent.astro"])
+      expect(tree[file]).toContain('clearLabel = "Clear"');
+    const editor = tree["ColorPickerDefaultEditor.astro"];
+    expect(editor).toContain('eyeDropperLabel = "Pick a color from the screen"');
+    expect(editor).toContain('swatchesLabel = "Suggested colors"');
+    expect(editor).toContain("aria-label={eyeDropperLabel}");
+    expect(editor).toContain("aria-label={swatchesLabel}");
+    expect(editor).toContain("formatLabel={formatLabel}");
+    expect(editor).toMatch(
+      /<ColorPickerClear initial=\{initial\?\.clear\.initial\}>\{clearLabel\}</,
+    );
+    expect(editor).not.toContain("Clear color");
+    expect(tree["ColorPickerInput.astro"]).toContain('formatLabel = "Color format"');
+    expect(tree["ColorPickerInput.astro"].match(/aria-label=\{formatLabel\}/g)).toHaveLength(2);
   });
 
   it("server-renders complete styled Color Picker subtrees from the initial projection", async () => {
@@ -403,7 +437,14 @@ export function defineAstroColorPickerOutputTests(getTempRoot: GetTempRoot): voi
     expect(html).toContain("data-allow-empty");
     expect(html).toContain('data-locale="de-DE"');
     expect(html).toContain('dir="rtl"');
-    expect(html).toContain('aria-roledescription="2D Slider"');
+    expect(html).toContain('aria-roledescription="Farbfläche"');
+    expect(html).not.toContain('aria-roledescription="2D Slider"');
+    expect(html.match(/data-hue-label="Farbton"/g)).toHaveLength(1);
+    expect(html.match(/data-area-role-description-label="Farbfläche"/g)).toHaveLength(1);
+    expect(html).not.toMatch(/data-(?:empty|saturation|brightness|alpha)-label/);
+    expect(html).toMatch(
+      /<input(?=[^>]*data-sw-color-picker-channel-input)(?=[^>]*aria-label="Farbton")(?=[^>]*aria-valuetext="Farbton [^"]*")[^>]*>/,
+    );
     expect(html).toContain('aria-orientation="vertical"');
     expect(html).toContain("data-sw-color-picker-initial-owned=");
     expect(html).toContain("--sw-color-picker-area-x:");
@@ -537,6 +578,8 @@ import {
   form="palette-form"
   locale="de-DE"
   dir="rtl"
+  hueLabel="Farbton"
+  areaRoleDescriptionLabel="Farbfläche"
 >
   {(initial) => {
     const area = initial.area({ xChannel: "saturation", yChannel: "brightness", xStep: 5, yStep: 10 });

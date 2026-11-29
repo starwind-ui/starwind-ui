@@ -32,7 +32,22 @@ export type ColorPickerProps = Omit<
     locale?: string;
     dir?: import("@starwind-ui/react/color-picker").ColorPickerDirection;
     inline?: boolean;
+    emptyLabel?: string;
+    areaRoleDescriptionLabel?: string;
+    hueLabel?: string;
+    saturationLabel?: string;
+    brightnessLabel?: string;
+    lightnessLabel?: string;
+    redLabel?: string;
+    greenLabel?: string;
+    blueLabel?: string;
+    alphaLabel?: string;
     label?: string;
+    openLabel?: string;
+    eyeDropperLabel?: string;
+    swatchesLabel?: string;
+    clearLabel?: string;
+    formatLabel?: string;
     showEyeDropper?: boolean;
     showValueText?: boolean;
     formatControl?: "select" | "native" | "none";
@@ -89,9 +104,24 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       form,
       required = false,
       locale,
+      emptyLabel,
+      areaRoleDescriptionLabel,
+      hueLabel,
+      saturationLabel,
+      brightnessLabel,
+      lightnessLabel,
+      redLabel,
+      greenLabel,
+      blueLabel,
+      alphaLabel,
       dir,
       inline = false,
       label,
+      openLabel,
+      eyeDropperLabel = "Pick a color from the screen",
+      swatchesLabel = "Suggested colors",
+      clearLabel = "Clear",
+      formatLabel = "Color format",
       showEyeDropper = true,
       showValueText = true,
       formatControl = "select",
@@ -151,6 +181,16 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
           form={form}
           required={required}
           locale={locale}
+          emptyLabel={emptyLabel}
+          areaRoleDescriptionLabel={areaRoleDescriptionLabel}
+          hueLabel={hueLabel}
+          saturationLabel={saturationLabel}
+          brightnessLabel={brightnessLabel}
+          lightnessLabel={lightnessLabel}
+          redLabel={redLabel}
+          greenLabel={greenLabel}
+          blueLabel={blueLabel}
+          alphaLabel={alphaLabel}
           dir={dir}
           onValueChange={onValueChange}
           onValueCommitted={onValueCommitted}
@@ -179,6 +219,10 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
                 swatches={swatches}
                 portalContainer={portalContainer}
                 disablePortal={disablePortal}
+                eyeDropperLabel={eyeDropperLabel}
+                swatchesLabel={swatchesLabel}
+                clearLabel={clearLabel}
+                formatLabel={formatLabel}
               />
             </>
           )}
@@ -216,6 +260,16 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
           form={form}
           required={required}
           locale={locale}
+          emptyLabel={emptyLabel}
+          areaRoleDescriptionLabel={areaRoleDescriptionLabel}
+          hueLabel={hueLabel}
+          saturationLabel={saturationLabel}
+          brightnessLabel={brightnessLabel}
+          lightnessLabel={lightnessLabel}
+          redLabel={redLabel}
+          greenLabel={greenLabel}
+          blueLabel={blueLabel}
+          alphaLabel={alphaLabel}
           dir={dir}
           onValueChange={onValueChange}
           onValueCommitted={onValueCommitted}
@@ -244,7 +298,10 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
                 >
                   <ColorPickerTrigger
                     showValueText={showValueText}
-                    aria-label={label ? `Open ${label.toLowerCase()} picker` : "Open color picker"}
+                    aria-label={
+                      openLabel ??
+                      (label ? `Open ${label.toLowerCase()} picker` : "Open color picker")
+                    }
                   />
                 </ColorPickerPrimitive.Control>
 
@@ -260,7 +317,10 @@ const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
                   avoidCollisions={avoidCollisions}
                   portalContainer={portalContainer}
                   disablePortal={disablePortal}
-                  aria-label={label ? `${label} editor` : "Color editor"}
+                  eyeDropperLabel={eyeDropperLabel}
+                  swatchesLabel={swatchesLabel}
+                  clearLabel={clearLabel}
+                  formatLabel={formatLabel}
                 />
               </>
             </>

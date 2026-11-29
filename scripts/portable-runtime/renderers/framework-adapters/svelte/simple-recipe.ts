@@ -17,7 +17,7 @@ export const simpleRecipeOperations: CommandOperations = {
     });
   };`;
   },
-  frame({ kind, recipe, imports, fields, destructure, attrs, code }) {
+  frame({ kind, recipe, imports, fields, destructure, attrs, code, helpers }) {
     const publicFields =
       kind === "button"
         ? fields.replace(/"type"\?: [^;]+/, '"type"?: HTMLButtonAttributes["type"]')
@@ -40,7 +40,7 @@ import { untrack, type Snippet } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type { ${recipe.native.split("<")[0]} } from 'svelte/elements';
 import { createRefAttachment } from '../_internal/ref-attachment.js';
-type Props = Omit<${recipe.native}, 'children' | ${recipe.props.map((p) => JSON.stringify(p.attribute ?? p.name)).join(" | ")}> & {children?:Snippet; ref?:(element:${recipe.element} | null)=>void; ${publicFields}};
+${helpers ? `${helpers}\n` : ""}type Props = Omit<${recipe.native}, 'children' | ${recipe.props.map((p) => JSON.stringify(p.attribute ?? p.name)).join(" | ")}> & {children?:Snippet; ref?:(element:${recipe.element} | null)=>void; ${publicFields}};
 let {children,ref,${destructure},...rest}:Props = $props();
 ${code}
 const attachRef = createRefAttachment<${recipe.element}>(() => ref);
