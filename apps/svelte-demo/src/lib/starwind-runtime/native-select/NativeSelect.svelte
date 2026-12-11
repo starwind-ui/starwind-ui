@@ -5,12 +5,13 @@
   import { cx } from "tailwind-variants";
   import { nativeSelect, nativeSelectWrapper, nativeSelectIcon } from "./variants.js";
 
-  export type NativeSelectProps = Omit<SvelteHTMLElements["select"], "size" | "defaultValue" | "defaultvalue"> & VariantProps<typeof nativeSelect> & { ref?: HTMLSelectElement;  icon?: Snippet; };
+  export type NativeSelectProps = Omit<SvelteHTMLElements["select"], "size" | "defaultValue" | "defaultvalue"> & VariantProps<typeof nativeSelect> & { ref?: HTMLSelectElement; "htmlSize"?: number; icon?: Snippet; };
 </script>
 
 <script lang="ts">
   let {
     size,
+    htmlSize,
     "class": className,
     value = $bindable(),
     ref = $bindable(),
@@ -36,6 +37,7 @@
       this={"select"}
       class={nativeSelect({ "size": size, "class": cx(className) })}
       {...nativeProps}
+      size={htmlSize}
       data-slot={"native-select"}
       bind:this={ref}
     >
@@ -45,6 +47,7 @@
     <select
       class={nativeSelect({ "size": size, "class": cx(className) })}
       {...nativeProps}
+      size={htmlSize}
       data-slot={"native-select"}
       bind:value={value}
       bind:this={ref}

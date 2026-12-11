@@ -133,11 +133,13 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
             type: "React.Ref<HTMLSelectElement>",
             frameworks: ["react"],
           },
+          { name: "htmlSize", optional: true, type: "number" },
         ],
       },
       destructure: {
         props: [
           { name: "size" },
+          { name: "htmlSize" },
           { name: "ref", frameworks: ["react"] },
           { name: "class", alias: "className" },
         ],
@@ -169,6 +171,7 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
                   },
                 },
                 { name: "spread", value: { type: "variable", name: "rest" } },
+                { name: "size", value: { type: "variable", name: "htmlSize" } },
                 { name: "ref", value: { type: "variable", name: "ref" }, frameworks: ["react"] },
                 { name: "data-slot", value: { type: "literal", value: "native-select" } },
               ],

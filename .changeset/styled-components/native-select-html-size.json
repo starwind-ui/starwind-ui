@@ -1,0 +1,6 @@
+{
+  "components": {
+    "native-select": "minor"
+  },
+  "impact": "source"
+}
