@@ -5,13 +5,21 @@ import type { VariantProps } from "tailwind-variants";
 
 import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "./variants";
 
-type Props = Omit<HTMLAttributes<"select">, "size"> & VariantProps<typeof nativeSelect>;
+type Props = Omit<HTMLAttributes<"select">, "size"> &
+  VariantProps<typeof nativeSelect> & {
+    htmlSize?: number;
+  };
 
-const { size, class: className, ...rest } = Astro.props;
+const { size, htmlSize, class: className, ...rest } = Astro.props;
 ---
 
 <div class={nativeSelectWrapper()} data-size={size} data-slot="native-select-wrapper">
-  <select {...rest} class={nativeSelect({ size, class: className })} data-slot="native-select">
+  <select
+    {...rest}
+    class={nativeSelect({ size, class: className })}
+    size={htmlSize}
+    data-slot="native-select"
+  >
     <slot />
   </select>
 

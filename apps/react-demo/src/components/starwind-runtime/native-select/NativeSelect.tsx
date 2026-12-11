@@ -6,17 +6,19 @@ import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "./variants"
 export type NativeSelectProps = Omit<React.ComponentPropsWithoutRef<"select">, "size"> &
   VariantProps<typeof nativeSelect> & {
     ref?: React.Ref<HTMLSelectElement>;
+    htmlSize?: number;
     icon?: React.ReactNode;
   };
 
 function NativeSelect(props: NativeSelectProps) {
-  const { size, ref, className, children, icon, ...rest } = props;
+  const { size, htmlSize, ref, className, children, icon, ...rest } = props;
 
   return (
     <div className={nativeSelectWrapper()} data-size={size} data-slot="native-select-wrapper">
       <select
         className={nativeSelect({ size, class: className })}
         {...rest}
+        size={htmlSize}
         ref={ref}
         data-slot="native-select"
       >

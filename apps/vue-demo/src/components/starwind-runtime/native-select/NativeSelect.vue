@@ -5,17 +5,22 @@ import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "./variants"
 
 defineOptions({ inheritAttrs: false });
 
-export type NativeSelectProps = Omit<SelectHTMLAttributes, "class" | "modelValue" | "size"> &
+export type NativeSelectProps = Omit<
+  SelectHTMLAttributes,
+  "class" | "htmlSize" | "modelValue" | "size"
+> &
   VariantProps<typeof nativeSelect> & {
+    htmlSize?: number;
     class?: ClassValue;
     modelValue?: string | readonly string[] | null;
   };
 type NativeSelectDeclaredProps = {
+  htmlSize?: number;
   class?: ClassValue;
   modelValue?: string | readonly string[] | null;
   size?: NativeSelectProps["size"];
 } & /* @vue-ignore */ NativeSelectProps;
-const { size, class: className, modelValue } = defineProps<NativeSelectDeclaredProps>();
+const { size, htmlSize, class: className, modelValue } = defineProps<NativeSelectDeclaredProps>();
 defineSlots<{
   default?: () => unknown;
   icon?: () => unknown;
@@ -58,6 +63,7 @@ onUpdated(applyNativeModel);
       ref="element"
       :class="nativeSelect({ size, class: className })"
       v-bind="attrs"
+      :size="htmlSize"
       data-slot="native-select"
       @change="handleNativeModelUpdate"
     >
