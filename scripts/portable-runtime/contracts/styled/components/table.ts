@@ -125,6 +125,7 @@ export const tableStyledContract: StyledAdapterContract = {
           { type: "variantProps", variant: "table" },
         ],
         fields: [
+          { name: "containerLabel", optional: true, type: "string" },
           {
             name: "ref",
             optional: true,
@@ -135,6 +136,7 @@ export const tableStyledContract: StyledAdapterContract = {
       },
       destructure: {
         props: [
+          { name: "containerLabel", defaultValue: '"Table"' },
           { name: "ref", frameworks: ["react"] },
           { name: "class", alias: "className" },
         ],
@@ -144,11 +146,31 @@ export const tableStyledContract: StyledAdapterContract = {
         {
           type: "element",
           tag: "div",
+          leadingComments: [
+            {
+              frameworks: ["svelte"],
+              value:
+                "svelte-ignore a11y_no_noninteractive_tabindex (The labelled region scrolls sideways, so keyboard users need it in the Tab order.)",
+            },
+          ],
           attrs: [
             { name: "data-slot", value: { type: "literal", value: "table-container" } },
+            { name: "role", value: { type: "literal", value: "region" } },
+            { name: "aria-label", value: { type: "variable", name: "containerLabel" } },
+            {
+              name: "tabindex",
+              value: { type: "literal", value: "0" },
+              frameworks: ["astro", "vue"],
+            },
+            { name: "tabindex", value: { type: "literal", value: 0 }, frameworks: ["svelte"] },
+            { name: "tabIndex", value: { type: "literal", value: 0 }, frameworks: ["react"] },
             {
               name: "class",
-              value: { type: "literal", value: "relative w-full overflow-x-auto" },
+              value: {
+                type: "literal",
+                value:
+                  "relative w-full overflow-x-auto focus-visible:ring-outline/50 outline-none focus-visible:ring-[3px] focus-visible:outline-1",
+              },
             },
           ],
           children: [

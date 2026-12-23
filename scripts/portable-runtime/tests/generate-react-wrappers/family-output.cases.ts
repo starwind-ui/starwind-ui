@@ -355,7 +355,12 @@ export function defineReactFamilyOutputTests(getTempRoot: GetTempRoot): void {
     const tableVariants = await readGeneratedFile(outputRoot, "table/variants.ts");
 
     expect(compactCode(table)).toContain(compactCode('data-slot="table-container"'));
+    expect(compactCode(table)).toContain(compactCode('role="region"'));
+    expect(compactCode(table)).toContain(compactCode("aria-label={containerLabel}"));
+    expect(compactCode(table)).toContain(compactCode('containerLabel = "Table"'));
+    expect(compactCode(table)).toContain(compactCode("tabIndex={0}"));
     expect(compactCode(table)).toContain(compactCode("relative w-full overflow-x-auto"));
+    expect(compactCode(table)).toContain(compactCode("focus-visible:ring-[3px]"));
     expect(compactCode(table)).not.toContain(compactCode('role="table"'));
     expect(compactCode(table)).toContain(compactCode("table({ class: className })"));
     expect(compactCode(table)).toContain(compactCode('data-slot="table"'));

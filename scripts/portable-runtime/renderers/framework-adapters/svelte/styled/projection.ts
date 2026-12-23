@@ -549,10 +549,14 @@ export function projectSvelteStyledComponent(
           if (/^(?:on:|bind:|@|v-)/.test(attr.name)) fail(`unsupported attribute "${attr.name}"`);
         }
         let name: string;
+        let leadingComments: string[] = [];
         if (node.type === "element") {
           if (node.tagBinding && !(isNative && node.tag === specialization.semanticNativeTag))
             fail(`unsupported dynamic element "${node.tag}"`);
-          if (node.comments.some((comment) => supportsSvelteScope(comment.targetScopes)))
+          leadingComments = node.comments
+            .filter((comment) => supportsSvelteScope(comment.targetScopes))
+            .map((comment) => comment.value);
+          if (leadingComments.some((comment) => comment.includes("-->")))
             fail("unsupported element comments");
           name = node.tagBinding ? "svelte:element" : node.tag;
           if (node.tagBinding)
@@ -606,6 +610,7 @@ export function projectSvelteStyledComponent(
         const projected: SvelteStyledRenderNode = {
           type: node.type === "element" ? "element" : "component",
           name,
+          ...(leadingComments.length ? { leadingComments } : {}),
           attrs,
           children: node.children.map(project),
           selfClosing: node.selfClosing,

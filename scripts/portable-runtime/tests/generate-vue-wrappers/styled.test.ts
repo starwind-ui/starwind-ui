@@ -1470,6 +1470,11 @@ describe("generated Vue Styled wrappers", () => {
       expect(firstTree[relativePath], relativePath).toContain(':aria-label="closeLabel"');
       expect(firstTree[relativePath], relativePath).not.toContain("sr-only");
     }
+    expect(firstTree["table/Table.vue"]).toContain('containerLabel = "Table"');
+    expect(firstTree["table/Table.vue"]).toContain('role="region"');
+    expect(firstTree["table/Table.vue"]).toContain(':aria-label="containerLabel"');
+    expect(firstTree["table/Table.vue"]).toContain('tabindex="0"');
+    expect(firstTree["table/Table.vue"]).toContain("focus-visible:ring-[3px]");
     expect(firstTree["sidebar/styles.css"]).toContain("data-starwind-sidebar-tooltips");
     expect(firstTree["color-picker/ColorPicker.vue"]).toContain(
       '"update:modelValue": [value: import("@starwind-ui/vue/color-picker").ColorPickerValue]',

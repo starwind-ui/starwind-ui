@@ -441,7 +441,10 @@ export async function verifyReactFoundationCases({ page }) {
       cellClass: firstCell?.getAttribute("class") ?? null,
       cellCount: table?.querySelectorAll('[data-slot="table-cell"]').length ?? 0,
       containerClass: container?.getAttribute("class") ?? null,
+      containerLabel: container?.getAttribute("aria-label"),
+      containerRole: container?.getAttribute("role"),
       containerSlot: container?.getAttribute("data-slot"),
+      containerTabIndex: container?.tabIndex ?? null,
       footSlot: foot?.getAttribute("data-slot"),
       headClass: firstHead?.getAttribute("class") ?? null,
       headRole: firstHead?.getAttribute("role"),
@@ -459,7 +462,11 @@ export async function verifyReactFoundationCases({ page }) {
   });
   if (
     tableState.containerSlot !== "table-container" ||
+    tableState.containerRole !== "region" ||
+    tableState.containerLabel !== "Recent invoices" ||
+    tableState.containerTabIndex !== 0 ||
     tableState.containerClass?.includes("overflow-x-auto") !== true ||
+    tableState.containerClass?.includes("focus-visible:ring-[3px]") !== true ||
     tableState.tableTagName !== "TABLE" ||
     tableState.tableRole !== null ||
     tableState.tableSlot !== "table" ||

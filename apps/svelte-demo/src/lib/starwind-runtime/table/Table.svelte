@@ -4,11 +4,12 @@
   import { cx } from "tailwind-variants";
   import { table } from "./variants.js";
 
-  export type TableProps = SvelteHTMLElements["table"] & VariantProps<typeof table> & { ref?: HTMLTableElement;  };
+  export type TableProps = SvelteHTMLElements["table"] & VariantProps<typeof table> & { ref?: HTMLTableElement; "containerLabel"?: string; };
 </script>
 
 <script lang="ts">
   let {
+    containerLabel = "Table",
     "class": className,
     ref = $bindable(),
     children,
@@ -16,9 +17,13 @@
   }: TableProps = $props();
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (The labelled region scrolls sideways, so keyboard users need it in the Tab order.) -->
 <div
   data-slot={"table-container"}
-  class={"relative w-full overflow-x-auto"}
+  role={"region"}
+  aria-label={containerLabel}
+  tabindex={0}
+  class={"relative w-full overflow-x-auto focus-visible:ring-outline/50 outline-none focus-visible:ring-[3px] focus-visible:outline-1"}
 >
   <table
     class={table({ "class": cx(className) })}

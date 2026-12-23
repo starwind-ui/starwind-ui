@@ -37168,7 +37168,17 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  defaultValue: "\"Table\"",
+                  description: "Sets the accessible label for the scrollable table container.",
+                  descriptionSource: "catalog",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",
@@ -37277,7 +37287,17 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  defaultValue: "\"Table\"",
+                  description: "Sets the accessible label for the scrollable table container.",
+                  descriptionSource: "catalog",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",

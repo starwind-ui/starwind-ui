@@ -14,7 +14,7 @@ export function TableDemo() {
   return (
     <section className="space-y-4" id="runtime-table-demo">
       <h2 className="font-heading text-xl font-semibold">Table</h2>
-      <Table id="runtime-table-invoices">
+      <Table id="runtime-table-invoices" containerLabel="Recent invoices">
         <TableCaption>A list of your recent invoices</TableCaption>
         <TableHeader>
           <TableRow>
