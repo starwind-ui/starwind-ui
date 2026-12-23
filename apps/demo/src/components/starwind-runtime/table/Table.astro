@@ -4,12 +4,21 @@ import type { VariantProps } from "tailwind-variants";
 
 import { table } from "./variants";
 
-type Props = HTMLAttributes<"table"> & VariantProps<typeof table>;
+type Props = HTMLAttributes<"table"> &
+  VariantProps<typeof table> & {
+    containerLabel?: string;
+  };
 
-const { class: className, ...rest } = Astro.props;
+const { containerLabel = "Table", class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="table-container" class="relative w-full overflow-x-auto">
+<div
+  data-slot="table-container"
+  role="region"
+  aria-label={containerLabel}
+  tabindex="0"
+  class="focus-visible:ring-outline/50 relative w-full overflow-x-auto outline-none focus-visible:ring-[3px] focus-visible:outline-1"
+>
   <table {...rest} class={table({ class: className })} data-slot="table">
     <slot />
   </table>

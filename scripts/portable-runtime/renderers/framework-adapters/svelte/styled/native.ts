@@ -192,10 +192,24 @@ export function specializeSvelteStyledNative(
       root.children.length !== 1
     )
       return fail("requires one fixed native container");
+    // The container may read a prop the wrapper consumes itself, such as the
+    // Table containerLabel. Forwarded native props stay on the semantic owner.
+    const wrapperProps = new Set(
+      (component.destructure?.props ?? [])
+        .filter((prop) => supportsSvelteScope(prop.targetScopes))
+        .map((prop) => prop.alias ?? prop.name),
+    );
     if (
       root.attrs
         .filter((attr) => supportsSvelteScope(attr.targetScopes))
-        .some((attr) => attr.value?.type !== "literal" || ["spread", "ref"].includes(attr.name))
+        .some(
+          (attr) =>
+            ["spread", "ref"].includes(attr.name) ||
+            !(
+              attr.value?.type === "literal" ||
+              (attr.value?.type === "variable" && wrapperProps.has(attr.value.name))
+            ),
+        )
     )
       return fail("native container must not own forwarded props");
     root = root.children[0];
@@ -280,7 +294,16 @@ export function specializeSvelteStyledNative(
     fields.some(
       (field) =>
         !(field.name === "data-slot" && field.type === "string") &&
-        !(group.component === "aspect-ratio" && field.name === "ratio" && field.type === "number"),
+        !(
+          group.component === "aspect-ratio" &&
+          field.name === "ratio" &&
+          field.type === "number"
+        ) &&
+        !(
+          group.component === "table" &&
+          field.name === "containerLabel" &&
+          field.type === "string"
+        ),
     )
   )
     return fail("unsupported native prop field");

@@ -268,12 +268,14 @@ function renderNode(node: SvelteStyledRenderNode, models: ReadonlySet<string>): 
         );
       if (node.attachment) attrs.push(`{@attach ${node.attachment}}`);
       const start = `<${node.name}${attrs.length ? "\n" + indent(attrs.join("\n")) + "\n" : ""}`;
+      const comments = (node.leadingComments ?? []).map((comment) => `<!-- ${comment} -->`);
+      const prefix = comments.length ? `${comments.join("\n")}\n` : "";
       // Whitespace inside an empty textarea becomes its initial native value.
       if (node.type === "element" && node.name === "textarea" && !node.children.length)
-        return `${start}></textarea>`;
+        return `${prefix}${start}></textarea>`;
       return node.selfClosing
-        ? `${start}/>`
-        : `${start}>\n${indent(renderAll(node.children))}\n</${node.name}>`;
+        ? `${prefix}${start}/>`
+        : `${prefix}${start}>\n${indent(renderAll(node.children))}\n</${node.name}>`;
     }
   }
 }

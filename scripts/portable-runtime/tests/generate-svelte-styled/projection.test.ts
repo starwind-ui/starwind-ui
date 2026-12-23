@@ -11,6 +11,7 @@ import { dialogStyledContract } from "../../contracts/styled/components/dialog.j
 import { starwindStyledContracts } from "../../contracts/styled/components/index.js";
 import { sheetStyledContract } from "../../contracts/styled/components/sheet.js";
 import { sidebarStyledContract } from "../../contracts/styled/components/sidebar.js";
+import { tableStyledContract } from "../../contracts/styled/components/table.js";
 import { toastStyledContract } from "../../contracts/styled/components/toast.js";
 import { getImplementedSvelteStyledRoots } from "../../renderers/framework-adapters/svelte/inventory.js";
 import { projectSvelteStyledGroup } from "../../renderers/framework-adapters/svelte/styled/projection.js";
@@ -113,6 +114,21 @@ describe("Svelte Styled typed projection", () => {
       expect(content).not.toContain("sr-only");
     },
   );
+  it("prints the Table scroll container as a labelled keyboard region", () => {
+    const files = renderSvelteStyledFiles(
+      projectSvelteStyledGroup(projectStyledOutputComponentGroup(tableStyledContract), options),
+    );
+    const content = files.find((entry) => entry.relativePath === "table/Table.svelte")!.content;
+    expect(content).toContain('"containerLabel"?: string;');
+    expect(content).toContain('containerLabel = "Table"');
+    expect(content).toContain(
+      "<!-- svelte-ignore a11y_no_noninteractive_tabindex (The labelled region scrolls sideways, so keyboard users need it in the Tab order.) -->",
+    );
+    expect(content).toContain('role={"region"}');
+    expect(content).toContain("aria-label={containerLabel}");
+    expect(content).toContain("tabindex={0}");
+    expect(content).toContain("focus-visible:ring-[3px]");
+  });
   it("prints the Color Picker label props with today's English defaults", () => {
     const files = renderSvelteStyledFiles(
       projectSvelteStyledGroup(

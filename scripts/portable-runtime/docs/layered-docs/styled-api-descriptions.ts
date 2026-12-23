@@ -28,6 +28,7 @@ export const commonStyledPropDescriptions: Readonly<Record<string, string>> = {
   clearable: "Allows an empty value and includes the generated Clear action.",
   collapsible: "Selects how the component can collapse.",
   collisionPadding: "Sets the minimum space retained around a collision boundary.",
+  containerLabel: "Sets the accessible label for the scrollable table container.",
   controls: "Shows the browser's native media controls.",
   defaultChecked: "Sets the initial checked state when the choice is uncontrolled.",
   defaultInputValue: "Sets the initial input text when the control is uncontrolled.",

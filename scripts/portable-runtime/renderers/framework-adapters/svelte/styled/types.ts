@@ -11,6 +11,7 @@ export type SvelteStyledRenderNode =
   | {
       type: "element" | "component";
       name: string;
+      leadingComments?: string[];
       attrs: StyledOutputAttribute[];
       children: SvelteStyledRenderNode[];
       attachment?: string;

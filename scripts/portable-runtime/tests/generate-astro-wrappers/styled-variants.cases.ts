@@ -298,7 +298,12 @@ export function defineAstroStyledVariantTests(getTempRoot: GetTempRoot): void {
     const tableVariants = await readGeneratedFile(outputRoot, "table/variants.ts");
 
     expect(table).toContain('data-slot="table-container"');
+    expect(table).toContain('role="region"');
+    expect(table).toContain("aria-label={containerLabel}");
+    expect(table).toContain('containerLabel = "Table"');
+    expect(table).toContain('tabindex="0"');
     expect(table).toContain("relative w-full overflow-x-auto");
+    expect(table).toContain("focus-visible:ring-[3px]");
     expect(table).not.toContain('role="table"');
     expect(table).toContain("table({ class: className })");
     expect(table).toContain('data-slot="table"');
