@@ -2,6 +2,6 @@
 "starwind": patch
 ---
 
-The Dialog and Sheet backdrops now cover the whole screen on mobile browsers. Before, the backdrop used the large viewport height, so when the browser's address bar or toolbar was showing, part of the page below the backdrop stayed uncovered or the backdrop ran under the toolbar. The change works the same in Astro, React, Vue, and Svelte.
+Dialog and Sheet backdrops now match the visible height on mobile as the browser toolbar appears or hides. Before, the backdrop could extend below the visible area while the toolbar was open. The fix applies to Astro, React, Vue, and Svelte.
 
-Run `starwind update dialog sheet` to get the fix.
+Run `npx starwind@latest update dialog sheet` to update your copied components.
