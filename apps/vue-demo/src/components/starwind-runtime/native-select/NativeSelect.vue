@@ -64,6 +64,7 @@ onUpdated(applyNativeModel);
       :class="nativeSelect({ size, class: className })"
       v-bind="attrs"
       :size="htmlSize"
+      :data-listbox="(htmlSize ?? 1) >= 2 ? '' : undefined"
       data-slot="native-select"
       @change="handleNativeModelUpdate"
     >

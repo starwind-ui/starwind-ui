@@ -11,6 +11,7 @@ export const nativeSelect = tv({
     "focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none",
     "disabled:pointer-events-none disabled:cursor-not-allowed",
     "data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3",
+    "[&:is([multiple],[data-listbox])]:h-auto",
   ],
   variants: {
     size: {
@@ -25,7 +26,10 @@ export const nativeSelect = tv({
 });
 
 export const nativeSelectIcon = tv({
-  base: ["text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50"],
+  base: [
+    "text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50",
+    "group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden",
+  ],
   variants: {
     size: {
       sm: "end-2 size-3.5",

@@ -19,6 +19,7 @@ function NativeSelect(props: NativeSelectProps) {
         className={nativeSelect({ size, class: className })}
         {...rest}
         size={htmlSize}
+        data-listbox={(htmlSize ?? 1) >= 2 ? "" : undefined}
         ref={ref}
         data-slot="native-select"
       >

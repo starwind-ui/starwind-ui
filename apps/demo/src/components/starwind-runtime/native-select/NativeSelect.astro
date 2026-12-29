@@ -18,6 +18,7 @@ const { size, htmlSize, class: className, ...rest } = Astro.props;
     {...rest}
     class={nativeSelect({ size, class: className })}
     size={htmlSize}
+    data-listbox={(htmlSize ?? 1) >= 2 ? "" : undefined}
     data-slot="native-select"
   >
     <slot />

@@ -38,6 +38,7 @@
       class={nativeSelect({ "size": size, "class": cx(className) })}
       {...nativeProps}
       size={htmlSize}
+      data-listbox={(htmlSize ?? 1) >= 2 ? "" : undefined}
       data-slot={"native-select"}
       bind:this={ref}
     >
@@ -48,6 +49,7 @@
       class={nativeSelect({ "size": size, "class": cx(className) })}
       {...nativeProps}
       size={htmlSize}
+      data-listbox={(htmlSize ?? 1) >= 2 ? "" : undefined}
       data-slot={"native-select"}
       bind:value={value}
       bind:this={ref}
