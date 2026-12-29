@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const sheetBackdrop = tv({
   base: [
-    "fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/80",
+    "fixed inset-0 top-0 left-0 z-50 hidden h-dvh w-screen bg-black/80",
     "data-starting-style:!animate-none data-starting-style:opacity-0",
     "data-[state=open]:animate-in fade-in",
     "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
