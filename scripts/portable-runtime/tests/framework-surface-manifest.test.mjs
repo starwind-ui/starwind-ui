@@ -167,7 +167,7 @@ describe("framework surface manifest", () => {
       familySubpaths: 38,
       namespaceParts: 273,
       renderedPrimitivePaths: 259,
-      styledNormalizedPaths: 417,
+      styledNormalizedPaths: 418,
       styledRoots: 56,
     });
     expect(manifest.plannedCorrections).toEqual([]);
@@ -176,7 +176,7 @@ describe("framework surface manifest", () => {
         familySubpaths: 38,
         namespaceParts: 273,
         renderedPrimitivePaths: 257,
-        styledNormalizedPaths: 414,
+        styledNormalizedPaths: 415,
         styledRoots: 55,
       });
     }

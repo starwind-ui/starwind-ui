@@ -4,13 +4,44 @@ import type { VariantProps } from "tailwind-variants";
 
 import { table } from "./variants";
 
-type Props = HTMLAttributes<"table"> & VariantProps<typeof table>;
+type Props = HTMLAttributes<"table"> &
+  VariantProps<typeof table> & {
+    containerLabel?: string;
+  };
 
-const { class: className, ...rest } = Astro.props;
+const { containerLabel, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="table-container" class="relative w-full overflow-x-auto">
-  <table {...rest} class={table({ class: className })} data-slot="table">
+<div
+  data-slot="table-container"
+  data-sw-table-container=""
+  class="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
+>
+  <table
+    {...rest}
+    class={table({ class: className })}
+    data-container-label={containerLabel}
+    data-slot="table"
+  >
     <slot />
   </table>
 </div>
+
+<script>
+  import { observeTableContainer } from "./table-container.js";
+
+  const tables = new Map<HTMLElement, () => void>();
+  function setupTables() {
+    for (const root of document.querySelectorAll<HTMLElement>("[data-sw-table-container]")) {
+      if (!tables.has(root)) tables.set(root, observeTableContainer(root));
+    }
+  }
+
+  setupTables();
+  document.addEventListener("astro:after-swap", setupTables);
+  document.addEventListener("starwind:init", setupTables);
+  document.addEventListener("astro:before-swap", () => {
+    for (const destroy of tables.values()) destroy();
+    tables.clear();
+  });
+</script>

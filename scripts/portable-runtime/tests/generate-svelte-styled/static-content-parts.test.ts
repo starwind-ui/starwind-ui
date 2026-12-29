@@ -73,7 +73,7 @@ describe("static content consumers", () => {
     const first = await readSvelteStyledTree(root);
     await generateSvelteStyled({ outputRoot: root, roots });
     expect(await readSvelteStyledTree(root)).toEqual(first);
-    expect(first.size).toBe(28);
+    expect(first.size).toBe(29);
     expect(first).toEqual(
       new Map([...previous].filter(([file]) => roots.includes(file.split("/")[0] as never))),
     );

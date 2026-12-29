@@ -1,4 +1,4 @@
-import { renderTsValue } from "../../../shared.js";
+import { renderTsValue, tableContainerSource } from "../../../shared.js";
 import {
   getStyledPartsIdentifier,
   renderStyledTypeParameterArguments,
@@ -26,6 +26,8 @@ export function renderSvelteStyledFiles(
         : undefined,
     ),
   }));
+  if (group.component === "table")
+    files.push({ relativePath: "table/table-container.ts", content: tableContainerSource() });
   if (group.styles)
     files.push({
       relativePath: `${group.component}/${group.styles.sourceFileName ?? "styles.css"}`,

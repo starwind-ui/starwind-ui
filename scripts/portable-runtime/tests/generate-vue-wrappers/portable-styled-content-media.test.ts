@@ -60,6 +60,7 @@ const EXPECTED_FILES = [
   "table/TableHeader.vue",
   "table/TableRow.vue",
   "table/index.ts",
+  "table/table-container.ts",
   "table/variants.ts",
   "video/Video.vue",
   "video/index.ts",

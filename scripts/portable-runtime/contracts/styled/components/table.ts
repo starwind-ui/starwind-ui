@@ -118,6 +118,44 @@ export const tableStyledContract: StyledAdapterContract = {
   components: [
     {
       exportName: "Table",
+      imports: [
+        {
+          type: "named",
+          importName: "observeTableContainer",
+          source: "./table-container.js",
+          frameworks: ["react", "vue"],
+        },
+      ],
+      variables: [
+        {
+          name: "containerRef",
+          value: { type: "raw", code: "React.useRef<HTMLDivElement>(null)" },
+          frameworks: ["react"],
+        },
+      ],
+      client: {
+        astroScript: [
+          '  import { observeTableContainer } from "./table-container.js";',
+          "",
+          "  const tables = new Map<HTMLElement, () => void>();",
+          "  function setupTables() {",
+          '    for (const root of document.querySelectorAll<HTMLElement>("[data-sw-table-container]")) {',
+          "      if (!tables.has(root)) tables.set(root, observeTableContainer(root));",
+          "    }",
+          "  }",
+          "",
+          "  setupTables();",
+          '  document.addEventListener("astro:after-swap", setupTables);',
+          '  document.addEventListener("starwind:init", setupTables);',
+          '  document.addEventListener("astro:before-swap", () => {',
+          "    for (const destroy of tables.values()) destroy();",
+          "    tables.clear();",
+          "  });",
+        ],
+        reactEffect: [
+          "if (containerRef.current) return observeTableContainer(containerRef.current);",
+        ],
+      },
       forwardRef: { frameworks: ["vue"], targetType: "HTMLTableElement" },
       props: {
         extends: [
@@ -125,6 +163,7 @@ export const tableStyledContract: StyledAdapterContract = {
           { type: "variantProps", variant: "table" },
         ],
         fields: [
+          { name: "containerLabel", optional: true, type: "string" },
           {
             name: "ref",
             optional: true,
@@ -135,6 +174,7 @@ export const tableStyledContract: StyledAdapterContract = {
       },
       destructure: {
         props: [
+          { name: "containerLabel" },
           { name: "ref", frameworks: ["react"] },
           { name: "class", alias: "className" },
         ],
@@ -147,8 +187,22 @@ export const tableStyledContract: StyledAdapterContract = {
           attrs: [
             { name: "data-slot", value: { type: "literal", value: "table-container" } },
             {
+              name: "data-sw-table-container",
+              value: { type: "literal", value: "" },
+              frameworks: ["astro"],
+            },
+            {
+              name: "ref",
+              value: { type: "variable", name: "containerRef" },
+              frameworks: ["react"],
+            },
+            {
               name: "class",
-              value: { type: "literal", value: "relative w-full overflow-x-auto" },
+              value: {
+                type: "literal",
+                value:
+                  "relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline",
+              },
             },
           ],
           children: [
@@ -166,6 +220,10 @@ export const tableStyledContract: StyledAdapterContract = {
                 },
                 { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "ref", value: { type: "variable", name: "ref" }, frameworks: ["react"] },
+                {
+                  name: "data-container-label",
+                  value: { type: "variable", name: "containerLabel" },
+                },
                 { name: "data-slot", value: { type: "literal", value: "table" } },
               ],
               children: [{ type: "slot" }],
