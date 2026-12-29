@@ -274,9 +274,9 @@ export async function verifyAstroFoundationCases({ page }) {
     };
   });
   if (
-    nativeSelectState.selectCount !== 6 ||
-    nativeSelectState.wrapperCount !== 6 ||
-    nativeSelectState.iconCount !== 6 ||
+    nativeSelectState.selectCount !== 7 ||
+    nativeSelectState.wrapperCount !== 7 ||
+    nativeSelectState.iconCount !== 7 ||
     nativeSelectState.smallLabelControlId !== "runtime-native-select-sm" ||
     nativeSelectState.smallName !== "runtime-native-select-sm" ||
     nativeSelectState.smallValue !== "pst" ||
@@ -302,6 +302,30 @@ export async function verifyAstroFoundationCases({ page }) {
       `Expected Astro Native Select demo to expose native select semantics, sizing, options, custom icon, and states, got ${JSON.stringify(
         nativeSelectState,
       )}.`,
+    );
+  }
+
+  const listbox = page.getByRole("listbox", { name: "Preferred time zones" });
+  await listbox.selectOption(["est", "pst"]);
+  const listboxState = await listbox.evaluate((select) => {
+    const selectBottom = select.getBoundingClientRect().bottom;
+    const lastOption = select.options[select.size - 1];
+    const icon = select.parentElement.querySelector('[data-slot="native-select-icon"]');
+    return {
+      size: select.size,
+      lastRowVisible: lastOption?.getBoundingClientRect().bottom <= selectBottom + 1,
+      iconHidden: icon && getComputedStyle(icon).display === "none",
+      submittedValues: new FormData(select.form).getAll(select.name),
+    };
+  });
+  if (
+    listboxState.size !== 5 ||
+    !listboxState.lastRowVisible ||
+    !listboxState.iconHidden ||
+    listboxState.submittedValues.join(",") !== "est,pst"
+  ) {
+    throw new Error(
+      `Expected five visible rows and native form values, got ${JSON.stringify(listboxState)}.`,
     );
   }
 

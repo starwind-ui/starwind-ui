@@ -95,5 +95,16 @@ import {
         <NativeSelectOption value="invalid">Invalid state</NativeSelectOption>
       </NativeSelect>
     </div>
+
+    <form class="grid gap-2">
+      <Label for="runtime-native-select-listbox">Preferred time zones</Label>
+      <NativeSelect id="runtime-native-select-listbox" name="time-zones" multiple htmlSize={5}>
+        <NativeSelectOption value="est">Eastern Standard Time (EST)</NativeSelectOption>
+        <NativeSelectOption value="cst">Central Standard Time (CST)</NativeSelectOption>
+        <NativeSelectOption value="pst">Pacific Standard Time (PST)</NativeSelectOption>
+        <NativeSelectOption value="ist">India Standard Time (IST)</NativeSelectOption>
+        <NativeSelectOption value="jst">Japan Standard Time (JST)</NativeSelectOption>
+      </NativeSelect>
+    </form>
   </div>
 </section>

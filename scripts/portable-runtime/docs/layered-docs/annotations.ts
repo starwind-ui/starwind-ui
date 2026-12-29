@@ -444,6 +444,16 @@ export const styledDocsAnnotations: Record<string, StyledDocsAnnotation> = {
     groupId: "form-input",
     docsPage: componentPage("native-select"),
     foundation: { type: "styled-only" },
+    styledApi: {
+      NativeSelect: {
+        props: {
+          htmlSize: {
+            description:
+              "Sets how many options are visible at once. A value of 2 or more displays a listbox. Use multiple to allow more than one selection.",
+          },
+        },
+      },
+    },
   },
   "navigation-menu": {
     groupId: "navigation",

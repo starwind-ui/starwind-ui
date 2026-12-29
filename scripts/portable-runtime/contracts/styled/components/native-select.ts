@@ -9,6 +9,7 @@ type NativeSelectNativePartOptions = {
 };
 
 const nativeSelectNativePartClassName = "bg-[Canvas] text-[CanvasText]";
+const nativeSelectListbox = ":is([multiple],[data-listbox])";
 
 const chevronDownImport = {
   importName: "ChevronDown",
@@ -89,6 +90,7 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
         "focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none",
         "disabled:pointer-events-none disabled:cursor-not-allowed",
         "data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3",
+        `[&${nativeSelectListbox}]:h-auto`,
       ],
       variants: {
         size: {
@@ -102,7 +104,10 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
       },
     },
     nativeSelectIcon: {
-      base: ["text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50"],
+      base: [
+        "text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50",
+        `group-has-[>select${nativeSelectListbox}]/native-select:hidden`,
+      ],
       variants: {
         size: {
           sm: "end-2 size-3.5",
@@ -133,11 +138,13 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
             type: "React.Ref<HTMLSelectElement>",
             frameworks: ["react"],
           },
+          { name: "htmlSize", optional: true, type: "number" },
         ],
       },
       destructure: {
         props: [
           { name: "size" },
+          { name: "htmlSize" },
           { name: "ref", frameworks: ["react"] },
           { name: "class", alias: "className" },
         ],
@@ -169,6 +176,11 @@ export const nativeSelectStyledContract: StyledAdapterContract = {
                   },
                 },
                 { name: "spread", value: { type: "variable", name: "rest" } },
+                { name: "size", value: { type: "variable", name: "htmlSize" } },
+                {
+                  name: "data-listbox",
+                  value: { type: "raw", code: '(htmlSize ?? 1) >= 2 ? "" : undefined' },
+                },
                 { name: "ref", value: { type: "variable", name: "ref" }, frameworks: ["react"] },
                 { name: "data-slot", value: { type: "literal", value: "native-select" } },
               ],

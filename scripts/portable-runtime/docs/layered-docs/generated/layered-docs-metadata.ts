@@ -12903,7 +12903,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             name: "nativeSelect",
             exportName: "NativeSelectVariants",
-            baseClassCount: 26,
+            baseClassCount: 27,
             options: [
               {
                 name: "size",
@@ -12920,7 +12920,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             name: "nativeSelectIcon",
             exportName: "NativeSelectVariants",
-            baseClassCount: 6,
+            baseClassCount: 7,
             options: [
               {
                 name: "size",
@@ -12956,6 +12956,21 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             attribute: "data-error-visible",
             selector: "data-error-visible:focus-visible:ring-error/40",
+            source: "variant-class",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "[&:is([multiple],[data-listbox])]:h-auto",
+            source: "variant-class",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "data-listbox",
+            source: "render-attribute",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden",
             source: "variant-class",
           },
           {
@@ -30909,6 +30924,14 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
               exportName: "NativeSelect",
               props: [
                 {
+                  name: "htmlSize",
+                  type: "number",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Sets how many options are visible at once. A value of 2 or more displays a listbox. Use multiple to allow more than one selection.",
+                  descriptionSource: "annotation",
+                },
+                {
                   name: "size",
                   type: "\"sm\" | \"md\" | \"lg\"",
                   required: false,
@@ -30969,6 +30992,14 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
             {
               exportName: "NativeSelect",
               props: [
+                {
+                  name: "htmlSize",
+                  type: "number",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Sets how many options are visible at once. A value of 2 or more displays a listbox. Use multiple to allow more than one selection.",
+                  descriptionSource: "annotation",
+                },
                 {
                   name: "size",
                   type: "\"sm\" | \"md\" | \"lg\"",
