@@ -19,7 +19,7 @@
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/charts": "^1.5.0",
-    "astro": "7.4.1",
+    "astro": "7.4.7",
     "embla-carousel": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
     "tailwind-merge": "^3.7.0",
