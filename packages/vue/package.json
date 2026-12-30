@@ -167,6 +167,10 @@
       "types": "./dist/switch/index.d.ts",
       "import": "./dist/switch/index.js"
     },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "import": "./dist/table/index.js"
+    },
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",
       "import": "./dist/tabs/index.js"

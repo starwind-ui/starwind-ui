@@ -1,3 +1,5 @@
+"use client";
+
 import { initThemeController } from "@starwind-ui/react/theme";
 import { IconMoon as Moon, IconSun as Sun } from "@tabler/icons-react";
 import * as React from "react";

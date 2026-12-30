@@ -2,6 +2,7 @@
   import type { SvelteHTMLElements } from "svelte/elements";
   import type { VariantProps } from "tailwind-variants";
   import { cx } from "tailwind-variants";
+  import { createTable } from "@starwind-ui/svelte/table";
   import { table } from "./variants.js";
 
   export type TableProps = SvelteHTMLElements["table"] & VariantProps<typeof table> & { ref?: HTMLTableElement; "containerLabel"?: string; };
@@ -15,15 +16,19 @@
     children,
     ...rest
   }: TableProps = $props();
+
+  function attachTable(element: HTMLDivElement): () => void {
+    const instance = createTable(element, { containerLabel });
+    return () => instance.destroy();
+  }
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (The labelled region scrolls sideways, so keyboard users need it in the Tab order.) -->
 <div
   data-slot={"table-container"}
-  role={"region"}
-  aria-label={containerLabel}
-  tabindex={0}
+  data-sw-table
+  data-container-label={containerLabel}
   class={"relative w-full overflow-x-auto focus-visible:ring-outline/50 outline-none focus-visible:ring-[3px] focus-visible:outline-1"}
+  {@attach attachTable}
 >
   <table
     class={table({ "class": cx(className) })}

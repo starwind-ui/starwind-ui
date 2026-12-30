@@ -96,6 +96,11 @@
       "svelte": "./dist/theme/index.js",
       "default": "./dist/theme/index.js"
     },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "svelte": "./dist/table/index.js",
+      "default": "./dist/table/index.js"
+    },
     "./avatar": {
       "types": "./dist/avatar/index.d.ts",
       "svelte": "./dist/avatar/index.js",

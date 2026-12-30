@@ -135,6 +135,7 @@ export * from "./select";
 export * from "./sidebar";
 export * from "./slider";
 export * from "./switch";
+export * from "./table";
 export * from "./tabs";
 export * from "./theme";
 export * from "./toast";

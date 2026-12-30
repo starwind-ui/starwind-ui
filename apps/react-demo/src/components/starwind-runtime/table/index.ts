@@ -1,3 +1,5 @@
+"use client";
+
 import Table from "./Table";
 import TableBody from "./TableBody";
 import TableCaption from "./TableCaption";

@@ -326,6 +326,7 @@ export {
   type SwitchOptions,
   type SwitchSetCheckedOptions,
 } from "./components/switch";
+export { createTable, type TableInstance, type TableOptions } from "./components/table";
 export {
   createTabs,
   type TabsActivationDirection,

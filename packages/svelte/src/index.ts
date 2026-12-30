@@ -145,6 +145,7 @@ export {
 } from "./sidebar/index.js";
 export * from "./slider/index.js";
 export * from "./switch/index.js";
+export * from "./table/index.js";
 export * from "./tabs/index.js";
 export * from "./theme/index.js";
 export * from "./toast/index.js";

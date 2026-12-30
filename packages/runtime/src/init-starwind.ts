@@ -35,6 +35,7 @@ import { createSelect } from "./components/select";
 import { initSidebarController } from "./components/sidebar";
 import { createSlider } from "./components/slider";
 import { createSwitch } from "./components/switch";
+import { createTable } from "./components/table";
 import { createTabs } from "./components/tabs";
 import { createToastManager } from "./components/toast";
 import { createToggle } from "./components/toggle";
@@ -167,6 +168,11 @@ const initializerEntries = [
     cleanupOrder: 14,
     create: (scrollAreaRoot) => createScrollArea(scrollAreaRoot),
     selector: "[data-sw-scroll-area]",
+  },
+  {
+    cleanupOrder: 14,
+    create: (tableRoot) => createTable(tableRoot),
+    selector: "[data-sw-table]",
   },
   {
     cleanupOrder: 15,
