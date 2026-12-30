@@ -5,6 +5,12 @@ packages:
 linkWorkspacePackages: true
 preferWorkspacePackages: true
 
+packageExtensions:
+  # astro2tsx uses emnapi 1.x. Keep its WASM runtime paired with the same major as its core.
+  "@astrojs/astro2tsx@0.1.3":
+    dependencies:
+      "@emnapi/runtime": 1.11.3
+
 onlyBuiltDependencies:
   - '@biomejs/biome'
   - esbuild
@@ -45,6 +51,9 @@ overrides:
   ajv@>=6.0.0 <7.0.0: 6.14.0
   brace-expansion@<2.0.0: ^1.1.21
   brace-expansion@>=4.0.0 <5.0.12: ^5.0.12
+  "cross-spawn@>=7.0.0 <7.1.1": 7.1.1
+  "css-select@7>css-what": 8.1.0
+  "css-select@7>domutils": 4.1.0
   devalue@<5.9.3: ^5.9.3
   fast-uri@>=3.0.0 <3.1.9: 3.1.9
   http-cache-semantics@<=4.2.0: ^4.3.0
@@ -52,12 +61,17 @@ overrides:
   js-yaml@>=4.0.0 <4.3.2: 4.3.2
   nanoid@<3.3.18: 3.3.18
   postcss@<=8.5.17: ^8.5.18
+  "semver@>=7.0.0 <7.8.6": 7.8.6
   sharp@<0.35.5: ^0.35.5
   smol-toml@<1.8.1: ^1.8.1
   source-map-js@>=1.0.0 <1.2.2: 1.2.2
   svgo@>=4.0.0 <4.1.0: ^4.1.0
-  vite@>=7.0.0 <7.3.7: 7.3.7
-  vite@>=8.0.0 <8.1.6: 8.1.6
+  "svgo>css-select": 7.0.0
+  "svgo>css-what": 8.1.0
+  "terser@>=5.0.0 <5.51.3": 5.51.3
+  vite@>=7.0.0 <7.3.8: 7.3.8
+  vite@>=8.0.0 <8.1.7: 8.1.7
+  vite@>=8.3.0 <8.3.7: 8.3.7
   yaml@>=2.0.0 <2.8.3: 2.9.0
 
 patchedDependencies:
