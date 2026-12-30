@@ -1,7 +1,0 @@
-{
-  "components": {
-    "dialog": "patch",
-    "sheet": "patch"
-  },
-  "impact": "source"
-}
