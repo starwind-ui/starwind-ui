@@ -1,6 +1,6 @@
 {
   "name": "@starwind-ui/astro",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Accessible Astro primitives for Starwind UI, powered by the shared framework-neutral Runtime.",
   "license": "MIT",
   "homepage": "https://starwind.dev/",
@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
-    "astro": "^7.4.1",
+    "astro": "7.4.7",
     "prettier": "3.8.3",
     "typescript": "^5.9.3"
   },

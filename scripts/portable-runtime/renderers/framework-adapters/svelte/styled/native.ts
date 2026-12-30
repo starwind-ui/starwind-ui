@@ -285,7 +285,16 @@ export function specializeSvelteStyledNative(
           field.name === "containerLabel" &&
           field.type === "string"
         ) &&
-        !(group.component === "aspect-ratio" && field.name === "ratio" && field.type === "number"),
+        !(
+          group.component === "aspect-ratio" &&
+          field.name === "ratio" &&
+          field.type === "number"
+        ) &&
+        !(
+          group.component === "native-select" &&
+          field.name === "htmlSize" &&
+          field.type === "number"
+        ),
     )
   )
     return fail("unsupported native prop field");

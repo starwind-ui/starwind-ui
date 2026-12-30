@@ -379,6 +379,8 @@ export function defineReactFamilyOutputTests(getTempRoot: GetTempRoot): void {
     );
     expect(compactCode(tableCaption)).toContain(compactCode('data-slot="table-caption"'));
     expect(table.trimStart()).toMatch(/^"use client"/);
+    expect(table).toContain("const containerRef = React.useRef<HTMLDivElement>(null)");
+    expect(table).toContain("ref={containerRef}");
     expect(tableIndex).not.toContain('"use client"');
     expect(tableIndex).toContain("Root: Table");
     expect(tableIndex).toContain("const TableVariants =");

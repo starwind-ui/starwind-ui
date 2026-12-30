@@ -274,9 +274,9 @@ export async function verifyAstroFoundationCases({ page }) {
     };
   });
   if (
-    nativeSelectState.selectCount !== 6 ||
-    nativeSelectState.wrapperCount !== 6 ||
-    nativeSelectState.iconCount !== 6 ||
+    nativeSelectState.selectCount !== 7 ||
+    nativeSelectState.wrapperCount !== 7 ||
+    nativeSelectState.iconCount !== 7 ||
     nativeSelectState.smallLabelControlId !== "runtime-native-select-sm" ||
     nativeSelectState.smallName !== "runtime-native-select-sm" ||
     nativeSelectState.smallValue !== "pst" ||
@@ -302,6 +302,30 @@ export async function verifyAstroFoundationCases({ page }) {
       `Expected Astro Native Select demo to expose native select semantics, sizing, options, custom icon, and states, got ${JSON.stringify(
         nativeSelectState,
       )}.`,
+    );
+  }
+
+  const listbox = page.getByRole("listbox", { name: "Preferred time zones" });
+  await listbox.selectOption(["est", "pst"]);
+  const listboxState = await listbox.evaluate((select) => {
+    const selectBottom = select.getBoundingClientRect().bottom;
+    const lastOption = select.options[select.size - 1];
+    const icon = select.parentElement.querySelector('[data-slot="native-select-icon"]');
+    return {
+      size: select.size,
+      lastRowVisible: lastOption?.getBoundingClientRect().bottom <= selectBottom + 1,
+      iconHidden: icon && getComputedStyle(icon).display === "none",
+      submittedValues: new FormData(select.form).getAll(select.name),
+    };
+  });
+  if (
+    listboxState.size !== 5 ||
+    !listboxState.lastRowVisible ||
+    !listboxState.iconHidden ||
+    listboxState.submittedValues.join(",") !== "est,pst"
+  ) {
+    throw new Error(
+      `Expected five visible rows and native form values, got ${JSON.stringify(listboxState)}.`,
     );
   }
 
@@ -482,6 +506,8 @@ export async function verifyAstroFoundationCases({ page }) {
       )}.`,
     );
   }
+
+  await verifyTableReinsertion(page);
 
   const aspectRatioState = await page.evaluate(() => {
     const demoRoot = document.querySelector("#runtime-aspect-ratio-demo");
@@ -938,4 +964,46 @@ async function verifyAstroProseCases({ page }) {
       )}.`,
     );
   }
+}
+
+// Exercise the generated Astro script during an in-page update, without a page swap.
+export async function verifyTableReinsertion(page) {
+  await page.evaluate(async () => {
+    const host = document.createElement("section");
+    host.innerHTML = `<div data-sw-table-container style="width:200px;overflow:auto">
+      <table style="width:500px"><caption>Invoices</caption><tbody><tr><td>Paid</td></tr></tbody></table>
+    </div>`;
+    const root = host.firstElementChild;
+    const table = root.querySelector("table");
+    const settle = () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    try {
+      document.body.append(host);
+      document.dispatchEvent(new Event("starwind:init"));
+      await settle();
+      if (root.tabIndex !== 0) throw new Error("Wide Table did not initialize");
+      host.remove();
+      await settle();
+      if (root.hasAttribute("tabindex") || root.hasAttribute("role"))
+        throw new Error("Detached Table retained scroll semantics");
+
+      // A disconnected node has no layout. Simulate overflow to expose leaked listeners.
+      Object.defineProperty(root, "scrollWidth", { configurable: true, value: 500 });
+      table.setAttribute("data-container-label", "New invoices");
+      table.dispatchEvent(new Event("load"));
+      await settle();
+      if (root.hasAttribute("role")) throw new Error("Detached Table still observes updates");
+      delete root.scrollWidth;
+
+      document.body.append(host);
+      await settle();
+      if (root.tabIndex !== 0 || root.getAttribute("aria-label") !== "New invoices")
+        throw new Error("Reinserted Table did not resume observation");
+      table.style.width = "160px";
+      await settle();
+      if (root.hasAttribute("tabindex")) throw new Error("Reinserted Table kept a stale tab stop");
+    } finally {
+      host.remove();
+    }
+  });
 }

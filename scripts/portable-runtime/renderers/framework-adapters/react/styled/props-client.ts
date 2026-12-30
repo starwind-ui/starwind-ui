@@ -233,10 +233,12 @@ export function renderComponentBody(
   const destructure = renderDestructure(component.destructure, namedSlots, hasChildren);
   const nativeOverlayControl = renderAlertDialogButtonControlSetup(component);
   const variables = renderVariables(component.variables ?? [], REACT_FRAMEWORK);
+  const ref = component.client?.wrapperRef;
+  const wrapperRef = ref ? `const ${ref.name} = React.useRef<${ref.targetType}>(null);` : "";
   const clientEffect = renderClientEffect(component, runtimeImportContext);
   const renderedReturn = renderReturn(component.render, primitiveAliases);
 
-  return [destructure, nativeOverlayControl, variables, clientEffect, renderedReturn]
+  return [destructure, nativeOverlayControl, variables, wrapperRef, clientEffect, renderedReturn]
     .filter(Boolean)
     .map((block) => indentBlock(block, 1))
     .join("\n\n");

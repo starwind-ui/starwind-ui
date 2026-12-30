@@ -18,25 +18,27 @@ export function observeTableContainer(container: HTMLElement): () => void {
 
     container.tabIndex = 0;
     container.setAttribute("role", "region");
+    const label = table.getAttribute("data-container-label")?.trim();
     const labelledBy = table.getAttribute("aria-labelledby")?.trim();
-    if (labelledBy) {
-      container.setAttribute("aria-labelledby", labelledBy);
-      container.removeAttribute("aria-label");
-    } else {
-      container.removeAttribute("aria-labelledby");
-      container.setAttribute(
-        "aria-label",
-        table.getAttribute("data-container-label")?.trim() ||
-          table.getAttribute("aria-label")?.trim() ||
-          table.caption?.textContent?.trim() ||
-          "Table",
-      );
-    }
+    if (!label && labelledBy) container.setAttribute("aria-labelledby", labelledBy);
+    else container.removeAttribute("aria-labelledby");
+
+    // A resolved ID reference takes precedence. Keep a name if its target disappears.
+    container.setAttribute(
+      "aria-label",
+      label ||
+        table.getAttribute("aria-label")?.trim() ||
+        table.caption?.textContent?.trim() ||
+        "Table",
+    );
   };
 
   const resize = new ResizeObserver(update);
   resize.observe(container);
   resize.observe(table);
+  // Intrinsic image size can change scrollWidth without resizing either observed box.
+  container.addEventListener("load", update, true);
+  container.addEventListener("error", update, true);
   const changes = new MutationObserver(update);
   changes.observe(table, {
     attributes: true,
@@ -56,6 +58,8 @@ export function observeTableContainer(container: HTMLElement): () => void {
   update();
 
   return () => {
+    container.removeEventListener("load", update, true);
+    container.removeEventListener("error", update, true);
     resize.disconnect();
     changes.disconnect();
     clear();

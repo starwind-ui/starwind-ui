@@ -207,6 +207,7 @@ export type StyledOutputPrimitiveAlias = {
 };
 
 export type StyledOutputClientBehavior = {
+  wrapperRef?: { name: string; targetType: string };
   effectDependencies?: string;
   effects: string[];
   setup: string[];

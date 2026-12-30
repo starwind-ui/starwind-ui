@@ -83,7 +83,9 @@ describe("generated Vue portable Styled control groups", () => {
     expect(openingTag(inputButton, "Button")).toContain(':type="type"');
     expect(input).toContain('data-slot="input-group-control"');
     expect(inputTextarea).toContain('data-slot="input-group-control"');
-    expect(openingTag(nativeSelect, "select")).toContain('data-slot="native-select"');
+    const select = openingTag(nativeSelect, "select");
+    expect(select).toContain(':size="htmlSize"');
+    expect(select).toContain('data-slot="native-select"');
     expect(openingTag(textarea, "textarea")).toContain("data-sw-textarea");
     expect(openingTag(textarea, "textarea")).toContain(':data-slot="dataSlot"');
   });
@@ -150,7 +152,7 @@ function assertSingleAttrsBinding(source: string, tag: string): void {
 }
 
 function openingTag(source: string, tag: string): string {
-  const match = source.match(new RegExp(`<${tag}\\b[\\s\\S]*?>`));
+  const match = source.match(new RegExp(`<${tag}\\b(?:[^"'<>]|"[^"]*"|'[^']*')*>`));
   if (!match) throw new TypeError(`Missing <${tag}> opening tag.`);
   return match[0];
 }

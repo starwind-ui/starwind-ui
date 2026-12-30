@@ -12903,7 +12903,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             name: "nativeSelect",
             exportName: "NativeSelectVariants",
-            baseClassCount: 26,
+            baseClassCount: 27,
             options: [
               {
                 name: "size",
@@ -12920,7 +12920,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             name: "nativeSelectIcon",
             exportName: "NativeSelectVariants",
-            baseClassCount: 6,
+            baseClassCount: 7,
             options: [
               {
                 name: "size",
@@ -12956,6 +12956,21 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           {
             attribute: "data-error-visible",
             selector: "data-error-visible:focus-visible:ring-error/40",
+            source: "variant-class",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "[&:is([multiple],[data-listbox])]:h-auto",
+            source: "variant-class",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "data-listbox",
+            source: "render-attribute",
+          },
+          {
+            attribute: "data-listbox",
+            selector: "group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden",
             source: "variant-class",
           },
           {
@@ -16081,6 +16096,11 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           "table-row",
         ],
         stateSelectors: [
+          {
+            attribute: "data-container-label",
+            selector: "data-container-label",
+            source: "render-attribute",
+          },
           {
             attribute: "data-state",
             value: "selected",
@@ -30909,6 +30929,14 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
               exportName: "NativeSelect",
               props: [
                 {
+                  name: "htmlSize",
+                  type: "number",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Sets how many options are visible at once. A value of 2 or more displays a listbox. Use multiple to allow more than one selection.",
+                  descriptionSource: "annotation",
+                },
+                {
                   name: "size",
                   type: "\"sm\" | \"md\" | \"lg\"",
                   required: false,
@@ -30969,6 +30997,14 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
             {
               exportName: "NativeSelect",
               props: [
+                {
+                  name: "htmlSize",
+                  type: "number",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Sets how many options are visible at once. A value of 2 or more displays a listbox. Use multiple to allow more than one selection.",
+                  descriptionSource: "annotation",
+                },
                 {
                   name: "size",
                   type: "\"sm\" | \"md\" | \"lg\"",
@@ -37168,7 +37204,16 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Names the scroll region when the table overflows horizontally. This overrides the table’s accessible name. If you omit it, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  descriptionSource: "annotation",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",
@@ -37277,7 +37322,16 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Names the scroll region when the table overflows horizontally. This overrides the table’s accessible name. If you omit it, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  descriptionSource: "annotation",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",
@@ -43929,7 +43983,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "carousel",
       displayName: "Carousel",
       category: "viewport-measurement",
-      registryVersion: "1.1.0",
+      registryVersion: "1.1.1",
       packages: [
         {
           framework: "astro",
@@ -52481,7 +52535,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "color-picker",
       displayName: "Color Picker",
       category: "form-value-control",
-      registryVersion: "1.2.0",
+      registryVersion: "1.3.0",
       packages: [
         {
           framework: "astro",
@@ -56450,7 +56504,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "combobox",
       displayName: "Combobox",
       category: "floating-value-control",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -59912,7 +59966,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "context-menu",
       displayName: "Context Menu",
       category: "composite-menu-overlay",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -73218,7 +73272,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "menu",
       displayName: "Menu",
       category: "composite-menu-overlay",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",
@@ -83874,7 +83928,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "progress",
       displayName: "Progress",
       category: "static-semantic",
-      registryVersion: "1.0.4",
+      registryVersion: "1.0.5",
       packages: [
         {
           framework: "astro",
@@ -87886,7 +87940,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "select",
       displayName: "Select",
       category: "floating-value-control",
-      registryVersion: "1.4.0",
+      registryVersion: "1.4.1",
       packages: [
         {
           framework: "astro",
@@ -95432,7 +95486,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
       id: "tabs",
       displayName: "Tabs",
       category: "controlled-value-group",
-      registryVersion: "1.3.0",
+      registryVersion: "1.3.1",
       packages: [
         {
           framework: "astro",

@@ -3,7 +3,7 @@
   "version": "2.2.0",
   "setup": {
     "astro": {
-      "adapterPackage": { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+      "adapterPackage": { "name": "@starwind-ui/astro", "range": "^1.7.0" },
       "packageRequirements": [
         { "name": "@tabler/icons", "range": "^3" },
         { "name": "@tailwindcss/forms", "range": "^0.5" },
@@ -15,7 +15,7 @@
       ]
     },
     "react": {
-      "adapterPackage": { "name": "@starwind-ui/react", "range": "^1.6.0" },
+      "adapterPackage": { "name": "@starwind-ui/react", "range": "^1.7.0" },
       "packageRequirements": [
         { "name": "@tabler/icons-react", "range": "^3" },
         { "name": "@tailwindcss/forms", "range": "^0.5" },
@@ -27,14 +27,14 @@
       ]
     },
     "vue": {
-      "adapterPackage": { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+      "adapterPackage": { "name": "@starwind-ui/vue", "range": "^1.7.0" },
       "packageRequirements": [
         { "name": "tailwind-merge", "range": "^3.7.0" },
         { "name": "vue", "range": ">=3.5.21" }
       ]
     },
     "svelte": {
-      "adapterPackage": { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+      "adapterPackage": { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
       "packageRequirements": [
         { "name": "svelte", "range": ">=5.29.0 <6" },
         { "name": "tailwind-merge", "range": "^3.7.0" }
@@ -66,7 +66,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -88,7 +88,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -110,7 +110,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -132,7 +132,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -163,7 +163,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -185,7 +185,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -207,7 +207,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -229,7 +229,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -264,7 +264,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -290,7 +290,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -316,7 +316,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -342,7 +342,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -373,7 +373,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -395,7 +395,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -417,7 +417,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -439,7 +439,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -470,7 +470,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -492,7 +492,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -514,7 +514,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -536,7 +536,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -567,7 +567,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -589,7 +589,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -611,7 +611,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -633,7 +633,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -642,8 +642,8 @@
     },
     {
       "name": "spinner",
-      "sourceVersion": "1.1.3",
-      "version": "1.1.3",
+      "sourceVersion": "1.1.4",
+      "version": "1.1.4",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -664,7 +664,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -687,7 +687,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -710,7 +710,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -732,7 +732,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -787,7 +787,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -833,7 +833,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -879,7 +879,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -925,7 +925,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -980,7 +980,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1028,7 +1028,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1076,7 +1076,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -1123,7 +1123,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -1163,7 +1163,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1193,7 +1193,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1223,7 +1223,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -1253,7 +1253,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1284,7 +1284,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1306,7 +1306,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1328,7 +1328,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -1350,7 +1350,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1397,7 +1397,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1435,7 +1435,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1473,7 +1473,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -1511,7 +1511,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1546,7 +1546,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1574,7 +1574,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1602,7 +1602,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -1629,7 +1629,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -1661,7 +1661,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1683,7 +1683,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1705,7 +1705,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -1727,7 +1727,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -1736,8 +1736,8 @@
     },
     {
       "name": "combobox",
-      "sourceVersion": "1.4.0",
-      "version": "1.4.0",
+      "sourceVersion": "1.5.0",
+      "version": "1.5.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -1814,7 +1814,7 @@
           ],
           "componentDependencies": ["input-group"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1894,7 +1894,7 @@
           ],
           "componentDependencies": ["input-group"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -1974,7 +1974,7 @@
           ],
           "componentDependencies": ["input-group"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -2053,7 +2053,7 @@
           ],
           "componentDependencies": ["input-group"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2063,8 +2063,8 @@
     },
     {
       "name": "color-picker",
-      "sourceVersion": "2.4.0",
-      "version": "2.4.0",
+      "sourceVersion": "2.5.0",
+      "version": "2.5.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -2137,7 +2137,7 @@
           ],
           "componentDependencies": ["input", "native-select", "popover", "select"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -2213,7 +2213,7 @@
           ],
           "componentDependencies": ["input", "native-select", "popover", "select"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -2289,8 +2289,8 @@
           ],
           "componentDependencies": ["input", "native-select", "popover", "select"],
           "packageRequirements": [
-            { "name": "@starwind-ui/runtime", "range": "^1.6.0" },
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/runtime", "range": "^1.7.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -2365,7 +2365,7 @@
           ],
           "componentDependencies": ["input", "native-select", "popover", "select"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2397,7 +2397,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2420,7 +2420,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2443,7 +2443,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -2466,7 +2466,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2518,7 +2518,7 @@
           ],
           "componentDependencies": ["button", "input", "textarea"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2561,7 +2561,7 @@
           ],
           "componentDependencies": ["button", "input", "textarea"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2604,7 +2604,7 @@
           ],
           "componentDependencies": ["button", "input", "textarea"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -2647,7 +2647,7 @@
           ],
           "componentDependencies": ["button", "input", "textarea"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2695,7 +2695,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -2735,7 +2735,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -2775,7 +2775,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -2814,7 +2814,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -2882,7 +2882,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -2940,7 +2940,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -2998,7 +2998,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -3056,7 +3056,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -3065,8 +3065,8 @@
     },
     {
       "name": "native-select",
-      "sourceVersion": "1.1.3",
-      "version": "1.1.3",
+      "sourceVersion": "1.2.0",
+      "version": "1.2.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -3074,7 +3074,7 @@
           "files": [
             {
               "path": "src/components/starwind/native-select/NativeSelect.astro",
-              "content": "---\nimport ChevronDown from \"@tabler/icons/outline/chevron-down.svg\";\nimport type { HTMLAttributes } from \"astro/types\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\ntype Props = Omit<HTMLAttributes<\"select\">, \"size\"> & VariantProps<typeof nativeSelect>;\n\nconst { size, class: className, ...rest } = Astro.props;\n---\n\n<div class={nativeSelectWrapper()} data-size={size} data-slot=\"native-select-wrapper\">\n  <select {...rest} class={nativeSelect({ size, class: className })} data-slot=\"native-select\">\n    <slot />\n  </select>\n\n  <slot name=\"icon\">\n    <ChevronDown\n      class={nativeSelectIcon({ size })}\n      aria-hidden=\"true\"\n      data-slot=\"native-select-icon\"\n    />\n  </slot>\n</div>\n"
+              "content": "---\nimport ChevronDown from \"@tabler/icons/outline/chevron-down.svg\";\nimport type { HTMLAttributes } from \"astro/types\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\ntype Props = Omit<HTMLAttributes<\"select\">, \"size\"> & VariantProps<typeof nativeSelect> & {\n  htmlSize?: number;\n};\n\nconst { size, htmlSize, class: className, ...rest } = Astro.props;\n---\n\n<div class={nativeSelectWrapper()} data-size={size} data-slot=\"native-select-wrapper\">\n  <select\n    {...rest}\n    class={nativeSelect({ size, class: className })}\n    size={htmlSize}\n    data-listbox={(htmlSize ?? 1) >= 2 ? \"\" : undefined}\n    data-slot=\"native-select\"\n  >\n    <slot />\n  </select>\n\n  <slot name=\"icon\">\n    <ChevronDown\n      class={nativeSelectIcon({ size })}\n      aria-hidden=\"true\"\n      data-slot=\"native-select-icon\"\n    />\n  </slot>\n</div>\n"
             },
             {
               "path": "src/components/starwind/native-select/NativeSelectOptGroup.astro",
@@ -3090,12 +3090,12 @@
             },
             {
               "path": "src/components/starwind/native-select/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\n    \"group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n  ],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 pe-8 ps-2 text-sm\",\n      md: \"h-11 pe-9 ps-3 text-base\",\n      lg: \"h-12 pe-10 ps-4 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\n    \"group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n  ],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n    \"[&:is([multiple],[data-listbox])]:h-auto\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 pe-8 ps-2 text-sm\",\n      md: \"h-11 pe-9 ps-3 text-base\",\n      lg: \"h-12 pe-10 ps-4 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n    \"group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
             }
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3106,7 +3106,7 @@
           "files": [
             {
               "path": "src/components/starwind/native-select/NativeSelect.tsx",
-              "content": "import { IconChevronDown as ChevronDown } from \"@tabler/icons-react\";\nimport type * as React from \"react\";\nimport type { VariantProps } from \"tailwind-variants\";\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\nexport type NativeSelectProps = Omit<React.ComponentPropsWithoutRef<\"select\">, \"size\"> &\n  VariantProps<typeof nativeSelect> & {\n    ref?: React.Ref<HTMLSelectElement>;\n    icon?: React.ReactNode;\n  };\n\nfunction NativeSelect(props: NativeSelectProps) {\n  const { size, ref, className, children, icon, ...rest } = props;\n\n  return (\n    <div\n      className={nativeSelectWrapper()}\n      data-size={size}\n      data-slot=\"native-select-wrapper\"\n    >\n      <select\n        className={nativeSelect({ size, class: className })}\n        {...rest}\n        ref={ref}\n        data-slot=\"native-select\"\n      >\n        {children}\n      </select>\n\n      {icon ?? (\n        <ChevronDown\n          className={nativeSelectIcon({ size })}\n          aria-hidden=\"true\"\n          data-slot=\"native-select-icon\"\n        />\n      )}\n    </div>\n  );\n}\n\nexport default NativeSelect;\n"
+              "content": "import { IconChevronDown as ChevronDown } from \"@tabler/icons-react\";\nimport type * as React from \"react\";\nimport type { VariantProps } from \"tailwind-variants\";\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\nexport type NativeSelectProps = Omit<React.ComponentPropsWithoutRef<\"select\">, \"size\"> &\n  VariantProps<typeof nativeSelect> & {\n    ref?: React.Ref<HTMLSelectElement>;\n    htmlSize?: number;\n    icon?: React.ReactNode;\n  };\n\nfunction NativeSelect(props: NativeSelectProps) {\n  const { size, htmlSize, ref, className, children, icon, ...rest } = props;\n\n  return (\n    <div\n      className={nativeSelectWrapper()}\n      data-size={size}\n      data-slot=\"native-select-wrapper\"\n    >\n      <select\n        className={nativeSelect({ size, class: className })}\n        {...rest}\n        size={htmlSize}\n        data-listbox={(htmlSize ?? 1) >= 2 ? \"\" : undefined}\n        ref={ref}\n        data-slot=\"native-select\"\n      >\n        {children}\n      </select>\n\n      {icon ?? (\n        <ChevronDown\n          className={nativeSelectIcon({ size })}\n          aria-hidden=\"true\"\n          data-slot=\"native-select-icon\"\n        />\n      )}\n    </div>\n  );\n}\n\nexport default NativeSelect;\n"
             },
             {
               "path": "src/components/starwind/native-select/NativeSelectOptGroup.tsx",
@@ -3122,12 +3122,12 @@
             },
             {
               "path": "src/components/starwind/native-select/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\n    \"group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n  ],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 pe-8 ps-2 text-sm\",\n      md: \"h-11 pe-9 ps-3 text-base\",\n      lg: \"h-12 pe-10 ps-4 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\n    \"group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n  ],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n    \"[&:is([multiple],[data-listbox])]:h-auto\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 pe-8 ps-2 text-sm\",\n      md: \"h-11 pe-9 ps-3 text-base\",\n      lg: \"h-12 pe-10 ps-4 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n    \"group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
             }
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3138,7 +3138,7 @@
           "files": [
             {
               "path": "src/components/starwind/native-select/NativeSelect.vue",
-              "content": "<script setup lang=\"ts\">\nimport type { ClassValue, VariantProps } from \"tailwind-variants\";\nimport { onMounted, onUpdated, ref, type SelectHTMLAttributes, useAttrs } from \"vue\";\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\ndefineOptions({ inheritAttrs: false });\n\nexport type NativeSelectProps = Omit<SelectHTMLAttributes, \"class\" | \"modelValue\" | \"size\"> &\n  VariantProps<typeof nativeSelect> & {\n    class?: ClassValue;\n    modelValue?: string | readonly string[] | null;\n  };\ntype NativeSelectDeclaredProps = {\n  class?: ClassValue;\n  modelValue?: string | readonly string[] | null;\n  size?: NativeSelectProps[\"size\"];\n} & /* @vue-ignore */ NativeSelectProps;\nconst { size, class: className, modelValue } = defineProps<NativeSelectDeclaredProps>();\ndefineSlots<{\n  default?: () => unknown;\n  icon?: () => unknown;\n}>();\nconst attrs = useAttrs();\nconst emit = defineEmits<{\n  \"update:modelValue\": [value: string | readonly string[] | null];\n}>();\nconst element = ref<HTMLSelectElement | null>(null);\ndefineExpose({ element });\n\nfunction handleNativeModelUpdate(event: Event): void {\n  const control = event.target as HTMLSelectElement;\n  emit(\n    \"update:modelValue\",\n    control.multiple\n      ? Array.from(control.selectedOptions, (option) => option.value)\n      : control.value,\n  );\n}\n\nfunction applyNativeModel(): void {\n  const control = element.value;\n  if (!control || modelValue === undefined) return;\n  if (typeof modelValue === \"string\" || modelValue === null) {\n    const next = modelValue ?? \"\";\n    if (control.value !== next) control.value = next;\n    return;\n  }\n  for (const option of control.options) option.selected = modelValue.includes(option.value);\n}\n\nonMounted(applyNativeModel);\nonUpdated(applyNativeModel);\n</script>\n\n<template>\n  <div :class=\"nativeSelectWrapper()\" :data-size=\"size\" data-slot=\"native-select-wrapper\">\n    <select\n      ref=\"element\"\n      :class=\"nativeSelect({ size, class: className })\"\n      v-bind=\"attrs\"\n      data-slot=\"native-select\"\n      @change=\"handleNativeModelUpdate\"\n    >\n      <slot />\n    </select>\n    <slot name=\"icon\">\n      <svg\n        xmlns=\"http://www.w3.org/2000/svg\"\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        stroke-width=\"2\"\n        stroke-linecap=\"round\"\n        stroke-linejoin=\"round\"\n        aria-hidden=\"true\"\n        :class=\"nativeSelectIcon({ size })\"\n        data-slot=\"native-select-icon\"\n      >\n        <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n        <path d=\"M6 9l6 6l6 -6\" />\n      </svg>\n    </slot>\n  </div>\n</template>\n"
+              "content": "<script setup lang=\"ts\">\nimport type { ClassValue, VariantProps } from \"tailwind-variants\";\nimport { onMounted, onUpdated, ref, type SelectHTMLAttributes, useAttrs } from \"vue\";\nimport { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from \"./variants\";\n\ndefineOptions({ inheritAttrs: false });\n\nexport type NativeSelectProps = Omit<\n  SelectHTMLAttributes,\n  \"class\" | \"htmlSize\" | \"modelValue\" | \"size\"\n> &\n  VariantProps<typeof nativeSelect> & {\n    htmlSize?: number;\n    class?: ClassValue;\n    modelValue?: string | readonly string[] | null;\n  };\ntype NativeSelectDeclaredProps = {\n  htmlSize?: number;\n  class?: ClassValue;\n  modelValue?: string | readonly string[] | null;\n  size?: NativeSelectProps[\"size\"];\n} & /* @vue-ignore */ NativeSelectProps;\nconst { size, htmlSize, class: className, modelValue } = defineProps<NativeSelectDeclaredProps>();\ndefineSlots<{\n  default?: () => unknown;\n  icon?: () => unknown;\n}>();\nconst attrs = useAttrs();\nconst emit = defineEmits<{\n  \"update:modelValue\": [value: string | readonly string[] | null];\n}>();\nconst element = ref<HTMLSelectElement | null>(null);\ndefineExpose({ element });\n\nfunction handleNativeModelUpdate(event: Event): void {\n  const control = event.target as HTMLSelectElement;\n  emit(\n    \"update:modelValue\",\n    control.multiple\n      ? Array.from(control.selectedOptions, (option) => option.value)\n      : control.value,\n  );\n}\n\nfunction applyNativeModel(): void {\n  const control = element.value;\n  if (!control || modelValue === undefined) return;\n  if (typeof modelValue === \"string\" || modelValue === null) {\n    const next = modelValue ?? \"\";\n    if (control.value !== next) control.value = next;\n    return;\n  }\n  for (const option of control.options) option.selected = modelValue.includes(option.value);\n}\n\nonMounted(applyNativeModel);\nonUpdated(applyNativeModel);\n</script>\n\n<template>\n  <div :class=\"nativeSelectWrapper()\" :data-size=\"size\" data-slot=\"native-select-wrapper\">\n    <select\n      ref=\"element\"\n      :class=\"nativeSelect({ size, class: className })\"\n      v-bind=\"attrs\"\n      :size=\"htmlSize\"\n      :data-listbox=\"(htmlSize ?? 1) >= 2 ? '' : undefined\"\n      data-slot=\"native-select\"\n      @change=\"handleNativeModelUpdate\"\n    >\n      <slot />\n    </select>\n    <slot name=\"icon\">\n      <svg\n        xmlns=\"http://www.w3.org/2000/svg\"\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        stroke-width=\"2\"\n        stroke-linecap=\"round\"\n        stroke-linejoin=\"round\"\n        aria-hidden=\"true\"\n        :class=\"nativeSelectIcon({ size })\"\n        data-slot=\"native-select-icon\"\n      >\n        <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n        <path d=\"M6 9l6 6l6 -6\" />\n      </svg>\n    </slot>\n  </div>\n</template>\n"
             },
             {
               "path": "src/components/starwind/native-select/NativeSelectOptGroup.vue",
@@ -3154,12 +3154,12 @@
             },
             {
               "path": "src/components/starwind/native-select/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\"group/native-select relative w-fit has-[select:disabled]:opacity-50\"],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 ps-2 pe-8 text-sm\",\n      md: \"h-11 ps-3 pe-9 text-base\",\n      lg: \"h-12 ps-4 pe-10 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\"],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\"group/native-select relative w-fit has-[select:disabled]:opacity-50\"],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n    \"[&:is([multiple],[data-listbox])]:h-auto\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 ps-2 pe-8 text-sm\",\n      md: \"h-11 ps-3 pe-9 text-base\",\n      lg: \"h-12 ps-4 pe-10 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n    \"group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
             }
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -3169,7 +3169,7 @@
           "files": [
             {
               "path": "src/components/starwind/native-select/NativeSelect.svelte",
-              "content": "<script module lang=\"ts\">\n  import type { Snippet } from \"svelte\";\n  import type { SvelteHTMLElements } from \"svelte/elements\";\n  import type { VariantProps } from \"tailwind-variants\";\n  import { cx } from \"tailwind-variants\";\n  import { nativeSelect, nativeSelectWrapper, nativeSelectIcon } from \"./variants.js\";\n\n  export type NativeSelectProps = Omit<SvelteHTMLElements[\"select\"], \"size\" | \"defaultValue\" | \"defaultvalue\"> & VariantProps<typeof nativeSelect> & { ref?: HTMLSelectElement;  icon?: Snippet; };\n</script>\n\n<script lang=\"ts\">\n  let {\n    size,\n    \"class\": className,\n    value = $bindable(),\n    ref = $bindable(),\n    icon,\n    children,\n    ...rest\n  }: NativeSelectProps = $props();\n\n  let nativeProps = $derived.by(() => {\n    const props = { ...rest };\n    for (const key of [\"size\",\"defaultValue\",\"defaultvalue\"]) delete (props as Record<string, unknown>)[key];\n    return props;\n  });\n</script>\n\n<div\n  class={nativeSelectWrapper({  })}\n  data-size={size}\n  data-slot={\"native-select-wrapper\"}\n>\n  {#if nativeProps.multiple && value === undefined}\n    <svelte:element\n      this={\"select\"}\n      class={nativeSelect({ \"size\": size, \"class\": cx(className) })}\n      {...nativeProps}\n      data-slot={\"native-select\"}\n      bind:this={ref}\n    >\n      {@render children?.()}\n    </svelte:element>\n  {:else}\n    <select\n      class={nativeSelect({ \"size\": size, \"class\": cx(className) })}\n      {...nativeProps}\n      data-slot={\"native-select\"}\n      bind:value={value}\n      bind:this={ref}\n    >\n      {@render children?.()}\n    </select>\n  {/if}\n  {#if icon}{@render icon()}{:else}<svg\n    xmlns={\"http://www.w3.org/2000/svg\"}\n    viewBox={\"0 0 24 24\"}\n    fill={\"none\"}\n    stroke={\"currentColor\"}\n    stroke-width={\"2\"}\n    stroke-linecap={\"round\"}\n    stroke-linejoin={\"round\"}\n    aria-hidden={\"true\"}\n    class={nativeSelectIcon({ \"size\": size })}\n    data-slot={\"native-select-icon\"}\n  >\n    <path\n      stroke={\"none\"}\n      d={\"M0 0h24v24H0z\"}\n      fill={\"none\"}\n    />\n    <path\n      d={\"M6 9l6 6l6 -6\"}\n    />\n  </svg>{/if}\n</div>\n"
+              "content": "<script module lang=\"ts\">\n  import type { Snippet } from \"svelte\";\n  import type { SvelteHTMLElements } from \"svelte/elements\";\n  import type { VariantProps } from \"tailwind-variants\";\n  import { cx } from \"tailwind-variants\";\n  import { nativeSelect, nativeSelectWrapper, nativeSelectIcon } from \"./variants.js\";\n\n  export type NativeSelectProps = Omit<SvelteHTMLElements[\"select\"], \"size\" | \"defaultValue\" | \"defaultvalue\"> & VariantProps<typeof nativeSelect> & { ref?: HTMLSelectElement; \"htmlSize\"?: number; icon?: Snippet; };\n</script>\n\n<script lang=\"ts\">\n  let {\n    size,\n    htmlSize,\n    \"class\": className,\n    value = $bindable(),\n    ref = $bindable(),\n    icon,\n    children,\n    ...rest\n  }: NativeSelectProps = $props();\n\n  let nativeProps = $derived.by(() => {\n    const props = { ...rest };\n    for (const key of [\"size\",\"defaultValue\",\"defaultvalue\"]) delete (props as Record<string, unknown>)[key];\n    return props;\n  });\n</script>\n\n<div\n  class={nativeSelectWrapper({  })}\n  data-size={size}\n  data-slot={\"native-select-wrapper\"}\n>\n  {#if nativeProps.multiple && value === undefined}\n    <svelte:element\n      this={\"select\"}\n      class={nativeSelect({ \"size\": size, \"class\": cx(className) })}\n      {...nativeProps}\n      size={htmlSize}\n      data-listbox={(htmlSize ?? 1) >= 2 ? \"\" : undefined}\n      data-slot={\"native-select\"}\n      bind:this={ref}\n    >\n      {@render children?.()}\n    </svelte:element>\n  {:else}\n    <select\n      class={nativeSelect({ \"size\": size, \"class\": cx(className) })}\n      {...nativeProps}\n      size={htmlSize}\n      data-listbox={(htmlSize ?? 1) >= 2 ? \"\" : undefined}\n      data-slot={\"native-select\"}\n      bind:value={value}\n      bind:this={ref}\n    >\n      {@render children?.()}\n    </select>\n  {/if}\n  {#if icon}{@render icon()}{:else}<svg\n    xmlns={\"http://www.w3.org/2000/svg\"}\n    viewBox={\"0 0 24 24\"}\n    fill={\"none\"}\n    stroke={\"currentColor\"}\n    stroke-width={\"2\"}\n    stroke-linecap={\"round\"}\n    stroke-linejoin={\"round\"}\n    aria-hidden={\"true\"}\n    class={nativeSelectIcon({ \"size\": size })}\n    data-slot={\"native-select-icon\"}\n  >\n    <path\n      stroke={\"none\"}\n      d={\"M0 0h24v24H0z\"}\n      fill={\"none\"}\n    />\n    <path\n      d={\"M6 9l6 6l6 -6\"}\n    />\n  </svg>{/if}\n</div>\n"
             },
             {
               "path": "src/components/starwind/native-select/NativeSelectOptGroup.svelte",
@@ -3185,12 +3185,12 @@
             },
             {
               "path": "src/components/starwind/native-select/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\"group/native-select relative w-fit has-[select:disabled]:opacity-50\"],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 ps-2 pe-8 text-sm\",\n      md: \"h-11 ps-3 pe-9 text-base\",\n      lg: \"h-12 ps-4 pe-10 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\"],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const nativeSelectWrapper = tv({\n  base: [\"group/native-select relative w-fit has-[select:disabled]:opacity-50\"],\n});\n\nexport const nativeSelect = tv({\n  base: [\n    \"border-input dark:bg-input/30 text-foreground ring-offset-background w-full rounded-md border bg-transparent shadow-xs\",\n    \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground appearance-none bg-none select-none\",\n    \"focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:transition-none\",\n    \"disabled:pointer-events-none disabled:cursor-not-allowed\",\n    \"data-error-visible:border-error data-error-visible:focus-visible:ring-error/40 data-error-visible:focus-visible:ring-3\",\n    \"[&:is([multiple],[data-listbox])]:h-auto\",\n  ],\n  variants: {\n    size: {\n      sm: \"h-9 ps-2 pe-8 text-sm\",\n      md: \"h-11 ps-3 pe-9 text-base\",\n      lg: \"h-12 ps-4 pe-10 text-lg\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport const nativeSelectIcon = tv({\n  base: [\n    \"text-foreground pointer-events-none absolute top-1/2 -translate-y-1/2 opacity-50\",\n    \"group-has-[>select:is([multiple],[data-listbox])]/native-select:hidden\",\n  ],\n  variants: {\n    size: {\n      sm: \"end-2 size-3.5\",\n      md: \"end-3 size-4\",\n      lg: \"end-4 size-5\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n"
             }
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3250,7 +3250,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3302,7 +3302,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3354,7 +3354,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -3405,7 +3405,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3461,7 +3461,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3509,7 +3509,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -3557,7 +3557,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -3604,7 +3604,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3636,7 +3636,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3659,7 +3659,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3682,7 +3682,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -3705,7 +3705,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3741,7 +3741,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3768,7 +3768,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3795,7 +3795,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -3822,7 +3822,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3858,7 +3858,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3885,7 +3885,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -3912,7 +3912,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -3938,7 +3938,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -3993,7 +3993,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4040,7 +4040,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4087,7 +4087,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -4134,7 +4134,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4145,7 +4145,7 @@
     {
       "name": "select",
       "sourceVersion": "2.3.0",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -4210,7 +4210,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -4278,7 +4278,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -4346,7 +4346,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -4413,7 +4413,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4445,7 +4445,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4468,7 +4468,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4491,7 +4491,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -4514,7 +4514,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4550,7 +4550,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4577,7 +4577,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4604,7 +4604,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -4631,7 +4631,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4675,7 +4675,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -4709,7 +4709,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -4743,7 +4743,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -4777,7 +4777,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -4795,7 +4795,7 @@
           "files": [
             {
               "path": "src/components/starwind/table/Table.astro",
-              "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nimport { table } from \"./variants\";\n\ntype Props = HTMLAttributes<\"table\"> & VariantProps<typeof table> & {\n  containerLabel?: string;\n};\n\nconst { containerLabel, class: className, ...rest } = Astro.props;\n---\n\n<div\n  data-slot=\"table-container\"\n  data-sw-table-container=\"\"\n  class=\"relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline\"\n>\n  <table\n    {...rest}\n    class={table({ class: className })}\n    data-container-label={containerLabel}\n    data-slot=\"table\"\n  >\n    <slot />\n  </table>\n</div>\n\n<script>\n  import { observeTableContainer } from \"./table-container.js\";\n\n  const tables = new Map<HTMLElement, () => void>();\n  function setupTables() {\n    for (const root of document.querySelectorAll<HTMLElement>(\"[data-sw-table-container]\")) {\n      if (!tables.has(root)) tables.set(root, observeTableContainer(root));\n    }\n  }\n\n  setupTables();\n  document.addEventListener(\"astro:after-swap\", setupTables);\n  document.addEventListener(\"starwind:init\", setupTables);\n  document.addEventListener(\"astro:before-swap\", () => {\n    for (const destroy of tables.values()) destroy();\n    tables.clear();\n  });\n</script>\n"
+              "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nimport { table } from \"./variants\";\n\ntype Props = HTMLAttributes<\"table\"> & VariantProps<typeof table> & {\n  containerLabel?: string;\n};\n\nconst { containerLabel, class: className, ...rest } = Astro.props;\n---\n\n<div\n  data-slot=\"table-container\"\n  data-sw-table-container=\"\"\n  class=\"relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline\"\n>\n  <table\n    {...rest}\n    class={table({ class: className })}\n    data-container-label={containerLabel}\n    data-slot=\"table\"\n  >\n    <slot />\n  </table>\n</div>\n\n<script>\n  import { observeTableContainer } from \"./table-container.js\";\n\n  const selector = \"[data-sw-table-container]\";\n  const tables = new Map<HTMLElement, () => void>();\n\n  function connect(root: HTMLElement) {\n    if (!tables.has(root)) tables.set(root, observeTableContainer(root));\n  }\n\n  const updates = new MutationObserver((records) => {\n    for (const [root, destroy] of tables) {\n      if (!document.contains(root)) {\n        destroy();\n        tables.delete(root);\n      }\n    }\n    for (const record of records) {\n      for (const node of record.addedNodes) {\n        if (!(node instanceof HTMLElement) || !document.contains(node)) continue;\n        if (node.matches(selector)) connect(node);\n        node.querySelectorAll<HTMLElement>(selector).forEach(connect);\n      }\n    }\n  });\n\n  function setupTables() {\n    document.querySelectorAll<HTMLElement>(selector).forEach(connect);\n    updates.observe(document, { childList: true, subtree: true });\n  }\n\n  setupTables();\n  document.addEventListener(\"astro:after-swap\", setupTables);\n  document.addEventListener(\"starwind:init\", setupTables);\n  document.addEventListener(\"astro:before-swap\", () => {\n    updates.disconnect();\n    for (const destroy of tables.values()) destroy();\n    tables.clear();\n  });\n</script>\n"
             },
             {
               "path": "src/components/starwind/table/TableBody.astro",
@@ -4831,7 +4831,7 @@
             },
             {
               "path": "src/components/starwind/table/table-container.ts",
-              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (labelledBy) {\n      container.setAttribute(\"aria-labelledby\", labelledBy);\n      container.removeAttribute(\"aria-label\");\n    } else {\n      container.removeAttribute(\"aria-labelledby\");\n      container.setAttribute(\n        \"aria-label\",\n        table.getAttribute(\"data-container-label\")?.trim() ||\n          table.getAttribute(\"aria-label\")?.trim() ||\n          table.caption?.textContent?.trim() ||\n          \"Table\",\n      );\n    }\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
+              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const label = table.getAttribute(\"data-container-label\")?.trim();\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (!label && labelledBy) container.setAttribute(\"aria-labelledby\", labelledBy);\n    else container.removeAttribute(\"aria-labelledby\");\n\n    // A resolved ID reference takes precedence. Keep a name if its target disappears.\n    container.setAttribute(\n      \"aria-label\",\n      label ||\n        table.getAttribute(\"aria-label\")?.trim() ||\n        table.caption?.textContent?.trim() ||\n        \"Table\",\n    );\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  // Intrinsic image size can change scrollWidth without resizing either observed box.\n  container.addEventListener(\"load\", update, true);\n  container.addEventListener(\"error\", update, true);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    container.removeEventListener(\"load\", update, true);\n    container.removeEventListener(\"error\", update, true);\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
             },
             {
               "path": "src/components/starwind/table/variants.ts",
@@ -4840,7 +4840,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4886,7 +4886,7 @@
             },
             {
               "path": "src/components/starwind/table/table-container.ts",
-              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (labelledBy) {\n      container.setAttribute(\"aria-labelledby\", labelledBy);\n      container.removeAttribute(\"aria-label\");\n    } else {\n      container.removeAttribute(\"aria-labelledby\");\n      container.setAttribute(\n        \"aria-label\",\n        table.getAttribute(\"data-container-label\")?.trim() ||\n          table.getAttribute(\"aria-label\")?.trim() ||\n          table.caption?.textContent?.trim() ||\n          \"Table\",\n      );\n    }\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
+              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const label = table.getAttribute(\"data-container-label\")?.trim();\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (!label && labelledBy) container.setAttribute(\"aria-labelledby\", labelledBy);\n    else container.removeAttribute(\"aria-labelledby\");\n\n    // A resolved ID reference takes precedence. Keep a name if its target disappears.\n    container.setAttribute(\n      \"aria-label\",\n      label ||\n        table.getAttribute(\"aria-label\")?.trim() ||\n        table.caption?.textContent?.trim() ||\n        \"Table\",\n    );\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  // Intrinsic image size can change scrollWidth without resizing either observed box.\n  container.addEventListener(\"load\", update, true);\n  container.addEventListener(\"error\", update, true);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    container.removeEventListener(\"load\", update, true);\n    container.removeEventListener(\"error\", update, true);\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
             },
             {
               "path": "src/components/starwind/table/variants.ts",
@@ -4895,7 +4895,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -4941,7 +4941,7 @@
             },
             {
               "path": "src/components/starwind/table/table-container.ts",
-              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (labelledBy) {\n      container.setAttribute(\"aria-labelledby\", labelledBy);\n      container.removeAttribute(\"aria-label\");\n    } else {\n      container.removeAttribute(\"aria-labelledby\");\n      container.setAttribute(\n        \"aria-label\",\n        table.getAttribute(\"data-container-label\")?.trim() ||\n          table.getAttribute(\"aria-label\")?.trim() ||\n          table.caption?.textContent?.trim() ||\n          \"Table\",\n      );\n    }\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
+              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const label = table.getAttribute(\"data-container-label\")?.trim();\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (!label && labelledBy) container.setAttribute(\"aria-labelledby\", labelledBy);\n    else container.removeAttribute(\"aria-labelledby\");\n\n    // A resolved ID reference takes precedence. Keep a name if its target disappears.\n    container.setAttribute(\n      \"aria-label\",\n      label ||\n        table.getAttribute(\"aria-label\")?.trim() ||\n        table.caption?.textContent?.trim() ||\n        \"Table\",\n    );\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  // Intrinsic image size can change scrollWidth without resizing either observed box.\n  container.addEventListener(\"load\", update, true);\n  container.addEventListener(\"error\", update, true);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    container.removeEventListener(\"load\", update, true);\n    container.removeEventListener(\"error\", update, true);\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
             },
             {
               "path": "src/components/starwind/table/variants.ts",
@@ -4950,7 +4950,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -4996,7 +4996,7 @@
             },
             {
               "path": "src/components/starwind/table/table-container.ts",
-              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (labelledBy) {\n      container.setAttribute(\"aria-labelledby\", labelledBy);\n      container.removeAttribute(\"aria-label\");\n    } else {\n      container.removeAttribute(\"aria-labelledby\");\n      container.setAttribute(\n        \"aria-label\",\n        table.getAttribute(\"data-container-label\")?.trim() ||\n          table.getAttribute(\"aria-label\")?.trim() ||\n          table.caption?.textContent?.trim() ||\n          \"Table\",\n      );\n    }\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
+              "content": "/** The Table wrapper owns the scroll region. Keep ordinary tables out of the tab order. */\nexport function observeTableContainer(container: HTMLElement): () => void {\n  const table = container.querySelector(\":scope > table\");\n  if (!(table instanceof HTMLTableElement)) return () => {};\n\n  function clear() {\n    container.removeAttribute(\"tabindex\");\n    container.removeAttribute(\"role\");\n    container.removeAttribute(\"aria-label\");\n    container.removeAttribute(\"aria-labelledby\");\n  }\n\n  const update = () => {\n    if (container.scrollWidth <= container.clientWidth) {\n      clear();\n      return;\n    }\n\n    container.tabIndex = 0;\n    container.setAttribute(\"role\", \"region\");\n    const label = table.getAttribute(\"data-container-label\")?.trim();\n    const labelledBy = table.getAttribute(\"aria-labelledby\")?.trim();\n    if (!label && labelledBy) container.setAttribute(\"aria-labelledby\", labelledBy);\n    else container.removeAttribute(\"aria-labelledby\");\n\n    // A resolved ID reference takes precedence. Keep a name if its target disappears.\n    container.setAttribute(\n      \"aria-label\",\n      label ||\n        table.getAttribute(\"aria-label\")?.trim() ||\n        table.caption?.textContent?.trim() ||\n        \"Table\",\n    );\n  };\n\n  const resize = new ResizeObserver(update);\n  resize.observe(container);\n  resize.observe(table);\n  // Intrinsic image size can change scrollWidth without resizing either observed box.\n  container.addEventListener(\"load\", update, true);\n  container.addEventListener(\"error\", update, true);\n  const changes = new MutationObserver(update);\n  changes.observe(table, {\n    attributes: true,\n    attributeFilter: [\n      \"aria-label\",\n      \"aria-labelledby\",\n      \"class\",\n      \"data-container-label\",\n      \"hidden\",\n      \"style\",\n      \"width\",\n    ],\n    characterData: true,\n    childList: true,\n    subtree: true,\n  });\n  update();\n\n  return () => {\n    container.removeEventListener(\"load\", update, true);\n    container.removeEventListener(\"error\", update, true);\n    resize.disconnect();\n    changes.disconnect();\n    clear();\n  };\n}\n"
             },
             {
               "path": "src/components/starwind/table/variants.ts",
@@ -5005,7 +5005,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5015,8 +5015,8 @@
     },
     {
       "name": "toast",
-      "sourceVersion": "2.1.2",
-      "version": "2.1.2",
+      "sourceVersion": "2.2.0",
+      "version": "2.2.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -5069,7 +5069,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -5125,7 +5125,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -5181,7 +5181,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -5236,7 +5236,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5276,7 +5276,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5306,7 +5306,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5336,7 +5336,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -5366,7 +5366,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5405,7 +5405,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5436,7 +5436,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5467,7 +5467,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -5497,7 +5497,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5528,7 +5528,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5551,7 +5551,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5574,7 +5574,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -5596,7 +5596,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5627,7 +5627,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5649,7 +5649,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5671,7 +5671,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -5693,7 +5693,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5728,7 +5728,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5755,7 +5755,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5782,7 +5782,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -5809,7 +5809,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5841,7 +5841,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5863,7 +5863,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5885,7 +5885,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -5907,7 +5907,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -5946,7 +5946,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -5977,7 +5977,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -6008,7 +6008,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -6039,7 +6039,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -6049,8 +6049,8 @@
     },
     {
       "name": "carousel",
-      "sourceVersion": "2.1.0",
-      "version": "2.1.0",
+      "sourceVersion": "2.1.1",
+      "version": "2.1.1",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -6087,7 +6087,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6127,7 +6127,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6167,8 +6167,8 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/runtime", "range": "^1.6.0" },
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/runtime", "range": "^1.7.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -6207,7 +6207,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -6307,7 +6307,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tanstack/charts", "range": "^1.5.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6399,7 +6399,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tanstack/charts", "range": "^1.5.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6491,7 +6491,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "@tanstack/charts", "range": "^1.5.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
@@ -6583,7 +6583,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "@tanstack/charts", "range": "^1.5.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6616,7 +6616,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6638,7 +6638,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6660,7 +6660,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -6682,7 +6682,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6721,7 +6721,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6751,7 +6751,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6781,7 +6781,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -6811,7 +6811,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -6854,7 +6854,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6890,7 +6890,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -6926,7 +6926,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -6961,7 +6961,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -6971,8 +6971,8 @@
     },
     {
       "name": "dialog",
-      "sourceVersion": "2.2.0",
-      "version": "2.2.0",
+      "sourceVersion": "2.3.0",
+      "version": "2.3.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -7020,12 +7020,12 @@
             },
             {
               "path": "src/components/starwind/dialog/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-screen w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute top-5.5 end-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-dvh w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute top-5.5 end-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7076,12 +7076,12 @@
             },
             {
               "path": "src/components/starwind/dialog/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-screen w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute top-5.5 end-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-dvh w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute top-5.5 end-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7132,12 +7132,12 @@
             },
             {
               "path": "src/components/starwind/dialog/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-screen w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute end-5.5 top-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-dvh w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute end-5.5 top-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -7187,12 +7187,12 @@
             },
             {
               "path": "src/components/starwind/dialog/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-screen w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute end-5.5 top-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const dialogBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 h-dvh w-screen bg-black/80 duration-200\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n  ],\n});\n\nexport const dialogContent = tv({\n  base: [\n    \"fixed top-16 right-auto left-[50%] z-50 translate-x-[-50%] sm:top-[50%] sm:translate-y-[-50%]\",\n    \"bg-background w-full max-w-md rounded-lg border p-8 shadow-lg\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards transition-[translate,scale,opacity] duration-200\",\n    \"fade-in zoom-in-95 slide-in-from-bottom-2\",\n    \"fade-out zoom-out-95 slide-out-to-bottom-2\",\n    \"data-[state=open]:data-nested-dialog-open:-translate-y-[calc(50%-var(--nested-offset)*var(--nested-dialogs,1))]\",\n    \"data-[state=open]:data-nested-dialog-open:scale-[calc(1-var(--nested-scale)*var(--nested-dialogs,1))]\",\n    \"max-sm:data-[state=open]:data-nested-dialog-open:translate-y-[calc(var(--nested-offset)*var(--nested-dialogs,1))]\",\n  ],\n});\n\nexport const dialogCloseButton = tv({\n  base: [\n    \"text-muted-foreground\",\n    \"absolute end-5.5 top-5.5 rounded-sm [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const dialogDescription = tv({\n  base: \"text-muted-foreground\",\n});\n\nexport const dialogFooter = tv({\n  base: \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n});\n\nexport const dialogHeader = tv({\n  base: \"flex flex-col space-y-2 text-center sm:text-start\",\n});\n\nexport const dialogTitle = tv({\n  base: \"font-heading text-xl leading-none font-semibold tracking-tight\",\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -7203,7 +7203,7 @@
     {
       "name": "dropdown",
       "sourceVersion": "3.5.0",
-      "version": "3.5.0",
+      "version": "3.5.1",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -7288,7 +7288,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7376,7 +7376,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7464,7 +7464,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -7551,7 +7551,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -7595,7 +7595,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -7630,7 +7630,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -7665,7 +7665,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -7699,7 +7699,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -7709,7 +7709,7 @@
     {
       "name": "context-menu",
       "sourceVersion": "2.4.0",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -7790,7 +7790,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7874,7 +7874,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -7958,7 +7958,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -8041,7 +8041,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8051,8 +8051,8 @@
     },
     {
       "name": "sheet",
-      "sourceVersion": "2.2.0",
-      "version": "2.2.0",
+      "sourceVersion": "2.3.0",
+      "version": "2.3.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -8096,12 +8096,12 @@
             },
             {
               "path": "src/components/starwind/sheet/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute top-4 end-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\n    \"text-muted-foreground text-sm\",\n  ],\n});\n\nexport const sheetFooter = tv({\n  base: [\n    \"mt-auto flex flex-col gap-2 p-4\",\n  ],\n});\n\nexport const sheetHeader = tv({\n  base: [\n    \"flex flex-col gap-1.5 p-4\",\n  ],\n});\n\nexport const sheetTitle = tv({\n  base: [\n    \"text-foreground font-heading font-semibold\",\n  ],\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-dvh w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute top-4 end-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\n    \"text-muted-foreground text-sm\",\n  ],\n});\n\nexport const sheetFooter = tv({\n  base: [\n    \"mt-auto flex flex-col gap-2 p-4\",\n  ],\n});\n\nexport const sheetHeader = tv({\n  base: [\n    \"flex flex-col gap-1.5 p-4\",\n  ],\n});\n\nexport const sheetTitle = tv({\n  base: [\n    \"text-foreground font-heading font-semibold\",\n  ],\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -8148,12 +8148,12 @@
             },
             {
               "path": "src/components/starwind/sheet/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute top-4 end-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\n    \"text-muted-foreground text-sm\",\n  ],\n});\n\nexport const sheetFooter = tv({\n  base: [\n    \"mt-auto flex flex-col gap-2 p-4\",\n  ],\n});\n\nexport const sheetHeader = tv({\n  base: [\n    \"flex flex-col gap-1.5 p-4\",\n  ],\n});\n\nexport const sheetTitle = tv({\n  base: [\n    \"text-foreground font-heading font-semibold\",\n  ],\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-dvh w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute top-4 end-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\n    \"text-muted-foreground text-sm\",\n  ],\n});\n\nexport const sheetFooter = tv({\n  base: [\n    \"mt-auto flex flex-col gap-2 p-4\",\n  ],\n});\n\nexport const sheetHeader = tv({\n  base: [\n    \"flex flex-col gap-1.5 p-4\",\n  ],\n});\n\nexport const sheetTitle = tv({\n  base: [\n    \"text-foreground font-heading font-semibold\",\n  ],\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -8200,12 +8200,12 @@
             },
             {
               "path": "src/components/starwind/sheet/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute end-4 top-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\"text-muted-foreground text-sm\"],\n});\n\nexport const sheetFooter = tv({\n  base: [\"mt-auto flex flex-col gap-2 p-4\"],\n});\n\nexport const sheetHeader = tv({\n  base: [\"flex flex-col gap-1.5 p-4\"],\n});\n\nexport const sheetTitle = tv({\n  base: [\"text-foreground font-heading font-semibold\"],\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-dvh w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute end-4 top-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\"text-muted-foreground text-sm\"],\n});\n\nexport const sheetFooter = tv({\n  base: [\"mt-auto flex flex-col gap-2 p-4\"],\n});\n\nexport const sheetHeader = tv({\n  base: [\"flex flex-col gap-1.5 p-4\"],\n});\n\nexport const sheetTitle = tv({\n  base: [\"text-foreground font-heading font-semibold\"],\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -8251,12 +8251,12 @@
             },
             {
               "path": "src/components/starwind/sheet/variants.ts",
-              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute end-4 top-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\"text-muted-foreground text-sm\"],\n});\n\nexport const sheetFooter = tv({\n  base: [\"mt-auto flex flex-col gap-2 p-4\"],\n});\n\nexport const sheetHeader = tv({\n  base: [\"flex flex-col gap-1.5 p-4\"],\n});\n\nexport const sheetTitle = tv({\n  base: [\"text-foreground font-heading font-semibold\"],\n});\n"
+              "content": "import { tv } from \"tailwind-variants\";\n\nexport const sheetBackdrop = tv({\n  base: [\n    \"fixed inset-0 top-0 left-0 z-50 hidden h-dvh w-screen bg-black/80\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in fade-in\",\n    \"data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n});\n\nexport const sheetContent = tv({\n  base: [\n    \"bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex\",\n    \"data-starting-style:!animate-none data-starting-style:opacity-0\",\n    \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards\",\n    \"data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n  ],\n  variants: {\n    side: {\n      right: [\n        \"slide-out-to-right slide-in-from-right\",\n        \"inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm\",\n      ],\n      left: [\n        \"slide-out-to-left slide-in-from-left\",\n        \"inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm\",\n      ],\n      top: [\n        \"slide-out-to-top slide-in-from-top\",\n        \"inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b\",\n      ],\n      bottom: [\n        \"slide-out-to-bottom slide-in-from-bottom\",\n        \"inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t\",\n      ],\n    },\n  },\n  defaultVariants: {\n    side: \"right\",\n  },\n});\n\nexport const sheetCloseButton = tv({\n  base: [\n    \"absolute end-4 top-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100\",\n    \"focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3\",\n  ],\n});\n\nexport const sheetDescription = tv({\n  base: [\"text-muted-foreground text-sm\"],\n});\n\nexport const sheetFooter = tv({\n  base: [\"mt-auto flex flex-col gap-2 p-4\"],\n});\n\nexport const sheetHeader = tv({\n  base: [\"flex flex-col gap-1.5 p-4\"],\n});\n\nexport const sheetTitle = tv({\n  base: [\"text-foreground font-heading font-semibold\"],\n});\n"
             }
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8266,8 +8266,8 @@
     },
     {
       "name": "sidebar",
-      "sourceVersion": "2.3.0",
-      "version": "2.3.0",
+      "sourceVersion": "2.4.0",
+      "version": "2.4.0",
       "type": "component",
       "dependencies": [],
       "targets": {
@@ -8380,7 +8380,7 @@
           ],
           "componentDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "@tabler/icons", "range": "^3.37.1" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -8496,7 +8496,7 @@
           ],
           "componentDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "@tabler/icons-react", "range": "^3.37.1" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
@@ -8612,7 +8612,7 @@
           ],
           "componentDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -8727,7 +8727,7 @@
           ],
           "componentDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8759,7 +8759,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -8794,7 +8794,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8821,7 +8821,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8848,8 +8848,8 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/runtime", "range": "^1.6.0" },
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/runtime", "range": "^1.7.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -8876,7 +8876,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -8956,7 +8956,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -9027,7 +9027,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -9098,8 +9098,8 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/runtime", "range": "^1.6.0" },
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/runtime", "range": "^1.7.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -9170,7 +9170,7 @@
           ],
           "componentDependencies": ["separator"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -9222,7 +9222,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -9264,7 +9264,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -9306,7 +9306,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
           ]
@@ -9348,7 +9348,7 @@
           ],
           "componentDependencies": [],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
           ]
@@ -9411,7 +9411,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/astro", "range": "^1.6.0" },
+            { "name": "@starwind-ui/astro", "range": "^1.7.0" },
             { "name": "astro", "range": ">=5" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -9466,7 +9466,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/react", "range": "^1.6.0" },
+            { "name": "@starwind-ui/react", "range": "^1.7.0" },
             { "name": "react", "range": ">=18" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }
@@ -9521,7 +9521,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/vue", "range": "^1.6.0" },
+            { "name": "@starwind-ui/vue", "range": "^1.7.0" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" },
             { "name": "vue", "range": ">=3.5.21" }
@@ -9576,7 +9576,7 @@
           ],
           "componentDependencies": ["button"],
           "packageRequirements": [
-            { "name": "@starwind-ui/svelte", "range": "^1.6.0" },
+            { "name": "@starwind-ui/svelte", "range": "^1.7.0" },
             { "name": "svelte", "range": ">=5.29.0 <6" },
             { "name": "tailwind-merge", "range": "^3.7.0" },
             { "name": "tailwind-variants", "range": "^3.2.2" }

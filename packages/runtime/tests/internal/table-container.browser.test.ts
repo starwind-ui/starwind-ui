@@ -73,6 +73,35 @@ describe("Table scroll container", () => {
     expect(table.offsetWidth).toBe(width);
   });
 
+  it("tracks intrinsic image width in a fixed layout and removes load listeners", async () => {
+    const { container, table } = render();
+    table.style.tableLayout = "fixed";
+    const image = document.createElement("img");
+    image.height = 20;
+    image.alt = "";
+    table.rows[0].cells[0].replaceChildren(image);
+    const load = async (width: number) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20"/>`;
+      image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      await image.decode();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    };
+    await load(20);
+    const width = table.offsetWidth;
+    await load(500);
+    expect(table.offsetWidth).toBe(width);
+    expect(container.scrollWidth).toBeGreaterThan(container.clientWidth);
+    expect(container.tabIndex).toBe(0);
+    expect(container).toHaveAccessibleName("Invoices");
+    await load(20);
+    expect(container.scrollWidth).toBe(container.clientWidth);
+    expect(container).not.toHaveAttribute("tabindex");
+    destroy();
+    await load(500);
+    expect(container).not.toHaveAttribute("role");
+    expect(container).not.toHaveAttribute("tabindex");
+  });
+
   it("updates the region name without changing table semantics and cleans up on unmount", async () => {
     const { container, table } = render();
     container.style.width = "100px";
@@ -86,8 +115,18 @@ describe("Table scroll container", () => {
     table.setAttribute("data-container-label", "Custom table");
     await expect.poll(() => container.getAttribute("aria-label")).toBe("Custom table");
     table.setAttribute("aria-labelledby", "title");
-    await expect.poll(() => container.getAttribute("aria-labelledby")).toBe("title");
-    expect(container).not.toHaveAttribute("aria-label");
+    await Promise.resolve();
+    expect(container).toHaveAccessibleName("Custom table");
+    const title = document.createElement("h2");
+    title.id = "title";
+    title.textContent = "Quarterly expenses";
+    document.body.prepend(title);
+    expect(container).toHaveAccessibleName("Custom table");
+    table.removeAttribute("data-container-label");
+    await Promise.resolve();
+    expect(container).toHaveAccessibleName("Quarterly expenses");
+    title.remove();
+    expect(container).toHaveAccessibleName("Expenses");
     destroy();
     expect(container).not.toHaveAttribute("tabindex");
     expect(container).not.toHaveAttribute("role");

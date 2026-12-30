@@ -1,6 +1,6 @@
 {
   "name": "@starwind-ui/svelte",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Accessible Svelte 5 Primitive adapters for Starwind UI, powered by the shared framework-neutral Runtime.",
   "license": "MIT",
   "homepage": "https://starwind.dev/",
@@ -258,7 +258,7 @@
     "svelte": "5.57.2",
     "svelte-check": "4.4.8",
     "typescript": "^5.9.3",
-    "vite": "7.3.7",
+    "vite": "7.3.8",
     "vitest": "^4.1.12"
   },
   "engines": {

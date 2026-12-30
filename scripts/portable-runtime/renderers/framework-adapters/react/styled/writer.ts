@@ -120,7 +120,7 @@ function isReactStyledClientComponent(component: StyledOutputComponent): boolean
   const projectedComponent = projectNativeOverlayControl(component);
 
   return (
-    projectedComponent.exportName === "Table" ||
+    Boolean(projectedComponent.client?.wrapperRef) ||
     isAlertDialogButtonControl(projectedComponent) ||
     Object.keys(getReactPrimitiveAliases(projectedComponent)).length > 0
   );

@@ -1,9 +1,0 @@
-{
-  "components": {
-    "carousel": "patch",
-    "combobox": "minor",
-    "spinner": "patch",
-    "toast": "minor"
-  },
-  "impact": "source"
-}

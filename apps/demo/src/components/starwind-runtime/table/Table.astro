@@ -30,17 +30,39 @@ const { containerLabel, class: className, ...rest } = Astro.props;
 <script>
   import { observeTableContainer } from "./table-container.js";
 
+  const selector = "[data-sw-table-container]";
   const tables = new Map<HTMLElement, () => void>();
-  function setupTables() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-sw-table-container]")) {
-      if (!tables.has(root)) tables.set(root, observeTableContainer(root));
+
+  function connect(root: HTMLElement) {
+    if (!tables.has(root)) tables.set(root, observeTableContainer(root));
+  }
+
+  const updates = new MutationObserver((records) => {
+    for (const [root, destroy] of tables) {
+      if (!document.contains(root)) {
+        destroy();
+        tables.delete(root);
+      }
     }
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (!(node instanceof HTMLElement) || !document.contains(node)) continue;
+        if (node.matches(selector)) connect(node);
+        node.querySelectorAll<HTMLElement>(selector).forEach(connect);
+      }
+    }
+  });
+
+  function setupTables() {
+    document.querySelectorAll<HTMLElement>(selector).forEach(connect);
+    updates.observe(document, { childList: true, subtree: true });
   }
 
   setupTables();
   document.addEventListener("astro:after-swap", setupTables);
   document.addEventListener("starwind:init", setupTables);
   document.addEventListener("astro:before-swap", () => {
+    updates.disconnect();
     for (const destroy of tables.values()) destroy();
     tables.clear();
   });
