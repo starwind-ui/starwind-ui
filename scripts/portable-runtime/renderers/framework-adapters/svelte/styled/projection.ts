@@ -194,6 +194,7 @@ export function projectSvelteStyledComponent(
   const isBreadcrumb = group.component === "breadcrumb";
   const isNative = Boolean(nativeStyledOwners[group.component]);
   const isTheme = group.component === "theme-toggle" && component.exportName === "ThemeToggle";
+  const isTable = group.component === "table" && component.exportName === "Table";
   const isHoverCard = group.component === "hover-card";
   const isTooltip = group.component === "tooltip";
   const isDropdown = group.component === "dropdown";
@@ -370,6 +371,7 @@ export function projectSvelteStyledComponent(
                                                                     ? specializeSvelteStyledNative(
                                                                         group,
                                                                         component,
+                                                                        options,
                                                                       )
                                                                     : isDialog
                                                                       ? specializeSvelteStyledDialog(
@@ -827,6 +829,17 @@ export function projectSvelteStyledComponent(
             : {}),
           ...(isTheme && node.type === "element" && node.tag === "button"
             ? { attachment: "attachTheme" }
+            : {}),
+          ...(isTable &&
+          node.type === "element" &&
+          node.tag === "div" &&
+          node.attrs.some(
+            (attr) =>
+              attr.name === "data-slot" &&
+              attr.value?.type === "literal" &&
+              attr.value.value === "table-container",
+          )
+            ? { attachment: "attachTable" }
             : {}),
         };
         const bindNativeRef =

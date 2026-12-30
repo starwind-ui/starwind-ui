@@ -174,6 +174,11 @@ export const svelteInventory = {
       kind: "manual-facade",
       testOwner: "packages/svelte/tests/package-build.ssr.test.ts",
     },
+    {
+      component: "table",
+      kind: "manual-facade",
+      testOwner: "packages/svelte/tests/package-build.ssr.test.ts",
+    },
   ],
   styled: [
     {

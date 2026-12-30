@@ -682,6 +682,57 @@ const renderThemePage = (context: AdapterContext) => {
   ]);
 };
 
+// --- Table page -----------------------------------------------------------------------------
+
+const renderTablePage = (context: AdapterContext) => {
+  return joinBlocks([
+    header(context, "Table"),
+    `Use ${inlineCode("createTable")} to make a table scroll container keyboard scrollable only while the table overflows sideways. While it overflows, the container gets a Tab stop and a named region. While it fits, the container adds no Tab stop and no landmark. Import it from ${inlineCode(`${context.framework.packageName}/table`)}. The styled Table component wires this up for you.`,
+    section(
+      "## Exports",
+      table(
+        ["Export", "Signature"],
+        [
+          [
+            inlineCode("createTable"),
+            inlineCode("(root: HTMLElement, options?: TableOptions) => TableInstance"),
+          ],
+          [inlineCode("TableOptions"), "Options type."],
+          [inlineCode("TableInstance"), "Controller instance type."],
+        ],
+      ),
+      codeFence(
+        [
+          `import { createTable } from "${context.framework.packageName}/table";`,
+          "",
+          'const container = document.querySelector<HTMLElement>("[data-sw-table]");',
+          'const table = container ? createTable(container, { containerLabel: "Recent invoices" }) : undefined;',
+          "",
+          "// Later, when the container leaves the page:",
+          "table?.destroy();",
+        ].join("\n"),
+        "ts",
+      ),
+    ),
+    section(
+      "## Options",
+      codeFence(
+        [
+          readRuntimeTypeDeclaration(context.repoRoot, "components/table/table.ts", "TableOptions"),
+          readRuntimeTypeDeclaration(
+            context.repoRoot,
+            "components/table/table.ts",
+            "TableInstance",
+          ),
+        ].join("\n\n"),
+        "ts",
+      ),
+      `Plain HTML can use ${inlineCode("data-sw-table")} and ${inlineCode("data-container-label")} on the scroll container with ${inlineCode("initStarwind")} from ${inlineCode("@starwind-ui/runtime")} instead.`,
+    ),
+    "Back to the [package docs index](README.md).",
+  ]);
+};
+
 // --- Index and llms.txt ---------------------------------------------------------------------
 
 const conventions = (context: AdapterContext): readonly string[] => {
@@ -719,7 +770,9 @@ const conventions = (context: AdapterContext): readonly string[] => {
 };
 
 const families = (context: AdapterContext) =>
-  getTargetFamilies(context.manifest, target(context)).filter((family) => family !== "theme");
+  getTargetFamilies(context.manifest, target(context)).filter(
+    (family) => family !== "theme" && family !== "table",
+  );
 
 const renderIndex = (context: AdapterContext) => {
   const peers = Object.entries(context.peerDependencies).map(([name, range]) => `${name}@${range}`);
@@ -759,6 +812,7 @@ const renderIndex = (context: AdapterContext) => {
       "## Helpers",
       bulletList([
         `[Theme](theme.md): apply the color theme before paint and connect theme controls.`,
+        `[Table](table.md): keyboard scrollable table regions only while a table overflows sideways.`,
       ]),
     ),
     section(
@@ -785,6 +839,7 @@ const renderLlms = (context: AdapterContext) =>
       bulletList([
         `[Overview](README.md): install, ${context.framework.label} conventions, and primitive index.`,
         "[Theme](theme.md): theme init script and theme controls.",
+        "[Table](table.md): createTable scroll region helper.",
       ]),
     ),
     section(
@@ -803,6 +858,7 @@ export const renderAdapterDocs = (context: AdapterContext): DocsFiles => {
     ["docs/README.md", renderIndex(context)],
     ["docs/llms.txt", renderLlms(context)],
     ["docs/theme.md", renderThemePage(context)],
+    ["docs/table.md", renderTablePage(context)],
   ]);
   for (const family of families(context)) {
     assertFamilySourceExists(context.packageRoot, family);

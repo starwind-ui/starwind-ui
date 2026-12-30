@@ -836,6 +836,30 @@ describe("initStarwind", () => {
     expect(viewport.scrollTop).toBe(afterDestroy);
   });
 
+  it("initializes tables under the provided root", async () => {
+    document.body.innerHTML = `
+      <section id="target">
+        <div data-sw-table data-container-label="Orders" style="overflow-x: auto; width: 160px;">
+          <table style="width: 320px;"><tbody><tr><td>Amount</td></tr></tbody></table>
+        </div>
+      </section>
+    `;
+
+    const cleanup = initStarwindForTest(document.querySelector("#target")!);
+    await waitForFloatingPosition();
+
+    const root = document.querySelector<HTMLElement>("[data-sw-table]")!;
+    expect(root.tabIndex).toBe(0);
+    expect(root).toHaveAttribute("role", "region");
+    expect(root).toHaveAttribute("aria-label", "Orders");
+
+    cleanup.destroy();
+
+    expect(root.hasAttribute("tabindex")).toBe(false);
+    expect(root.hasAttribute("role")).toBe(false);
+    expect(root.hasAttribute("aria-label")).toBe(false);
+  });
+
   it("initializes selects under the provided root", async () => {
     document.body.innerHTML = `
       <section id="target">

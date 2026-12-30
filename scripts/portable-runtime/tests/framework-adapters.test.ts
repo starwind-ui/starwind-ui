@@ -1055,6 +1055,7 @@ describe("Framework Adapter seam", () => {
             "toggle-group",
             "tooltip",
             "theme",
+            "table",
           ],
           kind: "subset",
         },

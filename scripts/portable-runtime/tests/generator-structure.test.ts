@@ -60,6 +60,7 @@ const PRIMITIVE_GENERATOR_SOURCE_BY_COMPONENT = {
   toggle: "adapter-family-plan",
   "toggle-group": "adapter-family-plan",
   tooltip: "specialized-adapter-spec",
+  table: "manual",
   theme: "manual",
 } satisfies Record<(typeof PRIMITIVE_COMPONENTS)[number], PrimitiveGeneratorSource>;
 
