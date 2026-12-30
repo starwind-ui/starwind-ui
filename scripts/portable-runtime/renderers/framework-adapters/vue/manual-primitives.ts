@@ -18,6 +18,22 @@ export { getThemeInitScript, initThemeController } from "@starwind-ui/runtime/th
   );
 };
 
+const generateVuePrimitiveTable: FrameworkAdapterTargetManualPrimitiveGenerators["table"] = async ({
+  moduleHeader,
+  outputRoot,
+}) => {
+  const dir = path.join(outputRoot, "table");
+
+  await writeVuePrimitiveFile(
+    dir,
+    "index.ts",
+    `${moduleHeader}export type { TableInstance, TableOptions } from "@starwind-ui/runtime/table";
+export { createTable } from "@starwind-ui/runtime/table";
+`,
+  );
+};
+
 export const vueManualPrimitiveGenerators = {
+  table: generateVuePrimitiveTable,
   theme: generateVuePrimitiveTheme,
 } satisfies FrameworkAdapterTargetManualPrimitiveGenerators;

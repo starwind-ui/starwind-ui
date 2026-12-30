@@ -46,7 +46,7 @@ export const starwindVueRuntimeComponents = Object.freeze(
   [...starwindVueBaselineComponents, "chart"].sort(),
 );
 
-export const starwindVueManualFacades = Object.freeze(["theme"]);
+export const starwindVueManualFacades = Object.freeze(["table", "theme"]);
 
 export const starwindVueRootHeadlineComponents = Object.freeze(
   [...starwindVueRuntimeComponents, ...starwindVueManualFacades].sort(),

@@ -68,28 +68,28 @@ const EXPECTED_RENDERED_STYLED_PORTAL_SLOTS = {
 const RENDERED_EXTENSIONS = { astro: ".astro", react: ".tsx", vue: ".vue", svelte: ".svelte" };
 const EXPECTED_COUNTS = {
   astro: {
-    familySubpaths: 38,
+    familySubpaths: 39,
     namespaceParts: 273,
     renderedPrimitivePaths: 259,
     styledNormalizedPaths: 417,
     styledRoots: 56,
   },
   react: {
-    familySubpaths: 38,
+    familySubpaths: 39,
     namespaceParts: 273,
     renderedPrimitivePaths: 257,
     styledNormalizedPaths: 414,
     styledRoots: 55,
   },
   vue: {
-    familySubpaths: 38,
+    familySubpaths: 39,
     namespaceParts: 273,
     renderedPrimitivePaths: 257,
     styledNormalizedPaths: 414,
     styledRoots: 55,
   },
   svelte: {
-    familySubpaths: 38,
+    familySubpaths: 39,
     namespaceParts: 273,
     renderedPrimitivePaths: 257,
     styledNormalizedPaths: 414,
@@ -438,9 +438,9 @@ export function assertFrameworkSurfaceManifest(manifest) {
             ? runtimeTypes.has(entry.name)
               ? "runtime-facade"
               : "helper-type"
-            : exportedValue === namespaceName && component !== "theme"
+            : exportedValue === namespaceName && component !== "theme" && component !== "table"
               ? "namespace"
-              : namespaceValues.has(exportedValue) && component !== "theme"
+              : namespaceValues.has(exportedValue) && component !== "theme" && component !== "table"
                 ? "rendered-component"
                 : runtimeValues.has(exportedValue)
                   ? "runtime-facade"
@@ -452,8 +452,8 @@ export function assertFrameworkSurfaceManifest(manifest) {
         }
       }
       const defaultExports = entries.filter((entry) => entry.kind === "default");
-      if (component === "theme") {
-        assertDeepEqual(defaultExports, [], `${target}.primitive.exports.theme defaults`);
+      if (component === "theme" || component === "table") {
+        assertDeepEqual(defaultExports, [], `${target}.primitive.exports.${component} defaults`);
       } else {
         assertDeepEqual(
           defaultExports,

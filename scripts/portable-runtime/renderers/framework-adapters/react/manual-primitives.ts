@@ -26,6 +26,20 @@ export function ThemeInitScript(options: ThemeInitScriptOptions = {}): React.Rea
     );
   };
 
+const generateReactPrimitiveTable: FrameworkAdapterTargetManualPrimitiveGenerators["table"] =
+  async ({ moduleHeader, outputRoot }) => {
+    const dir = path.join(outputRoot, "table");
+
+    await writeReactPrimitiveFile(
+      dir,
+      "index.ts",
+      `${moduleHeader}export type { TableInstance, TableOptions } from "@starwind-ui/runtime/table";
+export { createTable } from "@starwind-ui/runtime/table";
+`,
+    );
+  };
+
 export const reactManualPrimitiveGenerators = {
+  table: generateReactPrimitiveTable,
   theme: generateReactPrimitiveTheme,
 } satisfies FrameworkAdapterTargetManualPrimitiveGenerators;

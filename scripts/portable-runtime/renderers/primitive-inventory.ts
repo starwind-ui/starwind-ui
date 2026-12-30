@@ -307,6 +307,18 @@ const primitiveManualHelperFacadeFacts = [
       values: ["getThemeInitScript", "initThemeController"],
     },
   },
+  {
+    component: "table",
+    generation: {
+      reason:
+        "table primitive output is a manual helper facade. The styled Table owns the markup, and the Runtime controller only toggles the scroll region while the table overflows.",
+      source: "manual",
+    },
+    runtimeFacades: {
+      types: ["TableInstance", "TableOptions"],
+      values: ["createTable"],
+    },
+  },
 ] as const;
 
 const primitiveVendoringComponentOrder: readonly string[] = [

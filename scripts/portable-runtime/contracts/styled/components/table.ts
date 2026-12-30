@@ -119,6 +119,48 @@ export const tableStyledContract: StyledAdapterContract = {
     {
       exportName: "Table",
       forwardRef: { frameworks: ["vue"], targetType: "HTMLTableElement" },
+      imports: [
+        {
+          type: "named",
+          importName: "createTable",
+          source: "@starwind-ui/runtime/table",
+          frameworks: ["react"],
+        },
+        {
+          type: "named",
+          importName: "createTable",
+          source: "@starwind-ui/vue/table",
+          frameworks: ["vue"],
+        },
+      ],
+      client: {
+        astroScript: [
+          '  import { createTable } from "@starwind-ui/runtime/table";',
+          "",
+          "  const setupTables = () => {",
+          '    document.querySelectorAll("[data-sw-table]").forEach((root) => {',
+          "      if (root instanceof HTMLElement) createTable(root);",
+          "    });",
+          "  };",
+          "",
+          "  setupTables();",
+          '  document.addEventListener("astro:after-swap", setupTables);',
+          '  document.addEventListener("starwind:init", setupTables);',
+        ],
+        reactEffect: [
+          "const container = containerRef.current;",
+          "if (!container) return;",
+          "const instance = createTable(container, { containerLabel });",
+          "return () => instance.destroy();",
+        ],
+      },
+      variables: [
+        {
+          name: "containerRef",
+          frameworks: ["react"],
+          value: { type: "raw", code: "React.useRef<HTMLDivElement>(null)" },
+        },
+      ],
       props: {
         extends: [
           { type: "htmlAttributes", element: "table" },
@@ -146,24 +188,18 @@ export const tableStyledContract: StyledAdapterContract = {
         {
           type: "element",
           tag: "div",
-          leadingComments: [
-            {
-              frameworks: ["svelte"],
-              value:
-                "svelte-ignore a11y_no_noninteractive_tabindex (The labelled region scrolls sideways, so keyboard users need it in the Tab order.)",
-            },
-          ],
           attrs: [
             { name: "data-slot", value: { type: "literal", value: "table-container" } },
-            { name: "role", value: { type: "literal", value: "region" } },
-            { name: "aria-label", value: { type: "variable", name: "containerLabel" } },
+            { name: "data-sw-table" },
             {
-              name: "tabindex",
-              value: { type: "literal", value: "0" },
-              frameworks: ["astro", "vue"],
+              name: "data-container-label",
+              value: { type: "variable", name: "containerLabel" },
             },
-            { name: "tabindex", value: { type: "literal", value: 0 }, frameworks: ["svelte"] },
-            { name: "tabIndex", value: { type: "literal", value: 0 }, frameworks: ["react"] },
+            {
+              name: "ref",
+              value: { type: "variable", name: "containerRef" },
+              frameworks: ["react"],
+            },
             {
               name: "class",
               value: {

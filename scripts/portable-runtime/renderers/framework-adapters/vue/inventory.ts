@@ -522,6 +522,7 @@ const vueRuntimePrimitives = [
 
 const vueManualFacades = [
   { component: "theme", sourceFiles: ["theme/index.ts"] },
+  { component: "table", sourceFiles: ["table/index.ts"] },
 ] as const satisfies readonly VueManualFacadeInventoryEntry[];
 
 const vuePortableStyledComponents = [

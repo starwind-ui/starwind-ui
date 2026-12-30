@@ -34,6 +34,20 @@ export { getThemeInitScript, initThemeController } from "@starwind-ui/runtime/th
     ]);
   };
 
+const generateAstroPrimitiveTable: FrameworkAdapterTargetManualPrimitiveGenerators["table"] =
+  async ({ moduleHeader, outputRoot }) => {
+    const dir = path.join(outputRoot, "table");
+
+    await writeAstroPrimitiveFile(
+      dir,
+      "index.ts",
+      `${moduleHeader}export type { TableInstance, TableOptions } from "@starwind-ui/runtime/table";
+export { createTable } from "@starwind-ui/runtime/table";
+`,
+    );
+  };
+
 export const astroManualPrimitiveGenerators = {
+  table: generateAstroPrimitiveTable,
   theme: generateAstroPrimitiveTheme,
 } satisfies FrameworkAdapterTargetManualPrimitiveGenerators;

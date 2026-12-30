@@ -114,6 +114,7 @@ function isReactStyledClientComponent(component: StyledOutputComponent): boolean
 
   return (
     isAlertDialogButtonControl(projectedComponent) ||
+    Boolean(projectedComponent.client?.effects?.length) ||
     Object.keys(getReactPrimitiveAliases(projectedComponent)).length > 0
   );
 }

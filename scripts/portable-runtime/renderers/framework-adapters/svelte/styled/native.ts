@@ -4,8 +4,9 @@ import type {
   StyledOutputComponentGroup,
 } from "../../../styled-output-model/index.js";
 import { collectStyledOutputVariantReferences } from "../../../styled-output-model/index.js";
+import { sveltePrimitiveImport } from "./imports.js";
 import { supportsSvelteScope } from "./scope.js";
-import type { SvelteStyledComponentProjection } from "./types.js";
+import type { SvelteStyledComponentProjection, SvelteStyledRenderOptions } from "./types.js";
 
 type NativeStyledOwner = {
   tag: string;
@@ -129,6 +130,7 @@ export const nativeStyledOwners: Readonly<
 export function specializeSvelteStyledNative(
   group: StyledOutputComponentGroup,
   component: StyledOutputComponent,
+  options?: SvelteStyledRenderOptions,
 ): Pick<
   SvelteStyledComponentProjection,
   | "generics"
@@ -181,6 +183,13 @@ export function specializeSvelteStyledNative(
   }
   const owner = nativeStyledOwners[group.component]?.[component.exportName];
   if (!owner) return fail("missing native projection owner");
+  const isTable = group.component === "table" && component.exportName === "Table";
+  if (isTable) {
+    if (!options) return fail("Table requires primitive import options");
+    // The contract client behavior covers Astro and React. Svelte attaches
+    // the same Runtime controller to the scroll container instead.
+    component.client = undefined;
+  }
   const valuePolicy = nativeValuePolicy(component.nativeModel);
   let [root] = component.render;
   if (owner.container) {
@@ -206,6 +215,7 @@ export function specializeSvelteStyledNative(
           (attr) =>
             ["spread", "ref"].includes(attr.name) ||
             !(
+              !attr.value ||
               attr.value?.type === "literal" ||
               (attr.value?.type === "variable" && wrapperProps.has(attr.value.name))
             ),
@@ -358,6 +368,9 @@ export function specializeSvelteStyledNative(
       },
       { source: "tailwind-variants", names: ["VariantProps"], typeOnly: true },
       { source: "tailwind-variants", names: ["cx"] },
+      ...(isTable && options
+        ? [{ source: sveltePrimitiveImport("table", options), names: ["createTable"] }]
+        : []),
       {
         source: "./variants.js",
         names: collectStyledOutputVariantReferences(component, { target: "svelte" }),
@@ -389,6 +402,14 @@ export function specializeSvelteStyledNative(
           ]
         : []),
       ...svelteNativeSetup(rest, owner.element, omitted),
+      ...(isTable
+        ? [
+            `function attachTable(element: HTMLDivElement): () => void {
+  const instance = createTable(element, { containerLabel });
+  return () => instance.destroy();
+}`,
+          ]
+        : []),
       ...(keepsDefaultOnParent
         ? [
             `// Native reset restores the default, so a parent-owned value stays the default. An authored default still wins.

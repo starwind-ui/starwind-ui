@@ -317,9 +317,9 @@ export function validateVueBetaReadiness(
     }
   }
 
-  if (sources.centralManualFacades[0] !== "theme") {
+  if (sources.centralManualFacades.join(",") !== "theme,table") {
     blockers.push(
-      `manual facade classification: expected theme; received ${formatNames(sources.centralManualFacades)}`,
+      `manual facade classification: expected theme, table; received ${formatNames(sources.centralManualFacades)}`,
     );
   }
   if (sources.explicitStyledExclusions[0] !== "image") {

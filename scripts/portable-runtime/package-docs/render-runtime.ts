@@ -412,6 +412,53 @@ const renderTheme = (context: RuntimeContext) => {
   ]);
 };
 
+const renderTable = (context: RuntimeContext) => {
+  return joinBlocks([
+    header(context, "Table"),
+    "The table helper makes a table scroll container keyboard scrollable only while the table overflows sideways. While it overflows, the container gets a Tab stop and a named region. While it fits, the container adds no Tab stop and no landmark.",
+    section(
+      "## Helper",
+      table(
+        ["Export", "Signature"],
+        [
+          [
+            inlineCode("createTable"),
+            inlineCode("(root: HTMLElement, options?: TableOptions) => TableInstance"),
+          ],
+        ],
+      ),
+      codeFence(
+        [
+          'import { createTable } from "@starwind-ui/runtime/table";',
+          "",
+          'const container = document.querySelector<HTMLElement>("[data-sw-table]");',
+          'const table = container ? createTable(container, { containerLabel: "Recent invoices" }) : undefined;',
+          "",
+          "// Later, when the container leaves the page:",
+          "table?.destroy();",
+        ].join("\n"),
+        "ts",
+      ),
+      `Plain HTML can use ${inlineCode("data-sw-table")} and ${inlineCode("data-container-label")} on the scroll container with ${inlineCode("initStarwind")} instead.`,
+    ),
+    section(
+      "## Types",
+      codeFence(
+        [
+          readRuntimeTypeDeclaration(context.repoRoot, "components/table/table.ts", "TableOptions"),
+          readRuntimeTypeDeclaration(
+            context.repoRoot,
+            "components/table/table.ts",
+            "TableInstance",
+          ),
+        ].join("\n\n"),
+        "ts",
+      ),
+    ),
+    backLink(0),
+  ]);
+};
+
 const renderIndex = (context: RuntimeContext) =>
   joinBlocks([
     header(context, "Starwind Runtime docs"),
@@ -422,6 +469,7 @@ const renderIndex = (context: RuntimeContext) =>
         "[initStarwind](init-starwind.md): start every controller under a root and clean up later.",
         "[Raw HTML](raw-html.md): write the discovery attributes yourself and control components from page code.",
         "[Theme](theme.md): apply the color theme before paint and connect theme controls.",
+        "[Table](table.md): keyboard scrollable table regions only while a table overflows sideways.",
         "[llms.txt](llms.txt): give a coding agent the Runtime docs index.",
       ]),
     ),
@@ -469,6 +517,7 @@ const renderLlms = (context: RuntimeContext) =>
         "[initStarwind](init-starwind.md): root initialization, initializer order, and cleanup.",
         "[Raw HTML](raw-html.md): discovery attributes and control from page code.",
         "[Theme](theme.md): theme init script, theme controller, and theme controls.",
+        "[Table](table.md): createTable scroll region helper.",
       ]),
     ),
     section(
@@ -489,6 +538,7 @@ export const renderRuntimeDocs = (context: RuntimeContext): DocsFiles => {
     ["docs/init-starwind.md", renderInitStarwind(context)],
     ["docs/raw-html.md", renderRawHtml(context)],
     ["docs/theme.md", renderTheme(context)],
+    ["docs/table.md", renderTable(context)],
   ]);
   for (const factory of factoryEntries(context)) {
     files.set(`docs/controllers/${factory.primitiveId}.md`, renderController(context, factory));

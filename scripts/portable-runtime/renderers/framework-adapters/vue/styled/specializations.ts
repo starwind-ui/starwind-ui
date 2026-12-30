@@ -369,6 +369,25 @@ export function specializeVueStyledComponent(
     result.rootBindings.push({ attribute: "ref", target: "toggle group item primitive root" });
   }
 
+  if (groupName === "table" && component.exportName === "Table") {
+    result.imports.push(
+      { kind: "value", name: "onBeforeUnmount" },
+      { kind: "value", name: "onMounted" },
+    );
+    result.setup.push(
+      [
+        "let tableInstance: ReturnType<typeof createTable> | undefined;",
+        "onMounted(() => {",
+        "  const container = element.value?.parentElement;",
+        "  if (container) tableInstance = createTable(container, { containerLabel });",
+        "});",
+        "onBeforeUnmount(() => {",
+        "  tableInstance?.destroy();",
+        "});",
+      ].join("\n"),
+    );
+  }
+
   if (groupName === "theme-toggle" && component.exportName === "ThemeToggle") {
     const root = findElement(component.render, "button");
     if (root) {
