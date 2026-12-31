@@ -31,20 +31,42 @@ const { containerLabel, class: className, ...rest } = Astro.props;
   import { observeTableContainer } from "./table-container.js";
 
   const selector = "[data-sw-table-container]";
-  const tables = new Map<HTMLElement, () => void>();
+  const tables = new Map<
+    HTMLElement,
+    { table: HTMLTableElement; parents: HTMLElement[]; destroy: () => void }
+  >();
 
   function connect(root: HTMLElement) {
-    if (!tables.has(root)) tables.set(root, observeTableContainer(root));
+    const table = root.querySelector<HTMLTableElement>(":scope > table");
+    const current = tables.get(root);
+    const parents: HTMLElement[] = [];
+    for (let node = root.parentElement; node; node = node.parentElement) parents.push(node);
+    // A connected move can change the observed ancestors without changing either box.
+    if (
+      current &&
+      current.table === table &&
+      current.parents.length === parents.length &&
+      parents.every((parent, index) => current.parents[index] === parent)
+    )
+      return;
+
+    current?.destroy();
+    if (table) tables.set(root, { table, parents, destroy: observeTableContainer(root) });
+    else tables.delete(root);
   }
 
   const updates = new MutationObserver((records) => {
-    for (const [root, destroy] of tables) {
+    for (const [root, current] of tables) {
       if (!document.contains(root)) {
-        destroy();
+        current.destroy();
         tables.delete(root);
       }
     }
     for (const record of records) {
+      const target = record.target;
+      if (target instanceof HTMLElement && target.matches(selector) && document.contains(target)) {
+        connect(target);
+      }
       for (const node of record.addedNodes) {
         if (!(node instanceof HTMLElement) || !document.contains(node)) continue;
         if (node.matches(selector)) connect(node);
@@ -63,7 +85,7 @@ const { containerLabel, class: className, ...rest } = Astro.props;
   document.addEventListener("starwind:init", setupTables);
   document.addEventListener("astro:before-swap", () => {
     updates.disconnect();
-    for (const destroy of tables.values()) destroy();
+    for (const current of tables.values()) current.destroy();
     tables.clear();
   });
 </script>

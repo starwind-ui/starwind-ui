@@ -1002,6 +1002,53 @@ export async function verifyTableReinsertion(page) {
       table.style.width = "160px";
       await settle();
       if (root.hasAttribute("tabindex")) throw new Error("Reinserted Table kept a stale tab stop");
+
+      const replacement = table.cloneNode(true);
+      replacement.removeAttribute("data-sw-table-container-label");
+      replacement.caption.textContent = "Replacement invoices";
+      replacement.style.cssText = "width:500px;table-layout:fixed";
+      replacement.rows[0].cells[0].innerHTML =
+        '<span style="display:block;width:var(--cell-width,80px)">Paid</span>';
+      table.replaceWith(replacement);
+      await settle();
+      if (root.tabIndex !== 0 || root.getAttribute("aria-label") !== "Replacement invoices")
+        throw new Error("Table did not follow the replacement caption");
+
+      const previous = document.createElement("div");
+      const next = document.createElement("div");
+      host.append(previous, next);
+      previous.append(root);
+      replacement.style.width = "180px";
+      await settle();
+      next.append(root);
+      await settle();
+      if (root.hasAttribute("tabindex")) throw new Error("Moved Table should fit");
+      next.style.setProperty("--cell-width", "500px");
+      await settle();
+      if (root.tabIndex !== 0 || root.scrollWidth <= root.clientWidth)
+        throw new Error("Table missed overflow under its new parent");
+
+      // Stale targets and repeated initialization must not trigger another measurement.
+      let reads = 0;
+      const getWidth = Object.getOwnPropertyDescriptor(Element.prototype, "scrollWidth").get;
+      Object.defineProperty(root, "scrollWidth", {
+        configurable: true,
+        get() {
+          reads++;
+          return getWidth.call(root);
+        },
+      });
+      table.caption.textContent = "Stale";
+      previous.classList.add("unused");
+      document.dispatchEvent(new Event("starwind:init"));
+      document.dispatchEvent(new Event("starwind:init"));
+      await settle();
+      if (reads !== 0) throw new Error("Table remeasured for an obsolete target or duplicate init");
+      next.style.removeProperty("--cell-width");
+      await settle();
+      if (reads !== 1 || root.hasAttribute("tabindex"))
+        throw new Error("Expected one active Table subscription after the move");
+      delete root.scrollWidth;
     } finally {
       host.remove();
     }
