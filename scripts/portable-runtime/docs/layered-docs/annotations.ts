@@ -632,7 +632,7 @@ export const styledDocsAnnotations: Record<string, StyledDocsAnnotation> = {
         props: {
           containerLabel: {
             description:
-              "Names the scroll region when the table overflows horizontally. This overrides the table’s accessible name. If you omit it, the region uses the table’s label or caption, or “Table” if neither is available.",
+              "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
           },
         },
       },

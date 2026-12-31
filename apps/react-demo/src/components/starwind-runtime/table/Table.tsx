@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { VariantProps } from "tailwind-variants";
-import { observeTableContainer } from "./table-container.js";
+import { observeTableContainer } from "./table-container";
 import { table } from "./variants";
 
 export type TableProps = React.ComponentPropsWithoutRef<"table"> &
@@ -30,7 +30,7 @@ function Table(props: TableProps) {
         className={table({ class: className })}
         {...rest}
         ref={ref}
-        data-container-label={containerLabel}
+        data-sw-table-container-label={containerLabel}
         data-slot="table"
       >
         {children}

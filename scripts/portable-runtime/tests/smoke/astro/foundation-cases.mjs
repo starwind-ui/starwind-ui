@@ -989,7 +989,7 @@ export async function verifyTableReinsertion(page) {
 
       // A disconnected node has no layout. Simulate overflow to expose leaked listeners.
       Object.defineProperty(root, "scrollWidth", { configurable: true, value: 500 });
-      table.setAttribute("data-container-label", "New invoices");
+      table.setAttribute("data-sw-table-container-label", "New invoices");
       table.dispatchEvent(new Event("load"));
       await settle();
       if (root.hasAttribute("role")) throw new Error("Detached Table still observes updates");

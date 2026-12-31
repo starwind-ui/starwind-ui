@@ -16097,11 +16097,6 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
         ],
         stateSelectors: [
           {
-            attribute: "data-container-label",
-            selector: "data-container-label",
-            source: "render-attribute",
-          },
-          {
             attribute: "data-state",
             value: "selected",
             selector: "data-[state=selected]:bg-muted",
@@ -37210,7 +37205,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
                   type: "string",
                   required: false,
                   classification: "wrapper",
-                  description: "Names the scroll region when the table overflows horizontally. This overrides the table’s accessible name. If you omit it, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  description: "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
                   descriptionSource: "annotation",
                 },
               ],
@@ -37328,7 +37323,7 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
                   type: "string",
                   required: false,
                   classification: "wrapper",
-                  description: "Names the scroll region when the table overflows horizontally. This overrides the table’s accessible name. If you omit it, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  description: "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
                   descriptionSource: "annotation",
                 },
               ],

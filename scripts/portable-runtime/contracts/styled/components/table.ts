@@ -122,7 +122,7 @@ export const tableStyledContract: StyledAdapterContract = {
         {
           type: "named",
           importName: "observeTableContainer",
-          source: "./table-container.js",
+          source: "./table-container",
           frameworks: ["react", "vue"],
         },
       ],
@@ -237,7 +237,7 @@ export const tableStyledContract: StyledAdapterContract = {
                 { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "ref", value: { type: "variable", name: "ref" }, frameworks: ["react"] },
                 {
-                  name: "data-container-label",
+                  name: "data-sw-table-container-label",
                   value: { type: "variable", name: "containerLabel" },
                 },
                 { name: "data-slot", value: { type: "literal", value: "table" } },

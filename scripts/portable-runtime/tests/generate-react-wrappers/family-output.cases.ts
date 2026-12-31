@@ -381,6 +381,8 @@ export function defineReactFamilyOutputTests(getTempRoot: GetTempRoot): void {
     expect(table.trimStart()).toMatch(/^"use client"/);
     expect(table).toContain("const containerRef = React.useRef<HTMLDivElement>(null)");
     expect(table).toContain("ref={containerRef}");
+    expect(table).toContain('from "./table-container"');
+    expect(table).toContain("data-sw-table-container-label={containerLabel}");
     expect(tableIndex).not.toContain('"use client"');
     expect(tableIndex).toContain("Root: Table");
     expect(tableIndex).toContain("const TableVariants =");

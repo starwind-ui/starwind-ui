@@ -503,11 +503,18 @@ import {
   ContextMenuTrigger,
 } from "${importRoot}/context-menu";
 import { ColorPicker } from "${importRoot}/color-picker";
+import Table, { TableVariants } from "${importRoot}/table";
 
 ${routeRegistration}${routeRegistration ? "" : "export default "}function AcceptancePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-10 p-10">
       <h1 className="text-2xl font-semibold">React published release acceptance</h1>
+      <Table.Root containerLabel="Order history" className={TableVariants.table()}>
+        <Table.Caption>Orders</Table.Caption>
+        <Table.Body>
+          <Table.Row><Table.Cell><span>Custom content</span></Table.Cell></Table.Row>
+        </Table.Body>
+      </Table.Root>
       <Dialog id="acceptance-dialog">
         <DialogTrigger asChild>
           <Button id="dialog-trigger" type="button">Open dialog</Button>

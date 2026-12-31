@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ClassValue, VariantProps } from "tailwind-variants";
 import { type HTMLAttributes, onBeforeUnmount, onMounted, ref } from "vue";
-import { observeTableContainer } from "./table-container.js";
+import { observeTableContainer } from "./table-container";
 import { table } from "./variants";
 
 defineOptions({ inheritAttrs: false });
@@ -40,7 +40,7 @@ onBeforeUnmount(() => destroy?.());
       ref="element"
       :class="table({ class: className })"
       v-bind="$attrs"
-      :data-container-label="containerLabel"
+      :data-sw-table-container-label="containerLabel"
       data-slot="table"
     >
       <slot />

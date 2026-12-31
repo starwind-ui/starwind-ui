@@ -112,7 +112,7 @@ describe("Table scroll container", () => {
     await expect.poll(() => container.getAttribute("aria-label")).toBe("Table");
     table.setAttribute("aria-label", "Expenses");
     await expect.poll(() => container.getAttribute("aria-label")).toBe("Expenses");
-    table.setAttribute("data-container-label", "Custom table");
+    table.setAttribute("data-sw-table-container-label", "Custom table");
     await expect.poll(() => container.getAttribute("aria-label")).toBe("Custom table");
     table.setAttribute("aria-labelledby", "title");
     await Promise.resolve();
@@ -122,7 +122,7 @@ describe("Table scroll container", () => {
     title.textContent = "Quarterly expenses";
     document.body.prepend(title);
     expect(container).toHaveAccessibleName("Custom table");
-    table.removeAttribute("data-container-label");
+    table.removeAttribute("data-sw-table-container-label");
     await Promise.resolve();
     expect(container).toHaveAccessibleName("Quarterly expenses");
     title.remove();

@@ -26,7 +26,7 @@
   <table
     class={table({ "class": cx(className) })}
     {...rest}
-    data-container-label={containerLabel}
+    data-sw-table-container-label={containerLabel}
     data-slot={"table"}
     bind:this={ref}
   >

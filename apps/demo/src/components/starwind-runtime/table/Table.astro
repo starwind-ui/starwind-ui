@@ -20,7 +20,7 @@ const { containerLabel, class: className, ...rest } = Astro.props;
   <table
     {...rest}
     class={table({ class: className })}
-    data-container-label={containerLabel}
+    data-sw-table-container-label={containerLabel}
     data-slot="table"
   >
     <slot />

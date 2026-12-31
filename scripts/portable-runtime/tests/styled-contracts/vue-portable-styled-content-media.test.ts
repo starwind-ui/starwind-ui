@@ -359,7 +359,7 @@ describe("Vue portable Styled content and media contracts", () => {
       "class",
       "spread",
       "ref",
-      "data-container-label",
+      "data-sw-table-container-label",
       "data-slot",
     ]);
   });

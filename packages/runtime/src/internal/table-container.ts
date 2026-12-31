@@ -18,7 +18,7 @@ export function observeTableContainer(container: HTMLElement): () => void {
 
     container.tabIndex = 0;
     container.setAttribute("role", "region");
-    const label = table.getAttribute("data-container-label")?.trim();
+    const label = table.getAttribute("data-sw-table-container-label")?.trim();
     const labelledBy = table.getAttribute("aria-labelledby")?.trim();
     if (!label && labelledBy) container.setAttribute("aria-labelledby", labelledBy);
     else container.removeAttribute("aria-labelledby");
@@ -40,13 +40,17 @@ export function observeTableContainer(container: HTMLElement): () => void {
   container.addEventListener("load", update, true);
   container.addEventListener("error", update, true);
   const changes = new MutationObserver(update);
+  // An ancestor selector can widen slotted content without resizing either observed box.
+  for (let node: HTMLElement | null = container; node; node = node.parentElement) {
+    changes.observe(node, { attributeFilter: ["class", "style", "hidden"] });
+  }
   changes.observe(table, {
     attributes: true,
     attributeFilter: [
       "aria-label",
       "aria-labelledby",
       "class",
-      "data-container-label",
+      "data-sw-table-container-label",
       "hidden",
       "style",
       "width",
