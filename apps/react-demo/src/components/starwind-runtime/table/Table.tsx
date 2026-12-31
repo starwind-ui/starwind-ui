@@ -24,7 +24,7 @@ function Table(props: TableProps) {
     <div
       data-slot="table-container"
       ref={containerRef}
-      className="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
     >
       <table
         className={table({ class: className })}

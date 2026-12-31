@@ -20,7 +20,7 @@
 
 <div
   data-slot={"table-container"}
-  class={"relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline"}
+  class={"relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-outline"}
   {@attach observeTableContainer}
 >
   <table

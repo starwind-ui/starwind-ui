@@ -34,7 +34,7 @@ onBeforeUnmount(() => destroy?.());
 <template>
   <div
     data-slot="table-container"
-    class="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
+    class="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
   >
     <table
       ref="element"

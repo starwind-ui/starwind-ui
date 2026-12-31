@@ -4,9 +4,19 @@ import { observeTableContainer } from "../../src/internal/table-container";
 
 afterEach(() => document.body.replaceChildren());
 
-it("tracks ancestor styles that change overflow inside a fixed-width Table", async () => {
+it.each([
+  ["section", "class", "expanded", ""],
+  ["section", "data-state", "open", "closed"],
+  ["section", "aria-expanded", "true", "false"],
+  ["tr", "data-state", "open", "closed"],
+])("tracks %s %s changes inside a fixed-width Table", async (selector, attribute, open, closed) => {
   document.body.innerHTML = `
-    <style>.expanded .custom-cell { width: 500px }</style>
+    <style>
+      section.expanded .custom-cell,
+      section[data-state=open] .custom-cell,
+      section[aria-expanded=true] .custom-cell,
+      tr[data-state=open] .custom-cell { width: 500px }
+    </style>
     <button id="before">Before</button>
     <section>
       <div id="wrapper" style="width:200px;overflow-x:auto">
@@ -18,7 +28,7 @@ it("tracks ancestor styles that change overflow inside a fixed-width Table", asy
     <button id="after">After</button>`;
   const wrapper = document.getElementById("wrapper")!;
   const table = wrapper.querySelector("table")!;
-  const parent = wrapper.parentElement!;
+  const target = document.querySelector(selector)!;
   const tabFromBefore = async () => {
     document.getElementById("before")!.focus();
     await userEvent.tab();
@@ -27,7 +37,7 @@ it("tracks ancestor styles that change overflow inside a fixed-width Table", asy
   const destroy = observeTableContainer(wrapper);
   try {
     expect(await tabFromBefore()).toBe(document.getElementById("after"));
-    parent.classList.add("expanded");
+    target.setAttribute(attribute, open);
     expect(wrapper.clientWidth).toBe(200);
     expect(table.offsetWidth).toBe(180);
     expect(wrapper.scrollWidth).toBeGreaterThan(wrapper.clientWidth);
@@ -37,8 +47,10 @@ it("tracks ancestor styles that change overflow inside a fixed-width Table", asy
     expect(await tabFromBefore()).toBe(wrapper);
     await userEvent.keyboard("{ArrowRight}");
     await expect.poll(() => wrapper.scrollLeft).toBeGreaterThan(0);
-    parent.classList.remove("expanded");
+    target.setAttribute(attribute, closed);
     await expect.poll(() => wrapper.hasAttribute("tabindex")).toBe(false);
+    expect(wrapper.clientWidth).toBe(200);
+    expect(table.offsetWidth).toBe(180);
     expect(wrapper.scrollWidth).toBe(wrapper.clientWidth);
     expect(wrapper).not.toHaveAttribute("role");
     expect(await tabFromBefore()).toBe(document.getElementById("after"));

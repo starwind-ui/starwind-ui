@@ -507,6 +507,7 @@ export async function verifyAstroFoundationCases({ page }) {
     );
   }
 
+  await verifyTableFocusRing(page);
   await verifyTableReinsertion(page);
 
   const aspectRatioState = await page.evaluate(() => {
@@ -966,6 +967,45 @@ async function verifyAstroProseCases({ page }) {
   }
 }
 
+// Use the actual generated classes inside a flush, rounded clipping parent.
+export async function verifyTableFocusRing(page) {
+  const fixture = await page.evaluateHandle(() => {
+    const host = document.createElement("section");
+    host.style.cssText = "width:200px;overflow:hidden;border-radius:12px;padding:0";
+    host.innerHTML = `<div data-sw-table-container><table style="width:500px;height:80px">
+      <caption>Focus test</caption><tbody><tr><td>Paid</td></tr></tbody>
+    </table></div>`;
+    host.firstElementChild.className =
+      document.querySelector("#runtime-table-invoices").parentElement.className;
+    const before = document.createElement("button");
+    before.textContent = "Before table";
+    document.body.append(before, host);
+    before.focus();
+    return { before, host };
+  });
+  try {
+    await page.keyboard.press("Tab");
+    await fixture.evaluate(({ host }) => {
+      const root = host.firstElementChild;
+      const style = getComputedStyle(root);
+      const width = parseFloat(style.outlineWidth);
+      if (
+        !root.matches(":focus-visible") ||
+        style.outlineStyle === "none" ||
+        width < 2 ||
+        parseFloat(style.outlineOffset) > -width
+      )
+        throw new Error("The Table focus outline must fit inside the clipping parent");
+    });
+  } finally {
+    await fixture.evaluate(({ before, host }) => {
+      before.remove();
+      host.remove();
+    });
+    await fixture.dispose();
+  }
+}
+
 // Exercise the generated Astro script during an in-page update, without a page swap.
 export async function verifyTableReinsertion(page) {
   await page.evaluate(async () => {
@@ -1040,6 +1080,8 @@ export async function verifyTableReinsertion(page) {
       });
       table.caption.textContent = "Stale";
       previous.classList.add("unused");
+      previous.setAttribute("aria-expanded", "true");
+      table.rows[0].setAttribute("data-state", "open");
       document.dispatchEvent(new Event("starwind:init"));
       document.dispatchEvent(new Event("starwind:init"));
       await settle();

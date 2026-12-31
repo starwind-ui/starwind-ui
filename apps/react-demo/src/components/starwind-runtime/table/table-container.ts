@@ -41,18 +41,17 @@ export function observeTableContainer(container: HTMLElement): () => void {
   container.addEventListener("error", update, true);
   const changes = new MutationObserver(update);
   // An ancestor selector can widen slotted content without resizing either observed box.
+  const layoutAttributes = ["aria-expanded", "class", "data-state", "hidden", "style"];
   for (let node: HTMLElement | null = container; node; node = node.parentElement) {
-    changes.observe(node, { attributeFilter: ["class", "style", "hidden"] });
+    changes.observe(node, { attributeFilter: layoutAttributes });
   }
   changes.observe(table, {
     attributes: true,
     attributeFilter: [
       "aria-label",
       "aria-labelledby",
-      "class",
       "data-sw-table-container-label",
-      "hidden",
-      "style",
+      ...layoutAttributes,
       "width",
     ],
     characterData: true,

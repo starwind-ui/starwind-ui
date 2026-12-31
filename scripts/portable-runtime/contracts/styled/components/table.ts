@@ -231,7 +231,7 @@ export const tableStyledContract: StyledAdapterContract = {
               value: {
                 type: "literal",
                 value:
-                  "relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline",
+                  "relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-outline",
               },
             },
           ],
