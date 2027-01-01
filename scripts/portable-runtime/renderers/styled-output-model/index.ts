@@ -211,6 +211,9 @@ function projectStyledOutputComponent(component: StyledComponentContract): Style
     client: component.client
       ? {
           effectDependencies: component.client.reactEffectDependencies,
+          ...(component.client.wrapperRef
+            ? { wrapperRef: { ...component.client.wrapperRef } }
+            : {}),
           effects: [...(component.client.reactEffect ?? [])],
           setup: [...(component.client.astroScript ?? [])],
         }
@@ -265,6 +268,9 @@ function toStyledComponentContract(component: StyledOutputComponent): StyledComp
           reactEffect:
             component.client.effects.length > 0 ? [...component.client.effects] : undefined,
           reactEffectDependencies: component.client.effectDependencies,
+          ...(component.client.wrapperRef
+            ? { wrapperRef: { ...component.client.wrapperRef } }
+            : {}),
         }
       : undefined,
     destructure: component.destructure

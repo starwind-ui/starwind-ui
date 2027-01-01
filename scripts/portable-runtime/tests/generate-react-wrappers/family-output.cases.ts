@@ -378,6 +378,15 @@ export function defineReactFamilyOutputTests(getTempRoot: GetTempRoot): void {
       compactCode('React.ComponentPropsWithoutRef<"caption">'),
     );
     expect(compactCode(tableCaption)).toContain(compactCode('data-slot="table-caption"'));
+    expect(table.trimStart()).toMatch(/^"use client"/);
+    expect(table).toContain("const containerRef = React.useRef<HTMLDivElement>(null)");
+    expect(table).toContain("ref={containerRef}");
+    expect(table).toContain('from "./table-container"');
+    expect(table).toContain("data-sw-table-container-label={containerLabel}");
+    expect(tableIndex).not.toContain('"use client"');
+    expect(tableIndex).toContain("Root: Table");
+    expect(tableIndex).toContain("const TableVariants =");
+    expect(tableVariants).not.toContain('"use client"');
     expect(compactCode(tableIndex)).toContain(compactCode("Foot: TableFoot"));
     expect(compactCode(tableIndex)).toContain(compactCode("Header: TableHeader"));
     expect(compactCode(tableVariants)).toContain(compactCode("w-full caption-bottom text-sm"));

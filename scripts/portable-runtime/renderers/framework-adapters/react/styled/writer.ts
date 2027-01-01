@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { StyledAdapterContract } from "../../../../contracts/styled/types.js";
 import { assertStyledSidebarConnection } from "../../../primitive-output-model/sidebar-connection.js";
-import { writeGeneratedFile } from "../../../shared.js";
+import { tableContainerSource, writeGeneratedFile } from "../../../shared.js";
 import {
   getStyledOutputTypeParameters,
   projectStyledOutputModel,
@@ -84,11 +84,15 @@ async function generateStyledOutputComponentGroup(
     writeGeneratedFile(
       dir,
       "index.ts",
-      renderIndex(group, groupHasClientComponent ? clientHeader : "", {
-        directory: dir,
-        primitiveImportBase,
-        primitiveOutputRoot,
-      }),
+      renderIndex(
+        group,
+        groupHasClientComponent && group.component !== "table" ? clientHeader : "",
+        {
+          directory: dir,
+          primitiveImportBase,
+          primitiveOutputRoot,
+        },
+      ),
     ),
   ];
 
@@ -96,6 +100,9 @@ async function generateStyledOutputComponentGroup(
     writes.push(writeGeneratedFile(dir, "variants.ts", renderVariants(group, "")));
   }
 
+  if (group.component === "table") {
+    writes.push(writeGeneratedFile(dir, "table-container.ts", tableContainerSource()));
+  }
   if (group.styles) {
     writes.push(
       writeGeneratedFile(
@@ -113,6 +120,7 @@ function isReactStyledClientComponent(component: StyledOutputComponent): boolean
   const projectedComponent = projectNativeOverlayControl(component);
 
   return (
+    Boolean(projectedComponent.client?.wrapperRef) ||
     isAlertDialogButtonControl(projectedComponent) ||
     Object.keys(getReactPrimitiveAliases(projectedComponent)).length > 0
   );

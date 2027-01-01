@@ -127,6 +127,7 @@ export type StyledNativeModelContract = {
 };
 
 export type StyledComponentClientContract = {
+  wrapperRef?: { name: string; targetType: string };
   astroScript?: string[];
   reactEffect?: string[];
   reactEffectDependencies?: string;

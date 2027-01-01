@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import type { StyledAdapterContract } from "../../../../contracts/styled/types.js";
-import { writeGeneratedFile } from "../../../shared.js";
+import { tableContainerSource, writeGeneratedFile } from "../../../shared.js";
 import {
   getStyledOutputTypeParameters,
   projectStyledOutputModel,
@@ -95,6 +95,9 @@ async function generateStyledOutputComponentGroup(
     writes.push(writeGeneratedFile(dir, "variants.ts", renderVariants(group, tsHeader)));
   }
 
+  if (group.component === "table") {
+    writes.push(writeGeneratedFile(dir, "table-container.ts", tableContainerSource()));
+  }
   if (group.styles) {
     writes.push(
       writeGeneratedFile(

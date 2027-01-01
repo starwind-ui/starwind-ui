@@ -193,6 +193,7 @@ export function projectSvelteStyledComponent(
   const isNavigation = ["button-group", "pagination"].includes(group.component);
   const isBreadcrumb = group.component === "breadcrumb";
   const isNative = Boolean(nativeStyledOwners[group.component]);
+  const isTable = group.component === "table" && component.exportName === "Table";
   const isTheme = group.component === "theme-toggle" && component.exportName === "ThemeToggle";
   const isHoverCard = group.component === "hover-card";
   const isTooltip = group.component === "tooltip";
@@ -424,12 +425,13 @@ export function projectSvelteStyledComponent(
                                                                                         component,
                                                                                         options,
                                                                                       );
-  if (component.client) fail("unsupported client behavior");
+  if (component.client && !isTable) fail("unsupported client behavior");
   if (component.imports.some((entry) => supportsSvelteScope(entry.targetScopes)))
     fail("unsupported custom import");
   if (component.forwardRef && supportsSvelteScope(component.forwardRef.targetScopes))
     fail("unsupported forward-ref intent");
   const imports = [...specialization.imports];
+  if (isTable) imports.push({ source: "./table-container.js", names: ["observeTableContainer"] });
   const variants = new Set([
     ...group.variants.map((variant) => variant.name),
     ...projectVariantAliases(group).map((alias) => alias.name),
@@ -819,6 +821,9 @@ export function projectSvelteStyledComponent(
           ].includes(component.exportName) &&
           node.type === "element"
             ? { attachment: "attachNative" }
+            : {}),
+          ...(isTable && node === component.render[0]
+            ? { attachment: "observeTableContainer" }
             : {}),
           ...(isTheme && node.type === "element" && node.tag === "button"
             ? { attachment: "attachTheme" }

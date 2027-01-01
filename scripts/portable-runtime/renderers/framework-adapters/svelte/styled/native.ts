@@ -281,6 +281,11 @@ export function specializeSvelteStyledNative(
       (field) =>
         !(field.name === "data-slot" && field.type === "string") &&
         !(
+          group.component === "table" &&
+          field.name === "containerLabel" &&
+          field.type === "string"
+        ) &&
+        !(
           group.component === "aspect-ratio" &&
           field.name === "ratio" &&
           field.type === "number"

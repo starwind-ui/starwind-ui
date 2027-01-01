@@ -37199,7 +37199,16 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  descriptionSource: "annotation",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",
@@ -37308,7 +37317,16 @@ export const layeredDocsMetadata: LayeredDocsMetadata = {
           exports: [
             {
               exportName: "Table",
-              props: [],
+              props: [
+                {
+                  name: "containerLabel",
+                  type: "string",
+                  required: false,
+                  classification: "wrapper",
+                  description: "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
+                  descriptionSource: "annotation",
+                },
+              ],
               inheritance: [
                 {
                   key: "html:table",

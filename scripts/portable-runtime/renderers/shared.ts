@@ -1,5 +1,14 @@
+import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+
+// Styled Table ships as editable source without a Primitive package dependency.
+export function tableContainerSource(): string {
+  return readFileSync(
+    new URL("../../../packages/runtime/src/internal/table-container.ts", import.meta.url),
+    "utf8",
+  );
+}
 
 export function createTsHeader(generatedBy: string): string {
   return `/**

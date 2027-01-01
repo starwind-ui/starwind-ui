@@ -4,13 +4,88 @@ import type { VariantProps } from "tailwind-variants";
 
 import { table } from "./variants";
 
-type Props = HTMLAttributes<"table"> & VariantProps<typeof table>;
+type Props = HTMLAttributes<"table"> &
+  VariantProps<typeof table> & {
+    containerLabel?: string;
+  };
 
-const { class: className, ...rest } = Astro.props;
+const { containerLabel, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="table-container" class="relative w-full overflow-x-auto">
-  <table {...rest} class={table({ class: className })} data-slot="table">
+<div
+  data-slot="table-container"
+  data-sw-table-container=""
+  class="focus-visible:outline-outline relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
+>
+  <table
+    {...rest}
+    class={table({ class: className })}
+    data-sw-table-container-label={containerLabel}
+    data-slot="table"
+  >
     <slot />
   </table>
 </div>
+
+<script>
+  import { observeTableContainer } from "./table-container.js";
+
+  const selector = "[data-sw-table-container]";
+  const tables = new Map<
+    HTMLElement,
+    { table: HTMLTableElement; parents: HTMLElement[]; destroy: () => void }
+  >();
+
+  function connect(root: HTMLElement) {
+    const table = root.querySelector<HTMLTableElement>(":scope > table");
+    const current = tables.get(root);
+    const parents: HTMLElement[] = [];
+    for (let node = root.parentElement; node; node = node.parentElement) parents.push(node);
+    // A connected move can change the observed ancestors without changing either box.
+    if (
+      current &&
+      current.table === table &&
+      current.parents.length === parents.length &&
+      parents.every((parent, index) => current.parents[index] === parent)
+    )
+      return;
+
+    current?.destroy();
+    if (table) tables.set(root, { table, parents, destroy: observeTableContainer(root) });
+    else tables.delete(root);
+  }
+
+  const updates = new MutationObserver((records) => {
+    for (const [root, current] of tables) {
+      if (!document.contains(root)) {
+        current.destroy();
+        tables.delete(root);
+      }
+    }
+    for (const record of records) {
+      const target = record.target;
+      if (target instanceof HTMLElement && target.matches(selector) && document.contains(target)) {
+        connect(target);
+      }
+      for (const node of record.addedNodes) {
+        if (!(node instanceof HTMLElement) || !document.contains(node)) continue;
+        if (node.matches(selector)) connect(node);
+        node.querySelectorAll<HTMLElement>(selector).forEach(connect);
+      }
+    }
+  });
+
+  function setupTables() {
+    document.querySelectorAll<HTMLElement>(selector).forEach(connect);
+    updates.observe(document, { childList: true, subtree: true });
+  }
+
+  setupTables();
+  document.addEventListener("astro:after-swap", setupTables);
+  document.addEventListener("starwind:init", setupTables);
+  document.addEventListener("astro:before-swap", () => {
+    updates.disconnect();
+    for (const current of tables.values()) current.destroy();
+    tables.clear();
+  });
+</script>

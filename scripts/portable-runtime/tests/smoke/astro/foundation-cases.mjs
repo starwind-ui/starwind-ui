@@ -507,6 +507,9 @@ export async function verifyAstroFoundationCases({ page }) {
     );
   }
 
+  await verifyTableFocusRing(page);
+  await verifyTableReinsertion(page);
+
   const aspectRatioState = await page.evaluate(() => {
     const demoRoot = document.querySelector("#runtime-aspect-ratio-demo");
     const wide = demoRoot?.querySelector("#runtime-aspect-ratio-wide");
@@ -962,4 +965,134 @@ async function verifyAstroProseCases({ page }) {
       )}.`,
     );
   }
+}
+
+// Use the actual generated classes inside a flush, rounded clipping parent.
+export async function verifyTableFocusRing(page) {
+  const fixture = await page.evaluateHandle(() => {
+    const host = document.createElement("section");
+    host.style.cssText = "width:200px;overflow:hidden;border-radius:12px;padding:0";
+    host.innerHTML = `<div data-sw-table-container><table style="width:500px;height:80px">
+      <caption>Focus test</caption><tbody><tr><td>Paid</td></tr></tbody>
+    </table></div>`;
+    host.firstElementChild.className =
+      document.querySelector("#runtime-table-invoices").parentElement.className;
+    const before = document.createElement("button");
+    before.textContent = "Before table";
+    document.body.append(before, host);
+    before.focus();
+    return { before, host };
+  });
+  try {
+    await page.keyboard.press("Tab");
+    await fixture.evaluate(({ host }) => {
+      const root = host.firstElementChild;
+      const style = getComputedStyle(root);
+      const width = Number.parseFloat(style.outlineWidth);
+      if (
+        !root.matches(":focus-visible") ||
+        style.outlineStyle === "none" ||
+        width < 2 ||
+        Number.parseFloat(style.outlineOffset) > -width
+      )
+        throw new Error("The Table focus outline must fit inside the clipping parent");
+    });
+  } finally {
+    await fixture.evaluate(({ before, host }) => {
+      before.remove();
+      host.remove();
+    });
+    await fixture.dispose();
+  }
+}
+
+// Exercise the generated Astro script during an in-page update, without a page swap.
+export async function verifyTableReinsertion(page) {
+  await page.evaluate(async () => {
+    const host = document.createElement("section");
+    host.innerHTML = `<div data-sw-table-container style="width:200px;overflow:auto">
+      <table style="width:500px"><caption>Invoices</caption><tbody><tr><td>Paid</td></tr></tbody></table>
+    </div>`;
+    const root = host.firstElementChild;
+    const table = root.querySelector("table");
+    const settle = () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    try {
+      document.body.append(host);
+      document.dispatchEvent(new Event("starwind:init"));
+      await settle();
+      if (root.tabIndex !== 0) throw new Error("Wide Table did not initialize");
+      host.remove();
+      await settle();
+      if (root.hasAttribute("tabindex") || root.hasAttribute("role"))
+        throw new Error("Detached Table retained scroll semantics");
+
+      // A disconnected node has no layout. Simulate overflow to expose leaked listeners.
+      Object.defineProperty(root, "scrollWidth", { configurable: true, value: 500 });
+      table.setAttribute("data-sw-table-container-label", "New invoices");
+      table.dispatchEvent(new Event("load"));
+      await settle();
+      if (root.hasAttribute("role")) throw new Error("Detached Table still observes updates");
+      delete root.scrollWidth;
+
+      document.body.append(host);
+      await settle();
+      if (root.tabIndex !== 0 || root.getAttribute("aria-label") !== "New invoices")
+        throw new Error("Reinserted Table did not resume observation");
+      table.style.width = "160px";
+      await settle();
+      if (root.hasAttribute("tabindex")) throw new Error("Reinserted Table kept a stale tab stop");
+
+      const replacement = table.cloneNode(true);
+      replacement.removeAttribute("data-sw-table-container-label");
+      replacement.caption.textContent = "Replacement invoices";
+      replacement.style.cssText = "width:500px;table-layout:fixed";
+      replacement.rows[0].cells[0].innerHTML =
+        '<span style="display:block;width:var(--cell-width,80px)">Paid</span>';
+      table.replaceWith(replacement);
+      await settle();
+      if (root.tabIndex !== 0 || root.getAttribute("aria-label") !== "Replacement invoices")
+        throw new Error("Table did not follow the replacement caption");
+
+      const previous = document.createElement("div");
+      const next = document.createElement("div");
+      host.append(previous, next);
+      previous.append(root);
+      replacement.style.width = "180px";
+      await settle();
+      next.append(root);
+      await settle();
+      if (root.hasAttribute("tabindex")) throw new Error("Moved Table should fit");
+      next.style.setProperty("--cell-width", "500px");
+      await settle();
+      if (root.tabIndex !== 0 || root.scrollWidth <= root.clientWidth)
+        throw new Error("Table missed overflow under its new parent");
+
+      // Stale targets and repeated initialization must not trigger another measurement.
+      let reads = 0;
+      const getWidth = Object.getOwnPropertyDescriptor(Element.prototype, "scrollWidth").get;
+      Object.defineProperty(root, "scrollWidth", {
+        configurable: true,
+        get() {
+          reads++;
+          return getWidth.call(root);
+        },
+      });
+      table.caption.textContent = "Stale";
+      previous.classList.add("unused");
+      previous.setAttribute("aria-expanded", "true");
+      table.rows[0].setAttribute("data-state", "open");
+      document.dispatchEvent(new Event("starwind:init"));
+      document.dispatchEvent(new Event("starwind:init"));
+      await settle();
+      if (reads !== 0) throw new Error("Table remeasured for an obsolete target or duplicate init");
+      next.style.removeProperty("--cell-width");
+      await settle();
+      if (reads !== 1 || root.hasAttribute("tabindex"))
+        throw new Error("Expected one active Table subscription after the move");
+      delete root.scrollWidth;
+    } finally {
+      host.remove();
+    }
+  });
 }

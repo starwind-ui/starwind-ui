@@ -627,6 +627,16 @@ export const styledDocsAnnotations: Record<string, StyledDocsAnnotation> = {
     groupId: "layout-structure",
     docsPage: componentPage("table"),
     foundation: { type: "styled-only" },
+    styledApi: {
+      Table: {
+        props: {
+          containerLabel: {
+            description:
+              "Names the horizontal scroll region. The table keeps its own accessible name. If you omit this prop, the region uses the table’s label or caption, or “Table” if neither is available.",
+          },
+        },
+      },
+    },
   },
   tabs: {
     groupId: "navigation",

@@ -408,6 +408,9 @@ describe("release candidate acceptance", () => {
       expect(content).toContain("<Dialog");
       expect(content).toContain("<ContextMenu");
       expect(content).toContain("<ColorPicker");
+      expect(content).toContain('from "../components/starwind/table"');
+      expect(content).toContain("<Table.Root");
+      expect(content).toContain("TableVariants.table()");
     }
   });
 

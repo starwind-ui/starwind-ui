@@ -353,10 +353,13 @@ describe("Vue portable Styled content and media contracts", () => {
     ]);
     expect(attributeNames(findComponent(findContract("table"), "Table").render)).toEqual([
       "data-slot",
+      "data-sw-table-container",
+      "ref",
       "class",
       "class",
       "spread",
       "ref",
+      "data-sw-table-container-label",
       "data-slot",
     ]);
   });

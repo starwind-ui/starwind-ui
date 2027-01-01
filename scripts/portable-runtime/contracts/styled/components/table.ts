@@ -118,6 +118,74 @@ export const tableStyledContract: StyledAdapterContract = {
   components: [
     {
       exportName: "Table",
+      imports: [
+        {
+          type: "named",
+          importName: "observeTableContainer",
+          source: "./table-container",
+          frameworks: ["react", "vue"],
+        },
+      ],
+      client: {
+        wrapperRef: { name: "containerRef", targetType: "HTMLDivElement" },
+        astroScript: [
+          '  import { observeTableContainer } from "./table-container.js";',
+          "",
+          '  const selector = "[data-sw-table-container]";',
+          "  const tables = new Map<HTMLElement, { table: HTMLTableElement; parents: HTMLElement[]; destroy: () => void }>();",
+          "",
+          "  function connect(root: HTMLElement) {",
+          '    const table = root.querySelector<HTMLTableElement>(":scope > table");',
+          "    const current = tables.get(root);",
+          "    const parents: HTMLElement[] = [];",
+          "    for (let node = root.parentElement; node; node = node.parentElement) parents.push(node);",
+          "    // A connected move can change the observed ancestors without changing either box.",
+          "    if (current && current.table === table && current.parents.length === parents.length &&",
+          "        parents.every((parent, index) => current.parents[index] === parent)) return;",
+          "",
+          "    current?.destroy();",
+          "    if (table) tables.set(root, { table, parents, destroy: observeTableContainer(root) });",
+          "    else tables.delete(root);",
+          "  }",
+          "",
+          "  const updates = new MutationObserver((records) => {",
+          "    for (const [root, current] of tables) {",
+          "      if (!document.contains(root)) {",
+          "        current.destroy();",
+          "        tables.delete(root);",
+          "      }",
+          "    }",
+          "    for (const record of records) {",
+          "      const target = record.target;",
+          "      if (target instanceof HTMLElement && target.matches(selector) && document.contains(target)) {",
+          "        connect(target);",
+          "      }",
+          "      for (const node of record.addedNodes) {",
+          "        if (!(node instanceof HTMLElement) || !document.contains(node)) continue;",
+          "        if (node.matches(selector)) connect(node);",
+          "        node.querySelectorAll<HTMLElement>(selector).forEach(connect);",
+          "      }",
+          "    }",
+          "  });",
+          "",
+          "  function setupTables() {",
+          "    document.querySelectorAll<HTMLElement>(selector).forEach(connect);",
+          "    updates.observe(document, { childList: true, subtree: true });",
+          "  }",
+          "",
+          "  setupTables();",
+          '  document.addEventListener("astro:after-swap", setupTables);',
+          '  document.addEventListener("starwind:init", setupTables);',
+          '  document.addEventListener("astro:before-swap", () => {',
+          "    updates.disconnect();",
+          "    for (const current of tables.values()) current.destroy();",
+          "    tables.clear();",
+          "  });",
+        ],
+        reactEffect: [
+          "if (containerRef.current) return observeTableContainer(containerRef.current);",
+        ],
+      },
       forwardRef: { frameworks: ["vue"], targetType: "HTMLTableElement" },
       props: {
         extends: [
@@ -125,6 +193,7 @@ export const tableStyledContract: StyledAdapterContract = {
           { type: "variantProps", variant: "table" },
         ],
         fields: [
+          { name: "containerLabel", optional: true, type: "string" },
           {
             name: "ref",
             optional: true,
@@ -135,6 +204,7 @@ export const tableStyledContract: StyledAdapterContract = {
       },
       destructure: {
         props: [
+          { name: "containerLabel" },
           { name: "ref", frameworks: ["react"] },
           { name: "class", alias: "className" },
         ],
@@ -147,8 +217,22 @@ export const tableStyledContract: StyledAdapterContract = {
           attrs: [
             { name: "data-slot", value: { type: "literal", value: "table-container" } },
             {
+              name: "data-sw-table-container",
+              value: { type: "literal", value: "" },
+              frameworks: ["astro"],
+            },
+            {
+              name: "ref",
+              value: { type: "variable", name: "containerRef" },
+              frameworks: ["react"],
+            },
+            {
               name: "class",
-              value: { type: "literal", value: "relative w-full overflow-x-auto" },
+              value: {
+                type: "literal",
+                value:
+                  "relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-outline",
+              },
             },
           ],
           children: [
@@ -166,6 +250,10 @@ export const tableStyledContract: StyledAdapterContract = {
                 },
                 { name: "spread", value: { type: "variable", name: "rest" } },
                 { name: "ref", value: { type: "variable", name: "ref" }, frameworks: ["react"] },
+                {
+                  name: "data-sw-table-container-label",
+                  value: { type: "variable", name: "containerLabel" },
+                },
                 { name: "data-slot", value: { type: "literal", value: "table" } },
               ],
               children: [{ type: "slot" }],
