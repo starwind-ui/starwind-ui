@@ -988,12 +988,12 @@ export async function verifyTableFocusRing(page) {
     await fixture.evaluate(({ host }) => {
       const root = host.firstElementChild;
       const style = getComputedStyle(root);
-      const width = parseFloat(style.outlineWidth);
+      const width = Number.parseFloat(style.outlineWidth);
       if (
         !root.matches(":focus-visible") ||
         style.outlineStyle === "none" ||
         width < 2 ||
-        parseFloat(style.outlineOffset) > -width
+        Number.parseFloat(style.outlineOffset) > -width
       )
         throw new Error("The Table focus outline must fit inside the clipping parent");
     });
